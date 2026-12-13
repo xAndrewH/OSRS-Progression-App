@@ -1,1 +1,1 @@
-{"version": "2026.12.13.7", "notes": "Sync: a Your data check on the Overview shows what's up to date and the one thing to do in game when something isn't. Reads kill counts and new collection log slots from the updated plugin."}
+{"version": "2026.12.13.8", "notes": "Works with OSRS Planner Sync: the Your data box shows which plugin wrote your files and warns if two are fighting over them."}

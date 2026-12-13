@@ -1,1 +1,1 @@
-{"version": "2026.12.13.12", "notes": "Fix: the website can no longer get stuck on \"Couldn't load the game data\". Every file is checked before an update is used, and a broken saved copy repairs itself."}
+{"version": "2026.12.13.13", "notes": "Connect export folder now walks you through a one-time setup that works with Chrome's block on hidden folders like .runelite."}

@@ -1,0 +1,689 @@
+{
+"source": "OSRS Wiki: Duradel and Mortimer pages",
+"duradel": [
+{
+"name": "Aberrant Spectres",
+"w": 7,
+"ext": true,
+"mon": [
+"Aberrant spectre"
+],
+"boss": null,
+"bring": "Nose peg"
+},
+{
+"name": "Abyssal Demons",
+"w": 12,
+"ext": true,
+"mon": [
+"Abyssal demon"
+],
+"boss": "Abyssal Sire"
+},
+{
+"name": "Ankou",
+"w": 5,
+"ext": true,
+"mon": [
+"Ankou"
+],
+"boss": null
+},
+{
+"name": "Aquanites",
+"w": 5,
+"ext": true,
+"mon": [
+"Aquanite"
+],
+"boss": null
+},
+{
+"name": "Araxytes",
+"w": 10,
+"ext": true,
+"mon": [
+"Araxyte",
+"Acidic Araxyte",
+"Mirrorback Araxyte"
+],
+"boss": "Araxxor"
+},
+{
+"name": "Aviansie",
+"w": 8,
+"ext": true,
+"mon": [
+"Aviansie"
+],
+"boss": "Kree'arra"
+},
+{
+"name": "Basilisks",
+"w": 7,
+"ext": true,
+"mon": [
+"Basilisk Knight",
+"Basilisk"
+],
+"boss": null,
+"bring": "Mirror shield"
+},
+{
+"name": "Black Demons",
+"w": 8,
+"ext": true,
+"mon": [
+"Black demon"
+],
+"boss": null
+},
+{
+"name": "Black Dragons",
+"w": 9,
+"ext": true,
+"mon": [
+"Black dragon"
+],
+"boss": null
+},
+{
+"name": "Bloodveld",
+"w": 8,
+"ext": true,
+"mon": [
+"Mutated Bloodveld",
+"Bloodveld"
+],
+"boss": null
+},
+{
+"name": "Blue Dragons",
+"w": 4,
+"ext": false,
+"mon": [
+"Blue dragon"
+],
+"boss": null
+},
+{
+"name": "Boss",
+"w": 12,
+"ext": false,
+"mon": [],
+"boss": "Choose any boss"
+},
+{
+"name": "Cave Horrors",
+"w": 4,
+"ext": true,
+"mon": [
+"Cave horror"
+],
+"boss": null
+},
+{
+"name": "Cave Kraken",
+"w": 9,
+"ext": true,
+"mon": [
+"Cave kraken"
+],
+"boss": "Kraken"
+},
+{
+"name": "Dagannoth",
+"w": 9,
+"ext": false,
+"mon": [
+"Dagannoth"
+],
+"boss": "Dagannoth Kings"
+},
+{
+"name": "Dark Beasts",
+"w": 11,
+"ext": true,
+"mon": [
+"Dark beast"
+],
+"boss": null
+},
+{
+"name": "Drakes",
+"w": 8,
+"ext": false,
+"mon": [
+"Drake"
+],
+"boss": null
+},
+{
+"name": "Dust Devils",
+"w": 5,
+"ext": true,
+"mon": [
+"Dust devil"
+],
+"boss": null,
+"bring": "Facemask"
+},
+{
+"name": "Elves",
+"w": 4,
+"ext": false,
+"mon": [
+"Elf Warrior",
+"Iorwerth Warrior"
+],
+"boss": null
+},
+{
+"name": "Fire Giants",
+"w": 7,
+"ext": false,
+"mon": [
+"Fire giant"
+],
+"boss": null
+},
+{
+"name": "Fossil Island Wyverns",
+"w": 7,
+"ext": true,
+"mon": [
+"Ancient Wyvern",
+"Spitting Wyvern"
+],
+"boss": null
+},
+{
+"name": "Frost dragons",
+"w": 5,
+"ext": true,
+"mon": [
+"Frost dragon"
+],
+"boss": null
+},
+{
+"name": "Gargoyles",
+"w": 8,
+"ext": true,
+"mon": [
+"Gargoyle"
+],
+"boss": "Grotesque Guardians",
+"bring": "Rock hammer to finish them"
+},
+{
+"name": "Greater Demons",
+"w": 9,
+"ext": true,
+"mon": [
+"Greater demon"
+],
+"boss": "K'ril Tsutsaroth"
+},
+{
+"name": "Gryphons",
+"w": 7,
+"ext": true,
+"mon": [
+"Gryphon"
+],
+"boss": "Shellbane Gryphon",
+"note": "Duradel only assigns gryphons after you unlock 'Wings Spread' (80 points); the boss task doesn't need it."
+},
+{
+"name": "Hellhounds",
+"w": 10,
+"ext": false,
+"mon": [
+"Hellhound"
+],
+"boss": "Cerberus"
+},
+{
+"name": "Kalphite",
+"w": 9,
+"ext": false,
+"mon": [
+"Kalphite Soldier",
+"Kalphite Worker"
+],
+"boss": "Kalphite Queen"
+},
+{
+"name": "Kurask",
+"w": 4,
+"ext": false,
+"mon": [
+"Kurask"
+],
+"boss": null,
+"bring": "Leaf-bladed weapon"
+},
+{
+"name": "Lizardmen",
+"w": 10,
+"ext": false,
+"mon": [
+"Lizardman shaman"
+],
+"boss": null
+},
+{
+"name": "Metal Dragons",
+"w": 14,
+"ext": true,
+"mon": [
+"Adamant dragon",
+"Rune dragon",
+"Steel dragon",
+"Iron dragon"
+],
+"boss": null
+},
+{
+"name": "Mutated Zygomites",
+"w": 2,
+"ext": false,
+"mon": [],
+"boss": null
+},
+{
+"name": "Nechryael",
+"w": 9,
+"ext": true,
+"mon": [
+"Greater Nechryael",
+"Nechryael"
+],
+"boss": null
+},
+{
+"name": "Red Dragons",
+"w": 8,
+"ext": false,
+"mon": [
+"Red dragon"
+],
+"boss": null
+},
+{
+"name": "Skeletal Wyverns",
+"w": 7,
+"ext": true,
+"mon": [
+"Skeletal Wyvern"
+],
+"boss": null
+},
+{
+"name": "Smoke Devils",
+"w": 9,
+"ext": false,
+"mon": [
+"Smoke devil"
+],
+"boss": "Thermonuclear smoke devil"
+},
+{
+"name": "Spiritual Creatures",
+"w": 7,
+"ext": true,
+"mon": [
+"Spiritual mage",
+"Spiritual ranger",
+"Spiritual warrior"
+],
+"boss": null
+},
+{
+"name": "Suqahs",
+"w": 8,
+"ext": true,
+"mon": [
+"Suqah"
+],
+"boss": null
+},
+{
+"name": "Trolls",
+"w": 6,
+"ext": false,
+"mon": [
+"Ice troll",
+"Mountain troll"
+],
+"boss": null
+},
+{
+"name": "TzHaar",
+"w": 10,
+"ext": false,
+"mon": [
+"TzHaar-Ket",
+"TzHaar-Xil"
+],
+"boss": "TzTok-Jad / TzKal-Zuk"
+},
+{
+"name": "Vampyres",
+"w": 8,
+"ext": true,
+"mon": [
+"Vyrewatch Sentinel",
+"Vyrewatch"
+],
+"boss": null
+},
+{
+"name": "Warped creatures",
+"w": 8,
+"ext": false,
+"mon": [
+"Warped Terrorbird",
+"Warped Tortoise"
+],
+"boss": null
+},
+{
+"name": "Waterfiends",
+"w": 2,
+"ext": false,
+"mon": [
+"Waterfiend"
+],
+"boss": null
+},
+{
+"name": "Wyrms",
+"w": 8,
+"ext": true,
+"mon": [
+"Wyrm"
+],
+"boss": null
+}
+],
+"mortimer": [
+{
+"name": "Crawling Hands",
+"w": 10,
+"ext": false,
+"mon": [
+"Crawling Hand"
+],
+"boss": null
+},
+{
+"name": "Cave crawlers",
+"w": 10,
+"ext": false,
+"mon": [
+"Cave crawler"
+],
+"boss": null
+},
+{
+"name": "Banshees",
+"w": 10,
+"ext": false,
+"mon": [
+"Banshee"
+],
+"boss": null,
+"bring": "Earmuffs"
+},
+{
+"name": "Rockslugs",
+"w": 10,
+"ext": false,
+"mon": [
+"Rockslug"
+],
+"boss": null,
+"bring": "Bag of salt to finish them"
+},
+{
+"name": "Cockatrice",
+"w": 10,
+"ext": false,
+"mon": [
+"Cockatrice"
+],
+"boss": null,
+"bring": "Mirror shield"
+},
+{
+"name": "Pyrefiends",
+"w": 10,
+"ext": false,
+"mon": [
+"Pyrefiend"
+],
+"boss": null
+},
+{
+"name": "Basilisks",
+"w": 10,
+"ext": true,
+"mon": [
+"Basilisk Knight",
+"Basilisk"
+],
+"boss": null,
+"bring": "Mirror shield"
+},
+{
+"name": "Infernal Mages",
+"w": 10,
+"ext": false,
+"mon": [
+"Infernal Mage"
+],
+"boss": null
+},
+{
+"name": "Bloodvelds",
+"w": 8,
+"ext": true,
+"mon": [
+"Mutated Bloodveld",
+"Bloodveld"
+],
+"boss": null
+},
+{
+"name": "Gryphons",
+"w": 10,
+"ext": true,
+"mon": [
+"Gryphon"
+],
+"boss": "Shellbane Gryphon"
+},
+{
+"name": "Jellies",
+"w": 10,
+"ext": false,
+"mon": [
+"Jelly"
+],
+"boss": null
+},
+{
+"name": "Custodian stalkers",
+"w": 8,
+"ext": true,
+"mon": [
+"Mature custodian stalker",
+"Juvenile custodian stalker"
+],
+"boss": null
+},
+{
+"name": "Turoth",
+"w": 10,
+"ext": false,
+"mon": [
+"Turoth"
+],
+"boss": null,
+"bring": "Leaf-bladed weapon"
+},
+{
+"name": "Warped creatures",
+"w": 10,
+"ext": false,
+"mon": [
+"Warped Terrorbird",
+"Warped Tortoise"
+],
+"boss": null
+},
+{
+"name": "Cave horrors",
+"w": 10,
+"ext": true,
+"mon": [
+"Cave horror"
+],
+"boss": null
+},
+{
+"name": "Aberrant spectres",
+"w": 10,
+"ext": true,
+"mon": [
+"Aberrant spectre"
+],
+"boss": null,
+"bring": "Nose peg"
+},
+{
+"name": "Wyrms",
+"w": 10,
+"ext": true,
+"mon": [
+"Wyrm"
+],
+"boss": null
+},
+{
+"name": "Dust devils",
+"w": 8,
+"ext": true,
+"mon": [
+"Dust devil"
+],
+"boss": null,
+"bring": "Facemask"
+},
+{
+"name": "Kurask",
+"w": 10,
+"ext": false,
+"mon": [
+"Kurask"
+],
+"boss": null,
+"bring": "Leaf-bladed weapon"
+},
+{
+"name": "Venators",
+"w": 10,
+"ext": false,
+"mon": [
+"Blood-starved venator",
+"Venator"
+],
+"boss": null
+},
+{
+"name": "Gargoyles",
+"w": 10,
+"ext": true,
+"mon": [
+"Gargoyle"
+],
+"boss": "Grotesque Guardians",
+"bring": "Rock hammer to finish them"
+},
+{
+"name": "Aquanites",
+"w": 10,
+"ext": true,
+"mon": [
+"Aquanite"
+],
+"boss": null
+},
+{
+"name": "Nechryael",
+"w": 8,
+"ext": true,
+"mon": [
+"Greater Nechryael",
+"Nechryael"
+],
+"boss": null
+},
+{
+"name": "Drakes",
+"w": 10,
+"ext": false,
+"mon": [
+"Drake"
+],
+"boss": null
+},
+{
+"name": "Abyssal demons",
+"w": 8,
+"ext": true,
+"mon": [
+"Abyssal demon"
+],
+"boss": "Abyssal Sire"
+},
+{
+"name": "Dark beasts",
+"w": 10,
+"ext": true,
+"mon": [
+"Dark beast"
+],
+"boss": null
+},
+{
+"name": "Araxytes",
+"w": 8,
+"ext": true,
+"mon": [
+"Araxyte"
+],
+"boss": "Araxxor"
+},
+{
+"name": "Smoke devils",
+"w": 8,
+"ext": false,
+"mon": [
+"Smoke devil"
+],
+"boss": "Thermonuclear smoke devil"
+},
+{
+"name": "Hydras",
+"w": 10,
+"ext": false,
+"mon": [
+"Hydra"
+],
+"boss": "Alchemical Hydra"
+}
+]
+}

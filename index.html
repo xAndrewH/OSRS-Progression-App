@@ -113,6 +113,7 @@ code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:13px;o
 .news{margin-bottom:12px}.news h3{margin:4px 0 8px;font-size:18px}.news h3 a{color:var(--acc)}.news .nh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.news p{margin:6px 0}
 #foot{margin-top:40px;padding-bottom:40px;font-size:13px}#foot .credits summary{cursor:pointer;color:var(--ink)}#foot ul{margin:8px 0;padding-left:20px}#foot li{margin:4px 0}#foot a{color:var(--acc)}
 #updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:min(680px,calc(100vw - 32px));box-sizing:border-box;padding:10px 14px;background:#3e3529;color:#f3e6c9;border:2px solid #2a241c;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.35)}#updbar .mute{color:#cdb994}#updbar[hidden]{display:none}
+.rlane+.rlane{margin-top:16px}.rlane h3{display:flex;align-items:center;gap:6px;margin:0 0 4px}.rlane>.note{margin:0 0 6px}.goal.rstart .tag{background:#2f6b2a;color:#fff}.goal.rwait{opacity:.75}.rgo{white-space:nowrap}
 #syncguide{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px}#syncguide[hidden]{display:none}#syncguide .sg{background:#e2dbc8;color:#2a241c;border:2px solid #2a241c;border-radius:4px;max-width:560px;width:100%;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}#syncguide h3{margin:0 0 10px}#syncguide ol{margin:0 0 12px;padding-left:20px;line-height:1.5}#syncguide .sgp{display:flex;gap:8px;margin:0 0 12px}#syncguide .sgp input{flex:1;min-width:0;font:13px ui-monospace,Consolas,monospace;padding:8px;border:1px solid #8a7a5c;background:#f3ecd9;color:#2a241c}#syncguide .sgb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#syncguide .mute{color:#5c5040;font-size:13px}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:14px}.dly{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.dly:last-child{border-bottom:0}.dly input{margin-top:4px;width:18px;height:18px}
 .runr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.rlx{margin-top:14px}.rlx .seg{display:flex;gap:6px;flex-wrap:wrap}#cpbox textarea{width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:6px}
@@ -230,7 +231,7 @@ function bankAll(){return (data.bank&&data.bank.items||[]).filter(it=>it&&it.nam
 function bankReal(){return bankAll().filter(it=>!phHard(it)&&!phMarked(it))}
 function phLikely(){const carried=new Set();for(const k of ["equipment","inventory"]){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it.name)carried.add(norm(it.name))}
  return bankAll().filter(it=>it.quantity===1&&!phHard(it)&&!phMarked(it)&&(carried.has(norm(it.name))||STACKY.test(it.name)))}
-function phChanged(){savePH();phv++;GPRES=null;for(const k in SLRESM)delete SLRESM[k];for(const k in EG)delete EG[k];buildOwned();render()}
+function phChanged(){savePH();phv++;GPRES=null;UPG=null;for(const k in SLRESM)delete SLRESM[k];for(const k in EG)delete EG[k];buildOwned();render()}
 function buildOwned(){owned=new Map();HASC.clear();for(const k of ["bank","equipment","inventory","seed_vault"]){const c=data[k];if(!c||!c.items)continue;for(const it of (k==="bank"?bankReal():c.items)){if(!it||!it.name||it.name==="null"||it.quantity<=0)continue;const n=norm(it.name);const o=owned.get(n)||{name:it.name,qty:0,where:new Set()};o.qty+=it.quantity||1;o.where.add(k==="seed_vault"?"seed vault":k);if(it.id>0&&!o.id)o.id=it.id;owned.set(n,o)}}buildIdx()}
 const HASC=new Map();function has(name){if(HASC.has(name))return HASC.get(name);const r=has0(name);HASC.set(name,r);return r}
 function has0(name){const t=norm(name);if(owned.has(t))return owned.get(t);if(t.split(" ").length>=2){for(const [k,v] of owned)if(k.endsWith(" "+t)||k.startsWith(t+" ("))return v}return null}
@@ -309,7 +310,7 @@ async function ingestOne(files){let n=0,skipped=0;const inc={};for(const f of fi
   if(!a){const cur=ACC.list.find(x=>x.id===ACC.active);if(cur&&!cur.named&&!(LS.get(KEY+"::"+cur.id,{})||{}).character){cur.name=nm;cur.named=true;a=cur}else{a={id:newAid(),name:String(nm),named:true};ACC.list.push(a);isNew=true}}
   if(a.id!==ACC.active||sample)switchAcct(a.id,true)}
  else if(!ACC.active||sample){if(!ACC.active){const a={id:newAid(),name:"Account "+(ACC.list.length+1),named:false};ACC.list.push(a);isNew=true;switchAcct(a.id,true)}else switchAcct(ACC.active,true)}
- Object.assign(data,inc);data._loaded=new Date().toLocaleString();data._loadedTs=Date.now();GPRES=null;for(const k in SLRESM)delete SLRESM[k];buildOwned();save();snapshot();saveAcc();
+ Object.assign(data,inc);data._loaded=new Date().toLocaleString();data._loadedTs=Date.now();GPRES=null;UPG=null;for(const k in SLRESM)delete SLRESM[k];buildOwned();save();snapshot();saveAcc();
  const a=ACC.list.find(x=>x.id===ACC.active);return {id:ACC.active,name:a?a.name:"your account",n,skipped,isNew}}
 async function walk(entry,out){if(entry.isFile){await new Promise(r=>entry.file(f=>{try{f._path=entry.fullPath}catch(e){}out.push(f);r()},r))}else if(entry.isDirectory){const rd=entry.createReader();let batch;do{batch=await new Promise(r=>rd.readEntries(r,()=>r([])));for(const e of batch)await walk(e,out)}while(batch.length)}}
 document.addEventListener("dragover",e=>{e.preventDefault();const d=$(".drop");if(d)d.classList.add("over")});
@@ -331,7 +332,7 @@ function loadSample(){const sk=["Attack","Hitpoints","Mining","Strength","Agilit
  collection_log:{tabs:{Bosses:{Vorkath:{tab:"Bosses",obtained_count:3,total_items:6,items:[{name:"Vorkath's head",obtained:true},{name:"Draconic visage",obtained:false},{name:"Skeletal visage",obtained:false},{name:"Jar of decay",obtained:false},{name:"Vorki",obtained:false},{name:"Dragonbone necklace",obtained:true}]},Zulrah:{tab:"Bosses",obtained_count:2,total_items:7,items:[{name:"Tanzanite fang",obtained:true},{name:"Magic fang",obtained:true},{name:"Serpentine visage",obtained:false},{name:"Uncut onyx",obtained:false},{name:"Tanzanite mutagen",obtained:false},{name:"Magma mutagen",obtained:false},{name:"Jar of swamp",obtained:false}]}},Raids:{}}},
  bank:{items:inv(["Abyssal tentacle","Toxic blowpipe (empty)","Trident of the swamp","Bandos chestplate","Bandos tassets","Armadyl crossbow","Dragon claws","Amulet of torture","Occult necklace","Necklace of anguish","Primordial boots","Fire cape","Barrows gloves","Berserker ring (i)","Archers ring (i)","Ahrim's robetop","Ahrim's robeskirt","Slayer helmet (i)","Dragon defender","Rune platebody","Abyssal whip","Ava's assembler","Ferocious gloves","Bow of faerdhinen (inactive)","Crystal helm","Crystal body","Crystal legs","Dragon arrow"])},
  equipment:{items:inv(["Neitiznot faceguard","Infernal cape","Amulet of fury"])}};
- sample=true;GPRES=null;for(const k in SLRESM)delete SLRESM[k];buildOwned();render()}
+ sample=true;GPRES=null;UPG=null;for(const k in SLRESM)delete SLRESM[k];buildOwned();render()}
 
 /* ---------- views ---------- */
 const GSL=["head","neck","cape","body","legs","shield","hands","feet","ring"];
@@ -349,6 +350,79 @@ function goals(){const g=[];const st=stats();
  const near=st.filter(s=>s.lvl<99).sort((a,b)=>(X99-a.xp)-(X99-b.xp)).slice(0,2);for(const s of near)g.push({t:"Skill",goal:{type:"skill",skill:s.name,level:99},w:2.5,h:`${wl(s.name,s.name)} to 99: ${fmt(X99-s.xp)} XP left`,p:`Level ${s.lvl}.`,raw:true});
  return g.sort((a,b)=>a.w-b.w)}
 
+/* ---------- what to do next: one route per area, from the wiki's Bossing Ladder, the optimal quest order and the DPS calculator ---------- */
+const LTIER=["Easy","Medium","Hard","Elite","Master","Grandmaster"];
+function qCheck(n){const R=xget("questreq.json");const r=R&&R[n];if(!r)return null;const qs=qState();const Q=data.quests&&data.quests.quests||[];
+ const qp=Q.reduce((a,q)=>a+(q.state==="FINISHED"&&R[q.name]&&R[q.name].qp||0),0);const cb=combatLvl(stats());const miss=[],skills=[];
+ for(const [s,l,b] of r.s){if(s==="Quest points"){if(qp<l)miss.push(l+" quest points");continue}if(s==="Combat"){if(cb<l)miss.push(l+" combat");continue}const v=lvlOf(s);if(v==null)continue;if(v<l&&!(b&&l-v<=5)){miss.push(l+" "+s);skills.push([s,l])}}
+ for(const p of r.q){const s=qs.get(p);if(s&&s!=="FINISHED")miss.push(p)}return {miss,skills}}
+function bossProg(b){if(!b.c)return {done:null};const e=clogEntries().find(x=>x.name.toLowerCase()===b.c.toLowerCase());if(!e||!e.known)return {done:null};
+ const kcs=e.kill_counts||[];if(kcs.length){const re=b.k?new RegExp(b.k,"i"):null;const hit=kcs.filter(k=>re?re.test(k.name):!/challenge|\(cm\)|hard mode|expert|entry|corrupted|demonic/i.test(k.name));if(hit.length){const kc=hit.reduce((a,k)=>a+(+k.count||0),0);return {done:kc>0,kc}}}
+ if(b.k)return {done:null};return {done:e.obtained_count>0,kc:null}}
+function bossReq(b){const qs=qState();const miss=[];for(const [s,l] of Object.entries(b.s)){const v=lvlOf(s);if(v!=null&&v<l)miss.push({s,l,v})}
+ const mq=b.q.filter(q=>qs.has(q)&&qs.get(q)!=="FINISHED");return {miss,mq,ready:!miss.length&&!mq.length,gap:miss.reduce((a,m)=>a+m.l-m.v,0)+mq.length*8}}
+const needTxt=r=>[...r.miss.map(m=>m.l+" "+m.s),...r.mq].join(", ");
+/* items worth chasing: the next item on each gear-goal and weapon path */
+function nextUps(){const U=new Map();if(!CUR)return U;if(CUR.gear)for(const sty of ["melee","ranged","magic"])for(const r of gearGoals(sty))if(r.next)for(const n of r.next.names)U.set(n,{why:`next ${KINDS[sty].toLowerCase()} ${r.slot}`});
+ for(const [style,list] of Object.entries(CUR.weapons||{})){let i=-1;list.forEach((n,k)=>{if(has(n))i=k});const nx=list[i+1];if(nx&&!U.has(nx))U.set(nx,{why:style==="Special attack"?"next special attack weapon":`next ${style.toLowerCase()} weapon`})}return U}
+function ladBoss(n){if(!CUR)return null;const l=n.toLowerCase();return CUR.bosses.find(c=>c.name.toLowerCase()===l)||CUR.bosses.find(c=>l.startsWith(c.name.toLowerCase())||c.name.toLowerCase().startsWith(l.split(" (")[0].split(":")[0]))}
+const FREEUP=[
+ {n:"Fighter torso",any:["Fighter torso","Fighter torso (l)","Bandos chestplate","Torva platebody","Oathplate chest"],how:"Free from Barbarian Assault: +4 Strength, as good as a Bandos chestplate for damage."},
+ {n:"Dragon defender",any:["Dragon defender","Dragon defender (l)","Avernic defender","Avernic defender (l)"],how:"Free from the cyclopes in the Warriors' Guild (130 combined Attack and Strength to enter)."},
+ {n:"Fire cape",any:["Fire cape","Fire cape (l)","Fire max cape","Infernal cape","Infernal max cape"],how:"Beat TzTok-Jad in the Fight Caves. Best melee cape until the Infernal cape, and your ticket into the Inferno."},
+ {n:"Barrows gloves",any:["Barrows gloves","Ferocious gloves"],how:"Finish Recipe for Disaster, then buy them from the chest in Lumbridge Castle's basement. Best all-round gloves for most of the game."},
+ {n:"Helm of neitiznot",any:["Helm of neitiznot","Neitiznot faceguard","Torva full helm","Oathplate helm"],how:"The Fremennik Isles reward: +3 Strength for almost nothing."},
+ {n:"Ava's accumulator",any:["Ava's accumulator","Ava's assembler","Masori assembler","Dizana's quiver","Blessed dizana's quiver","Dizana's quiver (uncharged)","Accumulator max cape","Assembler max cape","Masori assembler max cape","Dizana's max cape"],how:"Animal Magnetism: a ranged cape that picks up your ammo."},
+ {n:"Ava's assembler",any:["Ava's assembler","Masori assembler","Dizana's quiver","Blessed dizana's quiver","Dizana's quiver (uncharged)","Assembler max cape","Masori assembler max cape","Dizana's max cape"],q:"Dragon Slayer II",how:"Give Ava a Vorkath's head and 75 mithril arrows: best ranged cape until Dizana's quiver."},
+ {n:"Imbued god cape",ic:"Imbued saradomin cape",any:["Imbued saradomin cape","Imbued guthix cape","Imbued zamorak cape","Imbued saradomin max cape","Imbued guthix max cape","Imbued zamorak max cape"],how:"Mage Arena II in the Wilderness: the best magic cape for almost every setup."}];
+const KEYQ=[["Dragon Slayer I","Anti-dragon shield and rune platebodies; needed for every dragon."],["Animal Magnetism","Ava's device, a free ranged cape that saves your ammo."],["Priest in Peril","Opens Morytania: Barrows, the Nightmare and Theatre of Blood."],["Monkey Madness I","Dragon scimitar and gnome gliders."],["Lost City","Zanaris and the dragon dagger and longsword."],["Fairytale II - Cure a Queen","Fairy rings, the fastest way around the map (they work part-way through the quest)."],["Heroes' Quest","Dragon mace and the Heroes' Guild."],["The Fremennik Isles","Helm of neitiznot."],["Desert Treasure I","Ancient Magicks: Ice Barrage for multi-target and tasks."],["Lunar Diplomacy","Lunar spells (Vengeance once you add Dream Mentor)."],["Recipe for Disaster","Barrows gloves, the best gloves for most of the game."],["King's Ransom","With the Knight Waves training ground, unlocks Piety and Chivalry."],["Regicide","Tirannwn and Zulrah; leads into Song of the Elves."],["Dragon Slayer II","Vorkath, Ava's assembler and the Myths' Guild."],["Song of the Elves","Prifddinas, the Gauntlet, Zalcano and crystal gear."],["Monkey Madness II","Demonic gorillas: zenyte shards for Anguish, Torture, Tormented and Suffering."],["Sins of the Father","Darkmeyer and the Blisterwood flail."],["A Kingdom Divided","Thralls on the Arceuus spellbook."],["Children of the Sun","Varlamore: the Fortis Colosseum and the Hueycoatl."],["Perilous Moons","Moons of Peril and their armour sets."],["Secrets of the North","Phantom Muspah."],["Beneath Cursed Sands","Tombs of Amascut."],["Desert Treasure II - The Fallen Empire","Duke Sucellus, the Leviathan, the Whisperer and Vardorvis: Virtus and the four rings."],["While Guthix Sleeps","Tormented demons and the Fractured Archive."],["The Final Dawn","Arkan blade and Doom of Mokhaiotl."],["The Frozen Door","Nex."]];
+const DREW={"Western Provinces|hard":"Elite void","Kandarin|hard":"10% more often enchanted bolt effects"};
+function route(){const L=xget("ladder.json");const out={boss:[],gear:[],unlock:[],skill:[],start:null};const st=stats();const qs=qState();const hasQ=qs.size>0;
+ const U=nextUps();
+ /* bossing */
+ let yourTier=-1;if(L&&st.length){for(let t=0;t<LTIER.length;t++){const bs=L.bosses.filter(b=>b.t===t);if(bs.length&&bs.filter(b=>bossReq(b).ready).length/bs.length>=.6)yourTier=t}
+  const B=L.bosses.map(b=>({b,r:bossReq(b),p:bossProg(b),c:ladBoss(b.n)}));
+  const hunt=B.filter(x=>x.r.ready&&x.c&&!x.b.k&&x.b.t<=Math.max(yourTier,1)).map(x=>({...x,ups:(x.c.drops||[]).filter(d=>U.has(d)&&!has(d)&&!/special/.test(U.get(d).why))})).filter(x=>x.ups.length).sort((a,b)=>b.b.t-a.b.t)[0];
+  if(hunt)out.boss.push({t:"Upgrade",ic:hunt.ups[0],h:`Farm ${wl(hunt.b.w,hunt.b.n)}`,p:`Drops ${hunt.ups.slice(0,2).map(n=>`${wl(n)} (your ${esc(U.get(n).why)})`).join(" and ")}.${hunt.p.kc?` You're on ${fmt(hunt.p.kc)} kills.`:""}`,go:"bosses"});
+  const lad=B.filter(x=>x.r.ready&&x.p.done===false&&x.b.t>=yourTier-1&&x.b.t<=yourTier&&(!hunt||x.b!==hunt.b)).sort((a,b)=>a.b.t-b.b.t);
+  for(const x of lad.slice(0,hunt?1:2))out.boss.push({t:LTIER[x.b.t],ic:x.c&&x.c.drops&&x.c.drops[x.c.drops.length-1],h:`First kill: ${wl(x.b.w,x.b.n)}`,p:(x.c?esc(x.c.why)+" ":"")+`You meet the wiki's recommended levels${x.b.q.length?" and quests":""} for this ${LTIER[x.b.t].toLowerCase()}-tier boss.`,go:"bosses"});
+  const up=B.filter(x=>!x.r.ready&&x.p.done!==true&&x.b.t===yourTier+1).sort((a,b)=>a.r.gap-b.r.gap)[0];
+  if(up)out.boss.push({t:"Step up",ic:up.c&&up.c.drops&&up.c.drops[up.c.drops.length-1],h:`Work towards ${wl(up.b.w,up.b.n)}`,p:`Next tier on the ladder (${LTIER[up.b.t]}). You still need ${esc(needTxt(up.r))}.`});
+  out.tier=yourTier}
+ if(data.combat_achievements){const tiers=Object.entries(data.combat_achievements.tiers||{}).filter(([k,v])=>!v.complete).sort((a,b)=>(a[1].tasks_total-a[1].tasks_completed)-(b[1].tasks_total-b[1].tasks_completed));if(tiers[0]&&out.boss.length<4){const [k,v]=tiers[0];out.boss.push({t:"Tasks",ic:"Ghommal's hilt 1",h:`${k[0].toUpperCase()+k.slice(1)} combat achievements: ${v.tasks_total-v.tasks_completed} tasks left`,p:"Your closest unfinished tier. See the Combat tasks tab.",go:"ca"})}}
+ /* gear: free upgrades first, then the best value buy from the DPS calculator */
+ if(data.bank||data.equipment){for(const f of FREEUP){if(out.gear.length>=2)break;if(hasAny(f.any))continue;if(f.q&&hasQ&&qs.get(f.q)!=="FINISHED")continue;if(f.n==="Ava's assembler"&&!hasAny(FREEUP[5].any))continue;out.gear.push({t:"Free",ic:f.ic||f.n,goal:{type:"item",name:f.ic||f.n},h:`Get ${wl(f.ic||f.n,f.n)}`,p:esc(f.how)})}
+  if(UPG&&!UPG.busy&&!UPG.err&&PR){const n=UPG.n||1;const Ls=Object.values(UPG.items).filter(I=>I.top>=.01).map(I=>{const pr=price(I.it.name,I.it.id);return {...I,pr,avg:I.sum/n,cost:pr/(I.sum/n*100)}}).filter(x=>x.pr>0&&x.avg>0);
+   const bv=bankValue();const aff=Ls.filter(x=>(bv==null||x.pr<=bv*1.05)&&(x.avg>=.01||x.top>=.05));const val=[...aff].sort((a,b)=>a.cost-b.cost)[0];const big=[...aff].sort((a,b)=>b.avg-a.avg)[0];
+   const row=(x,lab)=>({t:lab,ico:ICO(x.it.id,"","s"),goal:{type:"item",name:x.it.name},h:`Buy ${wl(x.it.name)}`,p:`+${(x.avg*100).toFixed(1)}% average DPS (up to +${(x.top*100).toFixed(1)}% at ${esc(x.topB)}) for about ${gp(x.pr)}, so ${gp(x.cost)} per +1%.`,go:"calc"});
+   if(val)out.gear.push(row(val,"Best value"));if(big&&big!==val)out.gear.push(row(big,"Biggest gain"));
+   if(!aff.length&&Ls.filter(x=>x.avg>=.01).length)out.gear.push({t:"Save up",ico:ICO((Ls.splice(0,Ls.length,...Ls.filter(x=>x.avg>=.01).sort((a,b)=>a.cost-b.cost)),Ls[0]).it.id,"","s"),h:`Save for ${wl(Ls[0].it.name)}`,p:`Best value upgrade, about ${gp(Ls[0].pr)}. More than your bank is worth right now.`,go:"calc"});
+   if(!Ls.length&&!out.gear.length)out.gear.push({t:"Done",h:"Nothing you can buy improves your DPS at these bosses",p:`Checked ${esc(UPG.bosses.join(", "))}. Change the boss list on the Tools tab.`,go:"calc"})}
+  else if(PR&&data.bank)out.gear.push({t:"Working",h:"Finding your best buy…",p:"Trying every item you don't own in your best setups at the bosses you fight. This updates by itself in a few seconds.",wait:true})}
+ /* unlocks: key quests in the wiki's optimal order, then a diary */
+ if(hasQ){const open=KEYQ.filter(([n])=>qs.has(n)&&qs.get(n)!=="FINISHED").map(([n,why])=>({n,why,c:qCheck(n)}));
+  const rdy=open.filter(x=>x.c&&!x.c.miss.length).slice(0,2);for(const x of rdy)out.unlock.push({t:"Quest",ic:"Quest point cape",h:wl(x.n),p:esc(x.why)+' <span class="ok">Ready to start.</span>',go:"quests"});
+  const blk=open.find(x=>!(x.c&&!x.c.miss.length));if(blk&&out.unlock.length<3)out.unlock.push({t:"Quest",ic:"Quest point cape",h:wl(blk.n),p:esc(blk.why)+(blk.c?` Needs ${esc(blk.c.miss.slice(0,4).join(", "))}${blk.c.miss.length>4?"…":""}.`:""),go:"quests"})}
+ const pl=lvlOf("Prayer");for(const [pn,lv,scr] of [["Rigour",74,"Dexterous prayer scroll"],["Augury",77,"Arcane prayer scroll"]])if(pl!=null&&pl>=lv&&!ticks[pn]&&out.unlock.length<4&&!out.unlock.some(x=>x.t==="Prayer")){const pr=price(scr);out.unlock.push({t:"Prayer",ic:scr,h:wl(pn),p:`Read ${/^[AEIOU]/.test(scr)?"an":"a"} ${wl(scr)}${pr?` (about ${gp(pr)})`:""}. One of the biggest DPS boosts in the game. Tick it off on the Bosses tab once unlocked.`,go:"bosses"})}
+ if(data.diaries&&out.unlock.length<4){const c=[];for(const [a,tiers] of Object.entries(data.diaries.diaries||{}))for(const t of ["easy","medium","hard","elite"]){const x=tiers[t];if(x&&!x.complete){const bl=diaryBlockers(a,t);c.push({a,t,x,bl,miss:bl?bl.miss.length:9,ti:["easy","medium","hard","elite"].indexOf(t)});break}}
+  c.sort((p,q)=>(p.miss>0)-(q.miss>0)||(DREW[q.a+"|"+q.t]?1:0)-(DREW[p.a+"|"+p.t]?1:0)||p.ti-q.ti||p.miss-q.miss);const d=c[0];
+  if(d)out.unlock.push({t:"Diary",ic:"Achievement diary cape",goal:{type:"diary",area:d.a,tier:d.t},h:`${wl(d.a+" Diary",d.a+" "+d.t)} diary`,p:(DREW[d.a+"|"+d.t]?esc(DREW[d.a+"|"+d.t])+". ":"")+(d.bl&&d.bl.miss.length?"Skills still needed: "+esc(d.bl.miss.map(m=>m.skill+" "+m.need).join(", "))+".":`Your levels meet every task; ${d.x.tasks_done} tasks already done.`),go:"diaries"})}
+ /* skills: the level that unlocks the most for the XP it costs */
+ if(st.length){const need={};const add=(s,l,lab,other)=>{const v=lvlOf(s);if(v==null||v>=l||l>99)return;(need[s]=need[s]||[]).push({l,lab,full:!other})};
+  if(L)for(const b of L.bosses)if(b.t<=Math.max(yourTier,0)+1&&bossProg(b).done!==true){const r=bossReq(b);for(const [s,l] of Object.entries(b.s))add(s,l,b.n,r.mq.length+r.miss.filter(m=>m.s!==s).length)}
+  if(hasQ)for(const [n] of KEYQ)if(qs.has(n)&&qs.get(n)!=="FINISHED"){const c=qCheck(n);if(c)for(const [s,l] of c.skills)add(s,l,n,c.miss.length-c.skills.filter(x=>x[0]===s).length)}
+  if(data.diaries)for(const [a,tiers] of Object.entries(data.diaries.diaries||{}))for(const t of ["easy","medium","hard","elite"]){const x=tiers[t];if(x&&!x.complete){const bl=diaryBlockers(a,t);if(bl)for(const m of bl.miss)add(m.skill,m.need,a+" "+t+" diary",bl.miss.filter(x=>x.skill!==m.skill).length);break}}
+  const cand=[];for(const [s,list] of Object.entries(need)){const cur=st.find(x=>x.name===s);if(!cur)continue;for(const l of [...new Set(list.map(x=>x.l))]){const inl=list.filter(x=>x.l<=l);const full=[...new Set(inl.filter(x=>x.full).map(x=>x.lab))];const part=[...new Set(inl.filter(x=>!x.full).map(x=>x.lab))].filter(x=>!full.includes(x));const xp=XP[l]-cur.xp;cand.push({s,l,full,part,xp,score:(full.length+.3*part.length)/(xp/1e6+.3)})}}
+  cand.sort((a,b)=>b.score-a.score);const used=new Set();for(const c of cand){if(used.has(c.s))continue;used.add(c.s);out.skill.push({t:"Skill",ic:null,sk:c.s,goal:{type:"skill",skill:c.s,level:c.l},h:`${wl(c.s,c.s)} to ${c.l}: ${fmt(c.xp)} XP`,p:(c.full.length?`Unlocks ${c.full.slice(0,4).map(esc).join(", ")}${c.full.length>4?` and ${c.full.length-4} more`:""}. `:"")+(c.part.length?`${c.full.length?"Also needed":"Needed"} for ${c.part.slice(0,4).map(esc).join(", ")}${c.part.length>4?` and ${c.part.length-4} more`:""}, which need other things too.`:""),go:"progress"});if(out.skill.length>=2)break}
+  if(!out.skill.length){const near=st.filter(s=>s.lvl<99).sort((a,b)=>(X99-a.xp)-(X99-b.xp))[0];if(near)out.skill.push({t:"99",sk:near.name,goal:{type:"skill",skill:near.name,level:99},h:`${wl(near.name,near.name)} to 99: ${fmt(X99-near.xp)} XP`,p:"Nothing you're working towards needs more levels, so this is your closest 99.",go:"progress"})}}
+ out.start=out.gear.find(x=>x.t==="Free")||out.unlock.find(x=>/Ready to start/.test(x.p))||out.boss.find(x=>x.t==="Upgrade")||out.unlock.find(x=>x.t==="Prayer")||out.boss[0]||out.gear.find(x=>!x.wait)||out.skill[0]||null;
+ return out}
+function routeHtml(){if(!hasDataNow())return "";const R=route();const lane=(key,title,ic,note)=>{const rows=R[key];if(!rows.length)return "";
+  return `<div class="rlane"><h3>${ic}${title}</h3>${note?`<p class="note">${note}</p>`:""}${rows.map((x,i)=>`<div class="goal${x===R.start?" rstart":""}${x.wait?" rwait":""}"><span class="tag">${x===R.start?"Start here":esc(x.t)}</span><b>${x.ico||(x.ic?icn(x.ic,"s")+" ":x.sk?skimg(x.sk.toLowerCase())+" ":"")}${x.h}</b>${x.goal?goalBtn(x.goal):""}<p>${x.p}${x.go?` <a class="rgo" href="#${x.go}">Details</a>`:""}</p></div>`).join("")}</div>`};
+ const body=lane("boss","Bossing",icn("Slayer helmet","s")+" ",R.tier>=0?`Your level fits the <b>${LTIER[R.tier]}</b> tier of the wiki's ${wl("Guide:Bossing Ladder","Bossing Ladder")}.`:"")+lane("gear","Gear",icn("Bandos chestplate","s")+" ","Free upgrades first, then the best buy for your bank.")+lane("unlock","Unlocks",icn("Quest point cape","s")+" ","Big unlocks in the wiki's optimal quest order.")+lane("skill","Skills",skimg("overall")+" ","The level that unlocks the most for the XP it costs.");
+ return body||"<p>Nothing flagged. Load more export files (quests, diaries, collection log, bank) for a fuller route.</p>"}
+function refreshRoute(){const el=document.getElementById("route");if(el)el.innerHTML=routeHtml()}
+
 function vEmpty(){return `<div class="drop"><h2>Load your account</h2>
 <p>Everything stays in this browser. Nothing is uploaded.</p>
 <ol class="steps"><li>In RuneLite, open the Plugin Hub and install <b>Character Export</b> (by DZWNK).</li>
@@ -365,13 +439,11 @@ function vOverview(){const st=stats();const tl=st.reduce((a,s)=>a+s.lvl,0),mx=st
  const cad=ca.reduce((a,[k,v])=>a+v.tasks_completed,0),cat=ca.reduce((a,[k,v])=>a+v.tasks_total,0),cap=ca.reduce((a,[k,v])=>a+v.tasks_completed*(pts[k]||0),0);
  const ce=clogEntries();const co=ce.reduce((a,e)=>a+e.items.filter(i=>i.obtained).length,0),ct=ce.reduce((a,e)=>a+e.items.length,0);
  const TGO=[[/level|99/,"skills"],[/Diary/,"diaries"],[/CA points/,"ca"],[/Log slots/,"clog"],[/Bank value/,"items"],[/Quests/,"bosses"]];const tile=(v,l,ic)=>{const go=(TGO.find(([re])=>re.test(l))||[])[1];return go?`<button class="tile tlink" data-tab="${go}">${ic||""}<div><b>${v}</b><span>${l}</span></div></button>`:`<div class="tile">${ic||""}<div><b>${v}</b><span>${l}</span></div></div>`};
- const G=goals();
  return `<div class="tiles">${st.length?tile(fmt(tl),`Total level of ${fmt(mx)}`,skimg("overall"))+tile(combatLvl(st),"Combat level",skimg("combat"))+tile(`${n99}/${st.length}`,"Skills at 99",icn("Max cape")):""}
 ${q?tile(`${qd}/${qt}`,"Quests finished",icn("Quest point cape")):""}${dd.length?tile(`${dd.filter(x=>x.complete).length}/${dd.length}`,"Diary tiers done",icn("Achievement diary cape")):""}
 ${ca.length?tile(fmt(cap),`CA points, ${fmt(cad)}/${fmt(cat)} tasks`,icn("Ghommal's hilt 1")):""}${ce.length?tile(`${fmt(co)}/${fmt(ct)}`,`Log slots, ${ce.length} pages read`,icn("Collection log")):""}${bankValue()!=null?tile(gp(bankValue()),"Bank value (GE)",icn("Coins")):""}</div>
 ${goalsHtml()}<div class="ov"><section><h2>Skills</h2>${skillGrid(st)}<p class="note">Bar shows progress to 99 by XP. ${data._loaded?"Loaded "+esc(data._loaded)+".":""}</p></section>
-<section class="panel"><h2>What to do next</h2>${G.length?G.slice(0,12).map(x=>`<div class="goal"><span class="tag">${esc(x.t)}</span><b>${x.ic?icn(x.ic,"s")+" ":""}${x.h}</b>${x.goal?goalBtn(x.goal):""}<p>${x.p}</p></div>`).join(""):"<p>Nothing flagged. Load more export files for better suggestions.</p>"}
-${G.length>12?`<p class="note">${G.length-12} more across the other tabs.</p>`:""}</section></div>
+<section class="panel"><h2>What to do next</h2><div id="route">${routeHtml()}</div></section></div>
 ${gearGoalsHtml()}${missingNote()}${staleNote()}`}
 function staleNote(){const ts=data._loadedTs||Date.parse(data._loaded);if(!ts||data._sample)return"";const d=Math.floor((Date.now()-ts)/864e5);return d>=3?`<p class="banner" style="margin-top:16px">Your files were loaded ${d} days ago. Load them again to refresh your progress (and add a point to your Progress history).</p>`:""}
 function missingNote(){const miss=[["bank","bank (open your bank in game)"],["collection_log","collection log (open each log page)"],["diaries","diaries"],["combat_achievements","combat achievements"],["quests","quests"]].filter(([k])=>!data[k]).map(x=>x[1]);return miss.length&&!data._sample?`<p class="note" style="margin-top:16px">Not loaded yet: ${esc(miss.join(", "))}. Suggestions get better with every file.</p>`:""}
@@ -841,7 +913,7 @@ function endgameHtml(){const st=stats();const rows=[];const row=(ic,name,done,pr
  return `<h2>Endgame checklist</h2><div class="scroll panel" style="margin-bottom:24px"><table class="stack"><thead><tr><th>Status</th><th>Goal</th><th>Progress</th><th></th></tr></thead><tbody>${rows.join("")}</tbody></table><p class="note">Readiness compares your best owned setup with best in slot on the final boss, with the same engine as Boss setups.</p></div>`}
 
 function switchAcct(id,quiet){ACC.active=id;saveAcc();sample=false;data=LS.get(AK(KEY),{})||{};ticks=LS.get(AK(TKEY),{})||{};PINS=LS.get(AK(PKEY),{})||{};PH=new Set(LS.get(AK(PHKEY),[])||[]);DLY=LS.get(AK(DKEY),{})||{};UPG=null;WOMG=null;HIST=LS.get(AK(HKEY),[]);if(!Array.isArray(HIST))HIST=[];GOALS=LS.get(AK(GKEY),[]);if(!Array.isArray(GOALS))GOALS=[];
- GPRES=null;for(const k in SLRESM)delete SLRESM[k];for(const k in EG)delete EG[k];buildOwned();if(ENG)cacheLoad();if(!quiet){render();window.scrollTo(0,0)}if(!quiet)kickoff()}
+ GPRES=null;UPG=null;for(const k in SLRESM)delete SLRESM[k];for(const k in EG)delete EG[k];buildOwned();if(ENG)cacheLoad();if(!quiet){render();window.scrollTo(0,0)}if(!quiet)kickoff()}
 function removeAcct(id){for(const b of ABASES())LS.del(b+"::"+id);ACC.list=ACC.list.filter(x=>x.id!==id);switchAcct(ACC.list[0]?ACC.list[0].id:null,true);saveAcc()}
 function acctBar(){if(!ACC.list.length&&!sample)return"";const cur=ACC.list.find(x=>x.id===ACC.active);
  return `<div class="accts" role="group" aria-label="Accounts">${sample?'<span class="acc on" aria-current="true">Sample account</span>':""}${ACC.list.map(a=>`<button class="acc${!sample&&a.id===ACC.active?" on":""}" data-acc="${esc(a.id)}" ${!sample&&a.id===ACC.active?'aria-current="true"':""}>${esc(a.name)}${a.tl?`<small>${fmt(a.tl)}</small>`:""}</button>`).join("")}<button class="acc add" data-act="addacct" title="Load another account's Character Export folder">+ Add account</button>${cur&&ACC.list.length>1?`<span class="note accnote">Load files and they go to the account they belong to.</span>`:""}</div>`}
@@ -903,14 +975,14 @@ let UPG=null,upBusy=false;
 function mdFor(b){const E=ENG;if(b.rooms){const room=b.rooms[0];const vs=E.mons.filter(x=>x.m.name===room.mon);const v=vs.find(x=>(x.m.version||"")===(room.ver||""))||vs[0];if(!v)return null;return {md:b.raid?{...v,m:{...v.m,_raid:b.raid},rk:b.raid+":"+((DP.raid[b.raid]||{}).team||1)+":up"}:v,styles:room.styles}}
  const vs=E.mons.filter(x=>x.m.name===b.mon);const md=vs.find(x=>(x.m.version||"")===(b.ver||""))||vs[0];return md?{md,styles:b.styles}:null}
 function upBosses(){const all=SETUPS.bosses;const p=CALC.up||"recent";if(p==="all")return all;if(p==="endgame")return all.filter(b=>["Raids","Endgame","Desert Treasure II"].includes(BGROUP[b.boss]));const rec=(ui.brec||[]).slice(0,8);const L=all.filter(b=>rec.includes(b.boss));return L.length?L:all.filter(b=>["Vorkath","Zulrah","Phantom Muspah","The Leviathan","Vardorvis","Duke Sucellus"].includes(b.boss))}
-async function computeUpg(){if(upBusy)return;upBusy=true;const bosses=upBosses();UPG={busy:true,done:0,n:bosses.length,items:{},bosses:bosses.map(b=>b.boss)};render();
+async function computeUpg(){if(upBusy)return;upBusy=true;const bosses=upBosses();UPG={busy:true,done:0,n:bosses.length,items:{},bosses:bosses.map(b=>b.boss)};if(tab==="calc")render();
  try{for(const b of bosses){const M=mdFor(b);UPG.done++;if(!M){continue}let base=0;const best={};
   for(const k of M.styles){const s1=await stage1A(M.md,k,b.fixed,"bg");if(!s1.mine||!s1.mine.r)continue;const cx=s1.cx,mine=s1.mine;base=Math.max(base,mine.r.dps);
    for(const s of DSLOTS){if(b.fixed&&s in b.fixed)continue;await tick();const cand=[...new Set(s1.anyP[s])].filter(it=>!has(it.name)&&price(it.name,it.id)>0);
     for(const it of cand){let q={...mine.eq,[s]:it};if(s==="weapon"){if(it.isTwoHanded)q.shield=null;if(k==="ranged"){const oa=s1.ownP.ammo.filter(a=>ammoFor(it,[a]).length);q.ammo=bestAmmo(it,oa.length?oa:s1.anyP.ammo,cx,q);if(q.ammo&&!has(q.ammo.name))continue}}else if(s==="ammo"&&k==="ranged"&&!ammoFor(mine.eq.weapon,[it]).length)continue;else if(s==="shield"&&mine.eq.weapon&&mine.eq.weapon.isTwoHanded)continue;
      const r=evalEq(q,cx);if(r&&r.dps>(best[it.name]?best[it.name].d:0))best[it.name]={d:r.dps,it,slot:s}}}}
   if(base>0)for(const [n,v] of Object.entries(best)){const g=(v.d-base)/base;if(g<=.001)continue;const I=UPG.items[n]||(UPG.items[n]={it:v.it,slot:v.slot,sum:0,cnt:0,top:0,topB:""});I.sum+=g;I.cnt++;if(g>I.top){I.top=g;I.topB=b.boss}}
-  if(tab==="calc")render()}}catch(e){UPG.err=e.message;console.error(e)}UPG.busy=false;upBusy=false;if(tab==="calc")render()}
+  if(tab==="calc")render()}}catch(e){UPG.err=e.message;console.error(e)}UPG.busy=false;upBusy=false;if(tab==="calc")render();else if(tab==="overview")refreshRoute()}
 function vUpg(){if(!PR)return '<div class="panel"><p>GE prices are needed for this calculator.</p></div>';if(!data.bank)return need("bank.json");
  const P=[["recent","Bosses you've looked at recently"],["endgame","Raids and endgame bosses"],["all","All 60 bosses (slow)"]];const p=CALC.up||"recent";
  let body="";if(!ENG)body='<p class="note">The DPS engine loads when you press the button.</p>';
@@ -1039,8 +1111,8 @@ const CKEY="osrs-cache";
 const ckSig=()=>JSON.stringify([ACC.active,data._loadedTs||data._loaded||0,[...PH].sort().join(","),DP.pot,DP.spell,ticks.Rigour,ticks.Augury,ENG?ENG.items.length:0]);
 const plainW=w=>w?{name:w.name,id:w.id}:w;
 function cacheSave(){if(data._sample||!ENG)return;try{const sl={};for(const [m,v] of Object.entries(SLRESM))if(v&&!v.err&&v.rows)sl[m]={tot:v.tot,rows:v.rows.map(r=>({...r,md:r.md?{label:r.md.label}:null,best:r.best?{...r.best,w:plainW(r.best.w)}:null}))};
- const gp=GPRES&&!GPRES.err?Object.fromEntries(Object.entries(GPRES).map(([b,v])=>[b,{...v,k:v.k?{k:v.k.k,w:plainW(v.k.w)}:null}])):null;LS.set(AK(CKEY),{sig:ckSig(),gp,sl})}catch(e){}}
-function cacheLoad(){if(data._sample||!ENG)return;const c=LS.get(AK(CKEY),null);if(!c||c.sig!==ckSig())return;if(c.gp&&!GPRES)GPRES=c.gp;if(c.sl)for(const [m,v] of Object.entries(c.sl))if(!SLRESM[m])SLRESM[m]=v}
+ const gp=GPRES&&!GPRES.err?Object.fromEntries(Object.entries(GPRES).map(([b,v])=>[b,{...v,k:v.k?{k:v.k.k,w:plainW(v.k.w)}:null}])):null;const up=UPG&&!UPG.busy&&!UPG.err?{n:UPG.n,bosses:UPG.bosses,items:Object.fromEntries(Object.entries(UPG.items).map(([k,v])=>[k,{...v,it:{name:v.it.name,id:v.it.id}}]))}:null;LS.set(AK(CKEY),{sig:ckSig(),gp,sl,up})}catch(e){}}
+function cacheLoad(){if(data._sample||!ENG)return;const c=LS.get(AK(CKEY),null);if(!c||c.sig!==ckSig())return;if(c.gp&&!GPRES)GPRES=c.gp;if(c.sl)for(const [m,v] of Object.entries(c.sl))if(!SLRESM[m])SLRESM[m]=v;if(c.up&&!UPG&&JSON.stringify(c.up.bosses)===JSON.stringify(upBosses().map(b=>b.boss)))UPG={...c.up,busy:false}}
 const hasDataNow=()=>Object.keys(data).some(k=>!k.startsWith("_"));
 function kickoff(){if(!hasDataNow())return;loadEngine().then(()=>{setTimeout(()=>{wkGet("fg").catch(()=>{});setTimeout(()=>wkGet("bg").catch(()=>{}),1500)},300);cacheLoad();if(["calc","slayer","overview","clog"].includes(tab))render();warmUp()}).catch(()=>{})}
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
@@ -1050,6 +1122,7 @@ async function warmUp(){const my=++warmGen;const alive=()=>my===warmGen&&hasData
  const free=async()=>{while(alive()&&(dRun!==null||upBusy))await pause(300)};
  try{await free();if(!alive())return;if(!GPRES&&!gpBusy){await computeGP();cacheSave()}
   await free();if(!alive())return;if(!SLRESM[slM]&&!slBusy){await computeSlayer();cacheSave()}
+  await free();if(!alive())return;if(!UPG&&!upBusy&&PR&&data.bank){await computeUpg();cacheSave()}
   const names=[...new Set([DP.boss,...(ui.brec||[])])].filter(n=>SETUPS.bosses.some(b=>b.boss===n)).slice(0,6);
   for(const n of names){await free();if(!alive())return;const S=monSelFor(n);for(const k of S.styles){const key=sig(S.md,k);if(RES1[key])continue;if(!alive())return;const r=await stage1A(S.md,k,S.b&&S.b.fixed,"bg");if(!RES1[key])RES1[key]=r}}
  }catch(e){console.error(e)}}
@@ -1142,7 +1215,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.13.2";
+const APPV="2026.12.13.3";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});

@@ -1,1 +1,1 @@
-{"version": "2026.12.13.13", "notes": "Connect export folder now walks you through a one-time setup that works with Chrome's block on hidden folders like .runelite."}
+{"version": "2026.12.13.14", "notes": "Sync by just typing your RuneScape name. No files or setup needed: stats, quests, diaries, combat achievements and your whole collection log with item counts come from RuneProfile, and it checks for updates by itself."}

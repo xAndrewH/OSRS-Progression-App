@@ -1,7 +1,7 @@
 {
  "name": "OSRS Planner",
  "short_name": "OSRS Planner",
- "description": "Plan your Old School RuneScape account from your Character Export files.",
+ "description": "Plan your Old School RuneScape account: type your name or load your Character Export files.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

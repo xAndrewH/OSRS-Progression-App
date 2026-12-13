@@ -112,7 +112,8 @@ code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:13px;o
 .phbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);background:var(--panel2);border-radius:3px;font-size:13px}.phbtns{display:flex;gap:6px}
 .news{margin-bottom:12px}.news h3{margin:4px 0 8px;font-size:18px}.news h3 a{color:var(--acc)}.news .nh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.news p{margin:6px 0}
 #foot{margin-top:40px;padding-bottom:40px;font-size:13px}#foot .credits summary{cursor:pointer;color:var(--ink)}#foot ul{margin:8px 0;padding-left:20px}#foot li{margin:4px 0}#foot a{color:var(--acc)}
-#updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:min(680px,calc(100vw - 32px));box-sizing:border-box;padding:10px 14px;background:#3e3529;color:#f3e6c9;border:2px solid #2a241c;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.35)}#updbar .mute{color:#cdb994}
+#updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:min(680px,calc(100vw - 32px));box-sizing:border-box;padding:10px 14px;background:#3e3529;color:#f3e6c9;border:2px solid #2a241c;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.35)}#updbar .mute{color:#cdb994}#updbar[hidden]{display:none}
+#syncguide{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px}#syncguide[hidden]{display:none}#syncguide .sg{background:#e2dbc8;color:#2a241c;border:2px solid #2a241c;border-radius:4px;max-width:560px;width:100%;padding:18px 20px;box-shadow:0 10px 30px rgba(0,0,0,.4)}#syncguide h3{margin:0 0 10px}#syncguide ol{margin:0 0 12px;padding-left:20px;line-height:1.5}#syncguide .sgp{display:flex;gap:8px;margin:0 0 12px}#syncguide .sgp input{flex:1;min-width:0;font:13px ui-monospace,Consolas,monospace;padding:8px;border:1px solid #8a7a5c;background:#f3ecd9;color:#2a241c}#syncguide .sgb{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}#syncguide .mute{color:#5c5040;font-size:13px}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:14px}.dly{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}.dly:last-child{border-bottom:0}.dly input{margin-top:4px;width:18px;height:18px}
 .runr{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.rlx{margin-top:14px}.rlx .seg{display:flex;gap:6px;flex-wrap:wrap}#cpbox textarea{width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:6px}
 #syncst{margin:6px 0 0;text-align:right;font-size:13px}#syncst .chk{font-size:13px}#syncst .lnk{color:#ff981f}@media (max-width:560px){#syncst{text-align:left}}
@@ -172,6 +173,7 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </div></header>
 <main class="wrap" id="main"><p>Loading game data…</p></main>
+<div id="syncguide" hidden role="dialog" aria-modal="true" aria-labelledby="sgtitle"><div class="sg"><h3 id="sgtitle">Connect your export folder</h3><ol><li>Click <b>Copy path</b> below.</li><li>Click <b>Choose folder</b>. In the window that opens, click the address bar at the top, paste, and press Enter.</li><li>Click <b>Select Folder</b>, then <b>View files</b> / <b>Allow</b> if the browser asks.</li></ol><div class="sgp"><input id="sgpath" readonly value="%USERPROFILE%\.runelite\character-exporter" aria-label="Folder path"><button class="btn" id="sgcopy">Copy path</button></div><p class="mute">Don't pick your whole user folder or a drive: the browser blocks those as system folders. Pick <b>character-exporter</b> itself. You only do this once; after that the Sync button reads it straight away.</p><div class="sgb"><button class="btn" id="sgcancel">Cancel</button><button class="btn pri" id="sgpick">Choose folder</button></div></div></div>
 <footer class="wrap" id="foot"><div id="updbar" hidden></div>
 <details class="credits"><summary>About and credits <span class="mute" id="appver"></span></summary>
 <p>A free, open-source planner for Old School RuneScape accounts. Your files and progress stay in your own browser; nothing is uploaded.</p>
@@ -1079,7 +1081,7 @@ async function listFsa(h){const out=[];const add=async(dh,dirName)=>{for await(c
 async function syncNow(opt={}){if(SYNC.busy)return;const quiet=!!opt.quiet;SYNC.busy=true;SYNC.msg="";renderSync();
  try{let list;
   if(SYNC.mode==="desktop"){list=await listDesktop()}
-  else if(SYNC.mode==="fsa"){if(!SYNC.handle){if(quiet)return;let h;try{h=await window.showDirectoryPicker({id:"osrs-exporter",mode:"read",startIn:"documents"})}catch(e){if(e&&e.name==="AbortError")return;throw e}SYNC.handle=h;try{await idb("put",h)}catch(_){} }
+  else if(SYNC.mode==="fsa"){if(!SYNC.handle){if(quiet)return;let h;SYNC.picking=true;renderSync();try{h=await window.showDirectoryPicker({id:"osrs-exporter",mode:"read",startIn:"documents"})}catch(e){if(e&&e.name==="AbortError")return;throw e}finally{SYNC.picking=false}SYNC.handle=h;try{await idb("put",h)}catch(_){} }
    let p=await SYNC.handle.queryPermission({mode:"read"});if(p!=="granted"){if(quiet){SYNC.perm=p;return}p=await SYNC.handle.requestPermission({mode:"read"})}SYNC.perm=p;if(p!=="granted"){SYNC.msg="Permission to read the folder wasn't given.";return}
    list=await listFsa(SYNC.handle)}
   else{$("#fileIn").click();return}
@@ -1095,7 +1097,7 @@ async function syncNow(opt={}){if(SYNC.busy)return;const quiet=!!opt.quiet;SYNC.
  finally{SYNC.busy=false;renderSync()}}
 function renderSync(){const box=$("#syncbox"),st=$("#syncst");if(!box||!st)return;const lb=$("#loadBtn");
  const can=SYNC.mode==="desktop"||SYNC.mode==="fsa";
- box.innerHTML=can?`<button class="btn pri" id="syncBtn" ${SYNC.busy?"disabled":""}>${SYNC.busy?"Syncing…":SYNC.mode==="fsa"&&!SYNC.handle?"Connect export folder":"Sync"}</button>`:(SYNC.install==="available"?`<button class="btn" id="syncInstall" title="Installs this planner as an app so it can read your export folder with one click">Install for one-click sync</button>`:SYNC.install==="installed"&&DESK&&DESK.install&&DESK.install.open?`<button class="btn" id="syncOpen">Open the app to sync</button>`:"");
+ box.innerHTML=can?`<button class="btn pri" id="syncBtn" ${SYNC.busy?"disabled":""}>${SYNC.busy?(SYNC.picking?"Choosing folder…":"Syncing…"):SYNC.mode==="fsa"&&!SYNC.handle?"Connect export folder":"Sync"}</button>`:(SYNC.install==="available"?`<button class="btn" id="syncInstall" title="Installs this planner as an app so it can read your export folder with one click">Install for one-click sync</button>`:SYNC.install==="installed"&&DESK&&DESK.install&&DESK.install.open?`<button class="btn" id="syncOpen">Open the app to sync</button>`:"");
  if(lb)lb.textContent=can?"Load files":"Load or refresh files";
  const parts=[];if(can&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(`Synced ${esc(agoTxt(SYNC.last))}`);
  if(can&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(`<label class="chk"><input type="checkbox" id="syncAuto" ${SYNC.auto?"checked":""}> Auto-sync</label>`);
@@ -1107,11 +1109,15 @@ function renderSync(){const box=$("#syncbox"),st=$("#syncst");if(!box||!st)retur
 setInterval(()=>{if(SYNC.auto&&!SYNC.busy&&(SYNC.mode==="desktop"?SYNC.perm==="granted":SYNC.mode==="fsa"&&SYNC.handle&&SYNC.perm==="granted"))syncNow({quiet:true})},60000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SYNC.auto&&!SYNC.busy&&(SYNC.mode==="desktop"?SYNC.perm==="granted":SYNC.mode==="fsa"&&SYNC.handle&&SYNC.perm==="granted"))syncNow({quiet:true});renderSync()});
 setInterval(()=>{const st=$("#syncst");if(st&&!SYNC.busy)renderSync()},30000);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const g=$("#syncguide");if(g&&!g.hidden)g.hidden=true}});
 document.addEventListener("click",async e=>{const t=e.target;
- if(t.closest("#syncBtn")){if(SYNC.mode==="desktop"&&SYNC.perm!=="granted"){try{const r=await DESK.permissions.request(["full-access"]);SYNC.perm=r["full-access"]}catch(_){}if(SYNC.perm!=="granted"){SYNC.msg=SYNC.perm==="denied"?"Full access was turned down. Use Permissions to allow reading your export folder.":"The app can't read files yet.";renderSync();return}}syncNow({});return}
+ if(t.closest("#syncBtn")){if(SYNC.mode==="desktop"&&SYNC.perm!=="granted"){try{const r=await DESK.permissions.request(["full-access"]);SYNC.perm=r["full-access"]}catch(_){}if(SYNC.perm!=="granted"){SYNC.msg=SYNC.perm==="denied"?"Full access was turned down. Use Permissions to allow reading your export folder.":"The app can't read files yet.";renderSync();return}}if(SYNC.mode==="fsa"&&!SYNC.handle){$("#syncguide").hidden=false;$("#sgpick").focus();return}syncNow({});return}
  if(t.closest("#syncInstall")){try{const r=await DESK.install.request();SYNC.install=r==="installed"?"installed":SYNC.install;renderSync();if(r==="installed")toast("Installing. Open the new app, then press Sync.")}catch(_){}return}
  if(t.closest("#syncOpen")){try{await DESK.install.open()}catch(_){}return}
  if(t.closest("#syncPerm")){try{await DESK.permissions.manage();SYNC.perm=await DESK.permissions.state("full-access")}catch(_){}renderSync();return}
+ if(t.closest("#sgcopy")){const i=$("#sgpath"),b=t.closest("#sgcopy");const ok=()=>{b.textContent="Copied"};(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(ok,()=>{i.focus();i.select();try{document.execCommand("copy");ok()}catch(_){}});return}
+ if(t.closest("#sgcancel")||t.id==="syncguide"){$("#syncguide").hidden=true;return}
+ if(t.closest("#sgpick")){$("#syncguide").hidden=true;syncNow({});return}
  if(t.closest("#syncForget")){SYNC.handle=null;SYNC.sig="";idb("del").catch(()=>{});renderSync();return}});
 document.addEventListener("change",e=>{if(e.target.id==="syncAuto"){SYNC.auto=e.target.checked;LS.set("osrs-sync-auto",SYNC.auto)}});
 /* ---------- game updates (OSRS Wiki copies of Jagex's news posts) ---------- */
@@ -1136,7 +1142,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.13";
+const APPV="2026.12.13.2";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});

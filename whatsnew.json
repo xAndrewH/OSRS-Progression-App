@@ -1,1 +1,1 @@
-{"version": "2026.12.13.9", "notes": "Back to working with Character Export from the Plugin Hub, so anyone can use it. Kill counts now also come from the official hiscores (through Wise Old Man), so bosses show as done without opening their collection log pages."}
+{"version": "2026.12.13.10", "notes": "Collection log pages now show the game's count lines (kills, completions, clues completed, rifts closed) from the official hiscores, plus Obtained and items received."}

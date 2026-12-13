@@ -1,1 +1,1 @@
-{"version": "2026.12.13.5", "notes": "Polish pass: Slayer planner now leaves out tasks you can't be given yet, tidier collection log, clearer first-run setup, better phone layouts, and fixes to the overview numbers and news summaries."}
+{"version": "2026.12.13.6", "notes": "Dark theme: tuned colours that pass contrast checks, and a theme button in the header (Auto follows your device, or pick Dark or Light)."}

@@ -1,1 +1,1 @@
-{"version": "2026.12.13.11", "notes": "Collection log item counts: if you use the RuneProfile plugin, every item and how many of each now show (the small yellow numbers), with no page clicking."}
+{"version": "2026.12.13.12", "notes": "Fix: the website can no longer get stuck on \"Couldn't load the game data\". Every file is checked before an update is used, and a broken saved copy repairs itself."}

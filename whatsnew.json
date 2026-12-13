@@ -1,1 +1,1 @@
-{"version": "2026.12.13.10", "notes": "Collection log pages now show the game's count lines (kills, completions, clues completed, rifts closed) from the official hiscores, plus Obtained and items received."}
+{"version": "2026.12.13.11", "notes": "Collection log item counts: if you use the RuneProfile plugin, every item and how many of each now show (the small yellow numbers), with no page clicking."}

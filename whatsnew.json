@@ -1,1 +1,1 @@
-{"version": "2026.12.13.8", "notes": "Works with OSRS Planner Sync: the Your data box shows which plugin wrote your files and warns if two are fighting over them."}
+{"version": "2026.12.13.9", "notes": "Back to working with Character Export from the Plugin Hub, so anyone can use it. Kill counts now also come from the official hiscores (through Wise Old Man), so bosses show as done without opening their collection log pages."}

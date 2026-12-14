@@ -1,1 +1,1 @@
-{"version": "2026.12.13.14", "notes": "Sync by just typing your RuneScape name. No files or setup needed: stats, quests, diaries, combat achievements and your whole collection log with item counts come from RuneProfile, and it checks for updates by itself."}
+{"version": "2026.12.13.15", "notes": "Checked against real account data: Karamja diaries now count correctly, the gear and slayer results no longer restart every time your stats sync, clearer data check and slayer master messages, and tidier phone layouts."}

@@ -11,6 +11,8 @@ A free planner for Old School RuneScape accounts. Type your RuneScape name and i
 
 **Optional, for bank value, gear upgrades and what you own:** also install **Character Export** from the Plugin Hub, open your bank once, and use **Load files** (or drag its folder onto the page). The files are in `%USERPROFILE%\.runelite\character-exporter` on Windows. Chrome and Edge users who want those files to sync by themselves can use **Auto-sync a folder (advanced)**, a one-time setup.
 
+**On your phone:** type your name there for everything RuneProfile has. For your bank, gear and inventory, press **Send to phone** next to your account on your computer and open the link (or file) on the phone.
+
 Your data stays in your browser; only your name is sent to RuneProfile and Wise Old Man to look up your public profile. To use it like an app, choose **Install** in Chrome or Edge's address bar or menu.
 
 ## Updates

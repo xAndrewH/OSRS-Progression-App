@@ -172,6 +172,7 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
 .rsnmsg{margin:8px 0 0}.rsnhow{margin:6px 0 14px}.rsnbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .moresrc{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.moresrc summary{cursor:pointer;font-weight:700}.moresrc p{margin:8px 0}
 .phtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}.phtools .phstat{color:var(--mute);font-size:14px;margin-right:auto}.phbar{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.panel.xfer,.panel.sendp{border-color:var(--acc);margin-bottom:16px}.panel.xfer h2,.panel.sendp h2{margin-top:0}
 </style>
 
 </head><body style="margin:0">
@@ -326,6 +327,47 @@ document.addEventListener("submit",e=>{const f=e.target.closest("#rsnForm");if(!
 document.addEventListener("click",e=>{if(ADDING&&e.target.closest("[data-tab],[data-acc]"))ADDING=false},true);
 /* Karamja easy, medium and hard use older varbits that read 1 while a tier is only started. Their per-task varbits are reliable, so use those. */
 function fixDiaries(d){try{const K=d&&d.diaries&&d.diaries.Karamja;if(K)for(const x of ["easy","medium","hard"]){const v=K[x];if(v&&Array.isArray(v.tasks)&&v.tasks.length)v.complete=v.tasks.every(k=>k&&k.complete)}}catch(e){}return d}
+/* ---------- send an account's items to another device ----------
+   The bank, gear and inventory only exist in the export files on the computer. A phone can get everything else
+   from RuneProfile by name, so the link carries just the item lists and placeholder marks, compressed into the
+   part of the address after # (browsers never send that part to the website). A file can carry everything. */
+const SITEURL="https://xandrewh.github.io/OSRS-Progression-App/";const XKEYS=["bank","equipment","inventory","seed_vault"];let XFER=null,SENDP=false,XIMP=0;
+const b64u={enc:u=>{let t="";for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},dec:t=>{const x=atob(t.replace(/-/g,"+").replace(/_/g,"/"));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u}};
+async function zipStr(str){const cs=new CompressionStream("deflate-raw");const w=cs.writable.getWriter();w.write(new TextEncoder().encode(str)).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
+async function unzipStr(u){const ds=new DecompressionStream("deflate-raw");const w=ds.writable.getWriter();w.write(u).catch(()=>{});w.close().catch(()=>{});return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
+const hasItems=()=>!sample&&XKEYS.some(k=>data[k]&&Array.isArray(data[k].items)&&data[k].items.length);
+const acctName=()=>{const a=ACC.list.find(x=>x.id===ACC.active)||{};return String((data.character&&data.character.account_name)||a.rsn||a.name||"Account")};
+function xferPayload(full){const a=ACC.list.find(x=>x.id===ACC.active)||{};const d={};
+ const keys=full?Object.keys(data).filter(k=>!k.startsWith("_")&&data[k]&&typeof data[k]==="object"):XKEYS;
+ for(const k of keys){const c=data[k];if(!c)continue;
+  if(XKEYS.includes(k))d[k]={exported_at:c.exported_at||null,items:(c.items||[]).filter(it=>it&&it.name&&it.name!=="null"&&it.quantity>0).map(it=>{const o={id:it.id,quantity:it.quantity,name:it.name};if(it.placeholder)o.placeholder=true;return o})};
+  else d[k]=c}
+ return {osrs_planner_transfer:1,name:acctName(),rsn:a.rsn||null,sent:new Date().toISOString(),ph:[...PH],data:d}}
+async function xferLink(){return SITEURL+"#send="+b64u.enc(await zipStr(JSON.stringify(xferPayload(false))))}
+function xferCount(P){return XKEYS.reduce((n,k)=>n+((P.data[k]&&P.data[k].items)||[]).length,0)}
+function xferCheck(P){if(!P||P.osrs_planner_transfer!==1||!P.data||typeof P.data!=="object")throw new Error("not a planner transfer");return P}
+async function xferFromHash(){const h=location.hash;if(!h.startsWith("#send="))return false;
+ try{history.replaceState(null,"",location.pathname+location.search+"#overview")}catch(e){}tab="overview";
+ try{XFER=xferCheck(JSON.parse(await unzipStr(b64u.dec(h.slice(6)))))}catch(e){XFER={err:"That link didn't come through whole. Copy it again on your computer and send it in one piece."};console.error(e)}
+ if(SETUPS)render();return true}
+async function xferImport(P){P=xferCheck(P);const nm=String(P.name||"Account").slice(0,40);
+ let a=ACC.list.find(x=>x.name.toLowerCase()===nm.toLowerCase()||(x.rsn||"").toLowerCase()===nm.toLowerCase());
+ if(!a){const cur=ACC.list.find(x=>x.id===ACC.active);if(cur&&!cur.named&&!(LS.get(KEY+"::"+cur.id,{})||{}).character){cur.name=nm;cur.named=true;a=cur}else{a={id:newAid(),name:nm,named:true};ACC.list.push(a)}}
+ if(a.id!==ACC.active||sample)switchAcct(a.id,true);
+ for(const [k,v] of Object.entries(P.data)){if(!v||typeof v!=="object"||k.startsWith("_"))continue;const cur=data[k];if(cur&&ftime(cur)>ftime(v))continue;data[k]=k==="diaries"?fixDiaries(v):v}
+ for(const k of P.ph||[])if(typeof k==="string")PH.add(k);savePH();phv++;
+ if(P.rsn&&!a.rsn)a.rsn=String(P.rsn);
+ ADDING=false;SENDP=false;data._loaded=new Date().toLocaleString();data._loadedTs=Date.now();{const was=CSIG;buildOwned();if(CSIG!==was){GPRES=null;UPG=null;for(const k in SLRESM)delete SLRESM[k]}}save();snapshot();saveAcc();
+ toast(P.data.character?`Added ${nm} from your computer (${fmt(xferCount(P))} items).`:`Added ${nm}'s bank, gear and inventory (${fmt(xferCount(P))} items).`);render();kickoff();
+ if(!data.character||(a.rsn&&data.character._src==="runeprofile"))nameSync(a.rsn||nm,{quiet:!!data.character})}
+function xferHtml(){if(XFER.err)return `<div class="panel xfer" role="alert"><h2>Couldn't read that link</h2><p>${esc(XFER.err)}</p><button class="btn" data-act="xno">Close</button></div>`;
+ const P=XFER,nm=String(P.name||"Account"),ex=ACC.list.find(x=>x.name.toLowerCase()===nm.toLowerCase()||(x.rsn||"").toLowerCase()===nm.toLowerCase()),t=Date.parse(P.sent||"");
+ return `<div class="panel xfer"><h2>Add ${esc(nm)}'s items to this device?</h2><p>${fmt(xferCount(P))} items from the bank, gear and inventory${isNaN(t)?"":`, sent ${esc(agoTxt(t))}`}. ${ex?`They update ${esc(nm)} here.`:`${esc(nm)} is added as an account here; stats, quests, diaries and the collection log come from RuneProfile.`} Only add items you sent yourself.</p><div class="rsnbtns" style="justify-content:flex-start"><button class="btn pri" data-act="xok">Add to this device</button><button class="btn" data-act="xno">Cancel</button></div></div>`}
+function sendHtml(){const nm=acctName();
+ return `<div class="panel sendp" role="region" aria-labelledby="sendh"><h2 id="sendh">Send ${esc(nm)} to your phone</h2>
+<p>Your phone gets stats, quests, diaries, combat tasks and the collection log by itself: open the planner there, type <b>${esc(nm)}</b> and press Sync. Your bank, gear and inventory are only on this computer, so send them with this link. Open it on your phone and they're added there.</p>
+<div class="rsnbtns" style="justify-content:flex-start">${navigator.share?`<button class="btn pri" data-act="xshare">Share link…</button><button class="btn" data-act="xcopy">Copy link</button>`:`<button class="btn pri" data-act="xcopy">Copy link</button>`}<button class="btn" data-act="xfile">Save as a file</button><button class="btn" data-act="xclose">Close</button></div>
+<p class="note">Send the link to yourself in a text, email or chat. It holds a copy of your items and placeholder marks, and nothing is uploaded anywhere. Send a new one when your bank changes. The file holds everything for this account, for a phone without RuneProfile: on the phone press Load files and pick it.</p></div>`}
 function clogEntries(){const RP=rpFor();const C=data.collection_log||(RP?NOCLOG:null);if(!C)return [];const S=xget("clog.json");if(!S)return clogRaw().map(e=>({...e,known:true}));
  const memo=CLOGMEMO.get(C);if(memo&&memo.S===S&&memo.RP===RP)return memo.out;const RQ=RP&&RP.q;
  const raw=clogRaw();const byKey=new Map(raw.map(e=>[clogKey(e.name),e]));const OI=C.obtained_items||null;const NEWI=new Set(Object.keys(C.new_items||{}).map(norm));const used=new Set();const out=[];
@@ -373,10 +415,10 @@ function classify(name,j){const f=name.toLowerCase();if(f.includes("killcount"))
 async function ingest(files){const dir=f=>{const p=f._path||f.webkitRelativePath||"";const i=p.lastIndexOf("/");return i>0?p.slice(0,i):""};const G=new Map();for(const f of files){if(!/\.json$/i.test(f.name))continue;const d=dir(f);if(!G.has(d))G.set(d,[]);G.get(d).push(f)}
  const groups=[...G.values()];const multi=groups.filter(g=>g.some(f=>/character\.json$/i.test(f.name))).length>1;const res=[];
  for(const g of (multi?groups:[groups.flat()])){const r=await ingestOne(g);if(r)res.push(r)}
- if(!res.length){toast("No Character Export files found in that selection.");return}
+ if(!res.length){if(XIMP){XIMP=0;return}toast("No Character Export files found in that selection.");return}XIMP=0;
  const last=res[res.length-1];if(last.id!==ACC.active)switchAcct(last.id,true);
  toast(res.length>1?`Loaded ${res.length} accounts: ${res.map(r=>r.name).join(", ")}.`:`Loaded ${last.n} file${last.n>1?"s":""} into ${last.name}${last.isNew?" (new account)":""}${last.skipped?`, skipped ${last.skipped}`:""}.`);render();kickoff()}
-async function ingestOne(files){let n=0,skipped=0;const inc={};for(const f of files){try{const j=JSON.parse(await f.text());const k=classify(f.name,j);if(!k||["status","recent_events"].some(x=>f.name.includes(x))){skipped++;continue}if(j&&typeof j==="object"&&!Array.isArray(j))j._ft=f.lastModified||Date.now();if(k==="diaries")fixDiaries(j);inc[k]=j;n++}catch(e){skipped++}}
+async function ingestOne(files){let n=0,skipped=0;const inc={};for(const f of files){try{const j=JSON.parse(await f.text());if(j&&j.osrs_planner_transfer===1){await xferImport(j);XIMP++;continue}const k=classify(f.name,j);if(!k||["status","recent_events"].some(x=>f.name.includes(x))){skipped++;continue}if(j&&typeof j==="object"&&!Array.isArray(j))j._ft=f.lastModified||Date.now();if(k==="diaries")fixDiaries(j);inc[k]=j;n++}catch(e){skipped++}}
  if(!n)return null;const nm=inc.character&&inc.character.account_name;let isNew=false;
  if(nm){let a=ACC.list.find(x=>x.name.toLowerCase()===String(nm).toLowerCase());
   if(!a){const cur=ACC.list.find(x=>x.id===ACC.active);if(cur&&!cur.named&&!(LS.get(KEY+"::"+cur.id,{})||{}).character){cur.name=nm;cur.named=true;a=cur}else{a={id:newAid(),name:String(nm),named:true};ACC.list.push(a);isNew=true}}
@@ -531,7 +573,7 @@ ${NS.msg?`<p class="bad rsnmsg" role="alert">${esc(NS.msg)}</p>`:""}</form>
 <details class="moresrc"><summary>Bank, gear and inventory too (optional)</summary>
 <p>For bank value, gear upgrades and what you own, also install <b>Character Export</b> (by DZWNK) from the Plugin Hub, open your bank once, then load its files here. They're in <code>%USERPROFILE%\\.runelite\\character-exporter</code> on Windows.</p>
 <div class="rsnbtns">${SYNC.mode==="desktop"?`<button class="btn" id="syncBtn">Read my export folder</button>`:`<button class="btn" data-act="pick">Choose files</button>${SYNC.mode==="fsa"?`<button class="btn" data-act="connect">Auto-sync a folder (advanced)</button>`:""}`}</div>
-<p class="note">You can also drag the files or the whole folder onto this page.</p></details>
+<p class="note">You can also drag the files or the whole folder onto this page. On a phone? Open the planner on your computer and press <b>Send to phone</b> next to your account.</p></details>
 <div class="rsnbtns">${adding?`<button class="btn" data-act="canceladd">Cancel</button>`:`<button class="btn" data-act="sample">Try a sample account</button>`}</div>
 <p class="note" style="margin-top:14px">Everything stays in this browser. Your name is only sent to RuneProfile and Wise Old Man to look up your public profile. Gear data and DPS engine: OSRS Wiki DPS calculator, ${esc(GEARSRC)}.</p></div>`}
 
@@ -557,7 +599,7 @@ function dataCheckHtml(){if(data._sample||!hasDataNow())return "";const at=x=>{c
  if(ra&&rpk.length){const t=Date.parse(ra.rpAt||"");row("ok","Stats, quests, diaries and combat tasks",`from <a href="https://runeprofile.com/${encodeURIComponent(ra.rsn)}" target="_blank" rel="noopener">RuneProfile</a>${isNaN(t)?"":`, updated ${esc(agoTxt(t))}`}. Its plugin updates your profile every hour while you're logged in, and this page picks that up by itself. For the latest right now, open your collection log in game and press its RuneProfile button, then Sync here.`);
   const fk=["equipment","inventory"].filter(k=>data[k]);if(fk.length)row("ok","Gear and inventory",`from your Character Export files${at(data[fk[0]])?`, ${esc(age(at(data[fk[0]])))}`:""}.`)}
  else row(auto.length?"ok":"todo","Stats, quests, diaries, combat tasks, gear and inventory",auto.length?`update by themselves while you play.${lastAuto?` Last saved ${esc(age(lastAuto))}.`:""}`:"haven't been loaded yet. Log in with the plugin on, then sync.");
- if(ra&&!data.bank&&!data.equipment)row("na","Bank, gear and inventory","optional: install <b>Character Export</b> from the Plugin Hub as well, open your bank once and load its files (Load files at the top) to see bank value, gear upgrades and what you own.");
+ if(ra&&!data.bank&&!data.equipment)row("na","Bank, gear and inventory","optional: install <b>Character Export</b> from the Plugin Hub as well, open your bank once and load its files (Load files at the top) to see bank value, gear upgrades and what you own. On a phone, press <b>Send to phone</b> next to your account on your computer instead.");
  else if(data.bank){const t=at(data.bank);const old=t&&Date.now()-t>3*864e5;row(old?"todo":"ok","Bank",`from the last time you opened it in game${t?`, ${esc(age(t))}`:""}.${old?" Open your bank once to refresh it.":""}`)}else if(!ra)row("todo","Bank","Open your bank in game once.");
  const C=data.collection_log;const RP=rpFor();if(RP&&!(C&&C.obtained_items)){const t=Date.parse(RP.at||"");row("ok","Collection log",`every item and how many of each, from <a href="https://runeprofile.com/${encodeURIComponent(RP.name)}" target="_blank" rel="noopener">RuneProfile</a>${isNaN(t)?"":`, synced ${esc(agoTxt(t))}`}. To refresh it, open the collection log in game and press the RuneProfile button.`)}
  else if(C&&C.obtained_items){const t=Date.parse(C.obtained_items_captured_at||"");const nw=Object.keys(C.new_items||{}).length;row("ok","Collection log",`every item${isNaN(t)?"":`, read ${esc(age(t))}`}${nw?`, plus ${nw} new slot${nw>1?"s":""} since then`:""}. New slots are added as you get them; press Search in the log now and then to refresh counts.`)}
@@ -1040,7 +1082,7 @@ function switchAcct(id,quiet){ACC.active=id;saveAcc();sample=false;data=LS.get(A
  GPRES=null;UPG=null;for(const k in SLRESM)delete SLRESM[k];for(const k in EG)delete EG[k];buildOwned();if(ENG)cacheLoad();if(!quiet){render();window.scrollTo(0,0)}if(!quiet)kickoff()}
 function removeAcct(id){for(const b of ABASES())LS.del(b+"::"+id);ACC.list=ACC.list.filter(x=>x.id!==id);switchAcct(ACC.list[0]?ACC.list[0].id:null,true);saveAcc()}
 function acctBar(){if(!ACC.list.length&&!sample)return"";const cur=ACC.list.find(x=>x.id===ACC.active);
- return `<div class="accts" role="group" aria-label="Accounts">${sample?'<span class="acc on" aria-current="true">Sample account</span>':""}${ACC.list.map(a=>`<button class="acc${!sample&&a.id===ACC.active?" on":""}" data-acc="${esc(a.id)}" ${!sample&&a.id===ACC.active?'aria-current="true"':""}>${esc(a.name)}${a.tl?`<small>${fmt(a.tl)}</small>`:""}</button>`).join("")}<button class="acc add" data-act="addacct" title="Add another account">+ Add account</button>${cur&&ACC.list.length>1?`<span class="note accnote">Load files and they go to the account they belong to.</span>`:""}</div>`}
+ return `<div class="accts" role="group" aria-label="Accounts">${sample?'<span class="acc on" aria-current="true">Sample account</span>':""}${ACC.list.map(a=>`<button class="acc${!sample&&a.id===ACC.active?" on":""}" data-acc="${esc(a.id)}" ${!sample&&a.id===ACC.active?'aria-current="true"':""}>${esc(a.name)}${a.tl?`<small>${fmt(a.tl)}</small>`:""}</button>`).join("")}<button class="acc add" data-act="addacct" title="Add another account">+ Add account</button>${hasItems()?`<button class="acc add" data-act="sendp" aria-expanded="${SENDP}" title="Send this account's bank, gear and inventory to your phone">Send to phone</button>`:""}${cur&&ACC.list.length>1?`<span class="note accnote">Load files and they go to the account they belong to.</span>`:""}</div>`}
 /* ---------- extra data, loaded when first needed ---------- */
 const XD={};
 function xget(f){if(f in XD)return XD[f];XD[f]=null;fetch(f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{XD[f]=j;render()}).catch(()=>{XD[f]=false;render()});return null}
@@ -1353,7 +1395,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.13.16";
+const APPV="2026.12.14.1";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});
@@ -1372,7 +1414,7 @@ function render(){const hasData=Object.keys(data).some(k=>!k.startsWith("_"));sa
  const nm=data.character&&data.character.account_name;$("#acct").textContent=nm?nm:"OSRS progression planner";
  {const ra=rpAcct();$("#acctsub").textContent=data._sample?"Sample account with made-up numbers. Type your RuneScape name to see your own.":hasData?(ra&&data.character&&data.character._src==="runeprofile"?`Progress from RuneProfile${ra.rpAt?", updated "+agoTxt(Date.parse(ra.rpAt)):""}${data.bank&&data.bank._src!=="runeprofile"?", plus your Character Export files":""}.`:`Progress from your Character Export files${data._loaded?", loaded "+data._loaded:""}.`):"Type your RuneScape name to load your account."}
  const V={overview:vOverview,bosses:vBosses,gear:vGear,dps:vDps,diaries:vDiaries,ca:vCA,clog:vClog,skills:vSkills,slayer:vSlayer,progress:vProgress,calc:vCalc,items:vItems,quests:vQuests,dailies:vDailies,news:vNews};
- try{$("#main").innerHTML=ADDING||!hasData?vEmpty(ADDING&&hasData):SUB+V[tab]()}catch(e){$("#main").innerHTML=`<div class="panel"><h2>Something in the files didn't read right</h2><p>${esc(e.message)}</p><button class="btn" data-act="pick">Load files again</button></div>`;console.error(e)}
+ try{$("#main").innerHTML=(XFER?xferHtml():"")+(SENDP&&hasItems()?sendHtml():"")+(XFER&&!XFER.err&&!hasData?"":ADDING||!hasData?vEmpty(ADDING&&hasData):SUB+V[tab]())}catch(e){$("#main").innerHTML=`<div class="panel"><h2>Something in the files didn't read right</h2><p>${esc(e.message)}</p><button class="btn" data-act="pick">Load files again</button></div>`;console.error(e)}
  bind()}
 function bind(){const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
  const deb=(k,id)=>on(id,"input",e=>{ui[k]=e.target.value;clearTimeout(bind.t);bind.t=setTimeout(()=>{const pos=e.target.selectionStart;render();const el=$(id);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(_){}}},200)});
@@ -1415,13 +1457,20 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
  if(a.dataset.act==="addgoal"){const T=ui.gtype||"item";const v=id=>{const el=$(id);return el?el.value:""};addGoal(T==="item"?{type:"item",name:v("#gitem")}:T==="skill"?{type:"skill",skill:v("#gskill"),level:Math.max(2,Math.min(99,+v("#glevel")||99))}:T==="diary"?{type:"diary",area:v("#garea"),tier:v("#gtier")}:T==="ca"?{type:"ca",tier:v("#gtier")}:{type:"custom",text:v("#gtext").trim()});return}
  if(a.dataset.act==="gpcompute"){if(!ENG){loadEngine().then(()=>{computeGP()}).catch(e=>{dErr=e.message;toast(e.message)})}else computeGP();a.textContent="Working out your kill speed…";a.disabled=true;return}
  if(a.dataset.act==="unpin"){delete PINS[a.dataset.pk];savePins();DP.view="mine";render();return}
- if(a.dataset.act==="clearhist"){if(a.dataset.arm){HIST=[];LS.del(AK(HKEY));render()}else{a.dataset.arm=1;a.textContent="Click again to clear";setTimeout(()=>{if(a.isConnected){delete a.dataset.arm;a.textContent="Clear history"}},4000)}return}if(a.dataset.act==="repair"){a.disabled=true;a.textContent="Repairing…";repairCopy().then(()=>location.reload());return}if(a.dataset.act==="pick")$("#fileIn").click();if(a.dataset.act==="connect"){const g=$("#syncguide");if(g){g.hidden=false;$("#sgpick").focus()}}if(a.dataset.act==="sample")loadSample();if(a.dataset.act==="canceladd"){ADDING=false;render()}}});
+ if(a.dataset.act==="clearhist"){if(a.dataset.arm){HIST=[];LS.del(AK(HKEY));render()}else{a.dataset.arm=1;a.textContent="Click again to clear";setTimeout(()=>{if(a.isConnected){delete a.dataset.arm;a.textContent="Clear history"}},4000)}return}if(a.dataset.act==="repair"){a.disabled=true;a.textContent="Repairing…";repairCopy().then(()=>location.reload());return}if(a.dataset.act==="pick")$("#fileIn").click();if(a.dataset.act==="connect"){const g=$("#syncguide");if(g){g.hidden=false;$("#sgpick").focus()}}if(a.dataset.act==="sample")loadSample();if(a.dataset.act==="canceladd"){ADDING=false;render()}
+  if(a.dataset.act==="sendp"){SENDP=!SENDP;render();if(SENDP)window.scrollTo(0,0)}
+  if(a.dataset.act==="xclose"){SENDP=false;render()}
+  if(a.dataset.act==="xno"){XFER=null;render()}
+  if(a.dataset.act==="xok"){const P=XFER;XFER=null;try{xferImport(P)}catch(err){toast("Couldn't add those items.");render()}}
+  if(a.dataset.act==="xcopy"){xferLink().then(u=>navigator.clipboard.writeText(u)).then(()=>toast("Link copied. Send it to yourself and open it on your phone.")).catch(()=>toast("Couldn't copy the link in this browser. Try Save as a file."))}
+  if(a.dataset.act==="xshare"){xferLink().then(u=>navigator.share({title:"OSRS planner: "+acctName(),url:u})).catch(err=>{if(err&&err.name!=="AbortError")toast("Couldn't share. Try Copy link.")})}
+  if(a.dataset.act==="xfile"){try{const u=URL.createObjectURL(new Blob([JSON.stringify(xferPayload(true))],{type:"application/json"}));const l=document.createElement("a");l.href=u;l.download=acctName().replace(/[^A-Za-z0-9 _-]/g,"")+" planner.json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast("Saved. Open the planner on your phone, press Load files and pick that file.")}catch(err){toast("Couldn't save a file here.")}}}});
 document.addEventListener("change",e=>{const dl=e.target.closest("[data-dly]");if(dl){const today=utcDay(Date.now());if(dl.checked)DLY[dl.dataset.dly]=today;else delete DLY[dl.dataset.dly];saveD();render();return}const t=e.target.closest("[data-tick]");if(t){ticks[t.dataset.tick]=t.checked;saveT();render();return}const gd=e.target.closest("[data-goaldone]");if(gd){const g=GOALS[+gd.dataset.goaldone];if(g){g.done=gd.checked;saveGoals();render()}return}const rf=e.target.closest("[data-rf]");if(rf&&RAIDS){const c=raidCfg(rf.dataset.rk);c[rf.dataset.rf]=rf.dataset.rf==="mode"?rf.value:+rf.value;render()}});
 const UKEY="osrs-ui";function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify({tab,boss:DP.boss,ver:DP.ver,room:DP.room,raid:DP.raid,gopen:ui.gopen,gtype:ui.gtype,brec:ui.brec,mon:DP.mon,kind:DP.kind,view:DP.view,task:DP.task,pot:DP.pot,spell:DP.spell,slM,its:ui.its,itf:ui.itf,gs:ui.gearStyle,calc:CALC,gl:ui.gl,newsSeen:ui.newsSeen,newsF:ui.newsF,rmore:ui.rmore}))}catch(e){}}
 try{const u=JSON.parse(localStorage.getItem(UKEY)||"{}");if(u.rmore&&typeof u.rmore==="object")ui.rmore=u.rmore;if(u.tab&&TABS.some(t=>t[0]===u.tab))tab=u.tab;for(const k of ["boss","ver","room","mon","kind","view","task","pot","spell"])if(u[k]!==undefined)DP[k]=u[k];if(u.raid&&typeof u.raid==="object")for(const r of ["cox","tob","toa","tfa"])if(u.raid[r])Object.assign(DP.raid[r],u.raid[r]);if(u.gopen)ui.gopen=true;if(u.gl&&typeof u.gl==="object")ui.gl=u.gl;if(u.newsSeen)ui.newsSeen=u.newsSeen;if(u.newsF)ui.newsF=u.newsF;if(Array.isArray(u.brec))ui.brec=u.brec.slice(0,8);if(u.gtype)ui.gtype=u.gtype;if(u.slM)slM=u.slM;if(u.its)ui.its=u.its;if(u.itf)ui.itf=u.itf;if(u.gs&&STYLES[u.gs])ui.gearStyle=u.gs;if(u.calc&&typeof u.calc==="object")Object.assign(CALC,u.calc)}catch(e){}
 const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;else if(h==="gear"){tab="dps";ui.gopen=true}
 setInterval(()=>{if(tab==="dailies"&&!document.querySelector("input:focus,select:focus,textarea:focus"))render()},30000);
-window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});
+xferFromHash();window.addEventListener("hashchange",()=>{if(location.hash.startsWith("#send=")){xferFromHash();return}const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});
 Promise.all([fetch("gear.json").then(r=>r.json()),fetch("curated.json").then(r=>r.json()),fetch("setups.json").then(r=>r.json()),fetch("iconnames.json").then(r=>r.json()),fetch("ca_bosses.json").then(r=>r.json()),fetch("slayer.json").then(r=>r.json()),fetch("prices.json").then(r=>r.json()).catch(()=>null),fetch("wom.json").then(r=>r.json()).catch(()=>null),fetch("drops.json").then(r=>r.json()).catch(()=>null),fetch("raids.json").then(r=>r.json()).catch(()=>null),fetch("diary_req.json").then(r=>r.json()).catch(()=>null)]).then(([g,c,su,ic,cab,sl,pr,wom,dr,rd,dq])=>{PR=pr;WOM=wom;DROPS=dr;RAIDS=rd;DREQ=dq;GEAR=g.items;GEARSRC="updated "+g.updated;CUR=c;SETUPS=su;ICN=ic;CAB=cab;SLAY=sl;{const N=new Set();for(const x of g.items)N.add(x[0]);for(const b of c.bosses)for(const n of b.drops)N.add(n);if(rd)for(const k of RAIDKEYS)if(rd[k])for(const x of (rd[k].uniq||rd[k].bands[0][1]))N.add(x[0]);const dl=document.createElement("datalist");dl.id="gitems";dl.innerHTML=[...N].sort().map(n=>`<option value="${esc(n)}">`).join("");document.body.appendChild(dl)}kickoff();syncInit();buildOwned();render();try{sessionStorage.removeItem("osrs-repair")}catch(_){}}).catch(async err=>{
  /* the website keeps an offline copy; if a file in it is broken, throw the copy away once and load fresh */
  try{if(window.__SITE&&"serviceWorker" in navigator&&navigator.serviceWorker.controller&&!sessionStorage.getItem("osrs-repair")){sessionStorage.setItem("osrs-repair","1");$("#main").innerHTML=`<div class="panel"><p>Refreshing the planner's saved copy…</p></div>`;await repairCopy();location.reload();return}}catch(_){}

@@ -1,1 +1,1 @@
-{"version": "2026.12.13.15", "notes": "Checked against real account data: Karamja diaries now count correctly, the gear and slayer results no longer restart every time your stats sync, clearer data check and slayer master messages, and tidier phone layouts."}
+{"version": "2026.12.13.16", "notes": "A Mark placeholders button at the top of your bank, with a filter that shows only the items that could be placeholders."}

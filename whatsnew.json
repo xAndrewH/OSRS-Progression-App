@@ -1,1 +1,1 @@
-{"version": "2026.12.14.3", "notes": "Sync tells you to just click Upload when the folder window opens inside your export folder, and works whether you pick RuneLite's folder, the export folder or one account's folder."}
+{"version": "2026.12.14.4", "notes": "Sync explains that the folder window hides files (so it can look empty) and that you just click Upload."}

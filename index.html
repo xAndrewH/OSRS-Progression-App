@@ -188,9 +188,9 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
 <main class="wrap" id="main"><p>Loading game data…</p></main>
 <div id="syncguide" hidden role="dialog" aria-modal="true" aria-labelledby="sgtitle"><div class="sg"><h3 id="sgtitle">Choose your export folder</h3>
 <p class="mute" style="margin:0 0 10px">Character Export saves your files in a folder inside RuneLite's own folder. Pick it once and <b>Sync</b> reads everything in it: every account, with bank, gear and inventory.</p>
-<ol><li>Click <b>Copy path</b>.</li><li>Click <b>Choose folder</b>. <span id="sghow">In the window that opens, click the address bar at the top, paste, and press Enter. Then click <b>Upload</b>.</span></li><li>Your browser asks whether to upload the files to this site. Click <b>Upload</b>. Nothing is sent anywhere: the planner reads them right here in your browser.</li></ol>
+<ol><li>Click <b>Copy path</b>.</li><li>Click <b>Choose folder</b>. <span id="sghow">In the window that opens, click the address bar at the top, paste, and press Enter. You'll only see your account folders, because folder windows hide files. Don't open one: just click <b>Upload</b>.</span></li><li>Your browser asks whether to upload the files to this site. Click <b>Upload</b>. Nothing is sent anywhere: the planner reads them right here in your browser.</li></ol>
 <div class="sgp"><input id="sgpath" readonly value="%USERPROFILE%\.runelite\character-exporter" aria-label="Folder path"><button class="btn" data-copy="sgpath">Copy path</button></div>
-<p class="mute">Next time, <b>Sync</b> opens the window right inside your export folder. Don't pick anything there: just click <b>Upload</b>, then <b>Upload</b> again. (Picking one account's folder works too, and updates just that account.)</p>
+<p class="mute">Next time, <b>Sync</b> opens the window in the same folder. It can look empty because folder windows hide files; that's normal. Just click <b>Upload</b>, then <b>Upload</b> again. (Picking one account's folder works too, and updates just that account.)</p>
 <div class="sgb"><button class="btn" id="sgcancel">Cancel</button><button class="btn pri" id="sgpick">Choose folder</button></div></div></div>
 <footer class="wrap" id="foot"><div id="updbar" hidden></div>
 <details class="credits"><summary>About and credits <span class="mute" id="appver"></span></summary>
@@ -370,7 +370,7 @@ function sendHtml(){const nm=acctName();
 /* ---------- Sync without folder access: read the export folder through a normal folder upload ----------
    Chrome won't give a website lasting access to .runelite, but a plain folder upload works anywhere and needs no
    setup. The newest export times (and Character Export's status.json) say whether RuneLite is being played. */
-const UPS={t:(LS.get("osrs-upsync",null)||{}).t||0,sig:"",rl:LS.get("osrs-rl",null)};const isPhone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const UPS={...{t:0,root:"",acct:false},...(LS.get("osrs-upsync",null)||{}),sig:"",rl:LS.get("osrs-rl",null)};const isPhone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function rlActivity(list,stTxt){let t=0,state=null;for(const x of list)if(/^(character|bank|inventory|equipment|quests|collection_log)\.json$/i.test(x.name)&&x.mtime>t)t=x.mtime;
  try{const S=stTxt&&JSON.parse(stTxt);if(S&&typeof S==="object"){state=S.game_state||null;const u=Date.parse(S.updated_at||"");if(!isNaN(u)&&u>t)t=u}}catch(e){}
  return t?{t,state}:null}
@@ -380,7 +380,7 @@ async function uploadSync(files){let js=files.filter(f=>/\.json$/i.test(f.name))
  const st=js.find(f=>/^status\.json$/i.test(f.name));const rl=rlActivity(js.map(f=>({name:f.name,mtime:f.lastModified})),st?await st.text().catch(()=>null):null);if(rl){UPS.rl=rl;LS.set("osrs-rl",rl)}
  const data_=js.filter(f=>!/^(status|recent_events)\.json$/i.test(f.name));
  if(!data_.some(f=>/^character\.json$/i.test(f.name)||/planner\.json$/i.test(f.name))&&!data_.length){toast("No Character Export files in that folder. Choose .runelite\\character-exporter.");return}
- UPS.t=Date.now();LS.set("osrs-upsync",{t:UPS.t});
+ {const rp=(data_[0]&&data_[0].webkitRelativePath)||"";UPS.root=rp.split("/")[0]||"";UPS.acct=data_.some(f=>/^[^/]+\/character\.json$/i.test(f.webkitRelativePath||""))}UPS.t=Date.now();LS.set("osrs-upsync",{t:UPS.t,root:UPS.root,acct:UPS.acct});
  const sig=data_.map(f=>(f.webkitRelativePath||f.name)+":"+f.lastModified+":"+f.size).sort().join("|");if(sig===UPS.sig){toast("Already up to date.");renderSync();return}UPS.sig=sig;
  const prev=!sample&&ACC.list.find(a=>a.id===ACC.active&&a.named);await ingest(data_);
  if(prev&&ACC.list.some(a=>a.id===prev.id)&&prev.id!==ACC.active){switchAcct(prev.id,true);render()}renderSync()}
@@ -446,7 +446,7 @@ async function walk(entry,out){if(entry.isFile){await new Promise(r=>entry.file(
 document.addEventListener("dragover",e=>{e.preventDefault();const d=$(".drop");if(d)d.classList.add("over")});
 document.addEventListener("dragleave",e=>{if(e.relatedTarget===null){const d=$(".drop");if(d)d.classList.remove("over")}});
 document.addEventListener("drop",async e=>{e.preventDefault();const d=$(".drop");if(d)d.classList.remove("over");const out=[];const items=[...(e.dataTransfer.items||[])];if(items.length&&items[0].webkitGetAsEntry){for(const it of items){const en=it.webkitGetAsEntry();if(en)await walk(en,out)}}else out.push(...e.dataTransfer.files);ingest(out)});
-{const mac=/Mac/i.test(navigator.platform||navigator.userAgent),lin=!mac&&/Linux|X11/i.test(navigator.userAgent)&&!/Android/i.test(navigator.userAgent);if(mac||lin){const p=$("#sgpath"),h=$("#sghow");if(p)p.value="~/.runelite/character-exporter";if(h)h.innerHTML=mac?"In the window that opens, press <b>Cmd+Shift+G</b>, paste, and press Enter. Then click <b>Upload</b>.":"In the window that opens, press <b>Ctrl+L</b>, paste, and press Enter. Then click <b>Upload</b>."}}
+{const mac=/Mac/i.test(navigator.platform||navigator.userAgent),lin=!mac&&/Linux|X11/i.test(navigator.userAgent)&&!/Android/i.test(navigator.userAgent);if(mac||lin){const p=$("#sgpath"),h=$("#sghow");if(p)p.value="~/.runelite/character-exporter";if(h)h.innerHTML=mac?"In the window that opens, press <b>Cmd+Shift+G</b>, paste, and press Enter. Folder windows hide files, so you'll only see your account folders. Don't open one: just click <b>Upload</b>.":"In the window that opens, press <b>Ctrl+L</b>, paste, and press Enter. Folder windows hide files, so you'll only see your account folders. Don't open one: just click <b>Upload</b>."}}
 $("#fileIn").addEventListener("change",e=>{ingest([...e.target.files]);e.target.value=""});$("#dirIn").addEventListener("change",e=>{uploadSync([...e.target.files]);e.target.value=""});
 $("#loadBtn").addEventListener("click",()=>$("#fileIn").click());
 $("#clearBtn").addEventListener("click",()=>{const B=$("#clearBtn");if(sample){switchAcct(ACC.active);return}if(B.dataset.arm){delete B.dataset.arm;const a=ACC.list.find(x=>x.id===ACC.active);if(a){removeAcct(a.id);toast(`Removed ${a.name} from this browser.`)}else{data={};buildOwned()}render()}else{B.dataset.arm=1;B.textContent="Click again to remove";setTimeout(()=>{if(B.dataset.arm){delete B.dataset.arm;render()}},4000)}});
@@ -1385,7 +1385,7 @@ function thmSet(t){try{if(t==="auto")localStorage.removeItem("osrs-theme");else 
 thmShow();document.addEventListener("click",e=>{if(e.target.closest("#thmBtn")){const t=thmGet();thmSet(t==="auto"?"dark":t==="dark"?"light":"auto")}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const g=$("#syncguide");if(g&&!g.hidden)g.hidden=true}});
 document.addEventListener("click",async e=>{const t=e.target;
- if(t.closest("#rpSyncBtn,#upSyncBtn")){const a=rpAcct(),up=!isPhone&&(UPS.t||hasItems());if(up){if(UPS.t){const k=LS.get("osrs-uphint",0)||0;if(k<5){LS.set("osrs-uphint",k+1);toast("The window opens inside your export folder. Don't pick a folder, just click Upload, then Upload again.",15000)}$("#dirIn").click()}else openGuide()}if(a)nameSync(a.rsn,{quiet:!!up});else if(!up)openGuide();return}
+ if(t.closest("#rpSyncBtn,#upSyncBtn")){const a=rpAcct(),up=!isPhone&&(UPS.t||hasItems());if(up){if(UPS.t){const k=LS.get("osrs-uphint2",0)||0;if(k<5){LS.set("osrs-uphint2",k+1);toast(UPS.acct?`The window opens in your "${UPS.root}" folder. Folder windows hide files, so it looks empty. That's normal: just click Upload, then Upload again.`:`The window opens in your export folder. Folder windows hide files, so you'll only see your account folders. Don't open one: just click Upload, then Upload again.`,15000)}$("#dirIn").click()}else openGuide()}if(a)nameSync(a.rsn,{quiet:!!up});else if(!up)openGuide();return}
  if(t.closest("#syncBtn")){if(SYNC.mode==="desktop"&&SYNC.perm!=="granted"){try{const r=await DESK.permissions.request(["full-access"]);SYNC.perm=r["full-access"]}catch(_){}if(SYNC.perm!=="granted"){SYNC.msg=SYNC.perm==="denied"?"Full access was turned down. Use Permissions to allow reading your export folder.":"The app can't read files yet.";renderSync();return}}if(SYNC.mode==="fsa"&&!SYNC.handle){$("#syncguide").hidden=false;$("#sgpick").focus();return}syncNow({});return}
  if(t.closest("#syncInstall")){try{const r=await DESK.install.request();SYNC.install=r==="installed"?"installed":SYNC.install;renderSync();if(r==="installed")toast("Installing. Open the new app, then press Sync.")}catch(_){}return}
  if(t.closest("#syncOpen")){try{await DESK.install.open()}catch(_){}return}
@@ -1417,7 +1417,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.14.3";
+const APPV="2026.12.14.4";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});

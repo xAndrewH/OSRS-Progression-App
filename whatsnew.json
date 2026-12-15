@@ -1,1 +1,1 @@
-{"version": "2026.12.14.2", "notes": "One Sync button: it reads your export folder (no setup or commands) and checks RuneProfile together, and shows when RuneLite was last active. Adding an account now starts with your export folder, so bank, gear and inventory come in from the start."}
+{"version": "2026.12.14.3", "notes": "Sync tells you to just click Upload when the folder window opens inside your export folder, and works whether you pick RuneLite's folder, the export folder or one account's folder."}

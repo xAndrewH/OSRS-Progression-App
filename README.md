@@ -6,14 +6,13 @@ A free planner for Old School RuneScape accounts. Type your RuneScape name and i
 
 ## Getting started
 
-1. In RuneLite, open the Plugin Hub, install **RuneProfile** and log in once. Your profile is made automatically and updates itself every hour while you play. Open your collection log once so it can read every item.
-2. Open the planner, type your RuneScape name and press **Sync**. That's it: stats, quests, diaries, combat achievements and your whole collection log with item counts. Kill counts come from the official hiscores through Wise Old Man.
+1. In RuneLite, open the Plugin Hub and install **Character Export** and **RuneProfile** (both free). Log in and open your bank once.
+2. Open the planner, press **Choose export folder** and pick `%USERPROFILE%\.runelite\character-exporter` (on a Mac, `~/.runelite/character-exporter`). That loads every account you play: bank, gear, inventory, stats, quests, diaries and combat achievements. RuneProfile adds your whole collection log with item counts by itself, and kill counts come from the official hiscores through Wise Old Man.
+3. After that, press **Sync** whenever you want the latest. It reads the folder again and checks RuneProfile, and shows when RuneLite was last active.
 
-**Optional, for bank value, gear upgrades and what you own:** also install **Character Export** from the Plugin Hub, open your bank once, and use **Load files** (or drag its folder onto the page). The files are in `%USERPROFILE%\.runelite\character-exporter` on Windows. Chrome and Edge users who want those files to sync by themselves can use **Auto-sync a folder (advanced)**, a one-time setup.
+**On your phone:** type your RuneScape name for everything RuneProfile has, and press **Send to phone** next to your account on your computer for your bank, gear and inventory.
 
-**On your phone:** type your name there for everything RuneProfile has. For your bank, gear and inventory, press **Send to phone** next to your account on your computer and open the link (or file) on the phone.
-
-Your data stays in your browser; only your name is sent to RuneProfile and Wise Old Man to look up your public profile. To use it like an app, choose **Install** in Chrome or Edge's address bar or menu.
+Nothing is uploaded anywhere: the planner reads your files right in your browser, and only your name is sent to RuneProfile and Wise Old Man to look up your public profile. To use it like an app, choose **Install** in Chrome or Edge's address bar or menu.
 
 ## Updates
 

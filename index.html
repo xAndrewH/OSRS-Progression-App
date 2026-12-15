@@ -173,25 +173,24 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
 .moresrc{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.moresrc summary{cursor:pointer;font-weight:700}.moresrc p{margin:8px 0}
 .phtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}.phtools .phstat{color:var(--mute);font-size:14px;margin-right:auto}.phbar{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .panel.xfer,.panel.sendp{border-color:var(--acc);margin-bottom:16px}.panel.xfer h2,.panel.sendp h2{margin-top:0}
+.drop.start .steps{text-align:left;margin:14px 0 6px;padding-left:22px;display:grid;gap:14px}.drop.start .steps>li{padding-left:4px}.drop.start .steps .rsnbtns{margin:10px 0 6px}.btn.big{font-size:17px;padding:12px 22px;min-height:48px}.drop.start .steps code{overflow-wrap:anywhere}
 </style>
 
 </head><body style="margin:0">
 <header><div class="wrap">
   <div class="top">
-    <div><h1 id="acct">OSRS progression planner</h1><p class="sub" id="acctsub">Type your RuneScape name to load your account.</p></div>
+    <div><h1 id="acct">OSRS progression planner</h1><p class="sub" id="acctsub">Load your account to get started.</p></div>
     <div class="hdr-r"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span id="syncbox" style="display:contents"></span><button class="btn" id="loadBtn">Load or refresh files</button><button class="btn" id="clearBtn" hidden>Clear data</button><button class="btn thm" id="thmBtn" type="button"></button></div><p class="sub" id="syncst" hidden></p></div>
   </div>
   <div id="acctbar"></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </div></header>
 <main class="wrap" id="main"><p>Loading game data…</p></main>
-<div id="syncguide" hidden role="dialog" aria-modal="true" aria-labelledby="sgtitle"><div class="sg"><h3 id="sgtitle">Connect your export folder (one-time setup)</h3>
-<p class="mute" style="margin:0 0 10px">Chrome and Edge don't let websites open hidden folders in your user folder, and RuneLite keeps everything in one (<code>.runelite</code>). That's the "contains system files" message. This setup moves Character Export's folder to a normal place and leaves a link behind, so RuneLite keeps saving there and the planner can read it.</p>
-<ol><li>Close RuneLite.</li><li>Press the Windows key, type <b>cmd</b> and press Enter. Click <b>Copy command</b>, right-click inside the black window to paste it, and press Enter. It should say <i>Junction created</i>.</li></ol>
-<div class="sgp"><input id="sgcmd" readonly value="if not exist &quot;%USERPROFILE%\OSRS Planner export\&quot; (if exist &quot;%USERPROFILE%\.runelite\character-exporter\&quot; (move &quot;%USERPROFILE%\.runelite\character-exporter&quot; &quot;%USERPROFILE%\OSRS Planner export&quot;) else (mkdir &quot;%USERPROFILE%\OSRS Planner export&quot;)) &amp; if not exist &quot;%USERPROFILE%\.runelite\character-exporter\&quot; mklink /J &quot;%USERPROFILE%\.runelite\character-exporter&quot; &quot;%USERPROFILE%\OSRS Planner export&quot;" aria-label="Setup command"><button class="btn" data-copy="sgcmd">Copy command</button></div>
-<ol start="3"><li>Click <b>Copy path</b>, then <b>Choose folder</b>. Click the address bar at the top of the window that opens, paste, press Enter, then click <b>Select Folder</b> and <b>View files</b>.</li></ol>
-<div class="sgp"><input id="sgpath" readonly value="%USERPROFILE%\OSRS Planner export" aria-label="Folder path"><button class="btn" data-copy="sgpath">Copy path</button></div>
-<p class="mute">After this, Sync and auto-sync read your newest files every minute. Rather not run a command? Use <b>Load or refresh files</b> instead and pick the files in <code>%USERPROFILE%\.runelite\character-exporter</code> each time. To undo the setup later, close RuneLite and run: <code>rmdir "%USERPROFILE%\.runelite\character-exporter" &amp; move "%USERPROFILE%\OSRS Planner export" "%USERPROFILE%\.runelite\character-exporter"</code></p>
+<div id="syncguide" hidden role="dialog" aria-modal="true" aria-labelledby="sgtitle"><div class="sg"><h3 id="sgtitle">Choose your export folder</h3>
+<p class="mute" style="margin:0 0 10px">Character Export saves your files in a folder inside RuneLite's own folder. Pick it once and <b>Sync</b> reads everything in it: every account, with bank, gear and inventory.</p>
+<ol><li>Click <b>Copy path</b>.</li><li>Click <b>Choose folder</b>. <span id="sghow">In the window that opens, click the address bar at the top, paste, and press Enter. Then click <b>Upload</b>.</span></li><li>Your browser asks whether to upload the files to this site. Click <b>Upload</b>. Nothing is sent anywhere: the planner reads them right here in your browser.</li></ol>
+<div class="sgp"><input id="sgpath" readonly value="%USERPROFILE%\.runelite\character-exporter" aria-label="Folder path"><button class="btn" data-copy="sgpath">Copy path</button></div>
+<p class="mute">Next time, <b>Sync</b> usually opens in the same folder, so it's just Upload and Upload.</p>
 <div class="sgb"><button class="btn" id="sgcancel">Cancel</button><button class="btn pri" id="sgpick">Choose folder</button></div></div></div>
 <footer class="wrap" id="foot"><div id="updbar" hidden></div>
 <details class="credits"><summary>About and credits <span class="mute" id="appver"></span></summary>
@@ -206,7 +205,7 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
 </ul>
 <p class="note">Not affiliated with or endorsed by Jagex Ltd. Old School RuneScape and RuneScape are trademarks of Jagex Ltd. Game data is shown for non-commercial, informational use.</p>
 </details></footer>
-<input type="file" id="fileIn" multiple accept=".json,application/json" hidden>
+<input type="file" id="fileIn" multiple accept=".json,application/json" hidden><input type="file" id="dirIn" webkitdirectory multiple hidden>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -368,6 +367,23 @@ function sendHtml(){const nm=acctName();
 <p>Your phone gets stats, quests, diaries, combat tasks and the collection log by itself: open the planner there, type <b>${esc(nm)}</b> and press Sync. Your bank, gear and inventory are only on this computer, so send them with this link. Open it on your phone and they're added there.</p>
 <div class="rsnbtns" style="justify-content:flex-start">${navigator.share?`<button class="btn pri" data-act="xshare">Share link…</button><button class="btn" data-act="xcopy">Copy link</button>`:`<button class="btn pri" data-act="xcopy">Copy link</button>`}<button class="btn" data-act="xfile">Save as a file</button><button class="btn" data-act="xclose">Close</button></div>
 <p class="note">Send the link to yourself in a text, email or chat. It holds a copy of your items and placeholder marks, and nothing is uploaded anywhere. Send a new one when your bank changes. The file holds everything for this account, for a phone without RuneProfile: on the phone press Load files and pick it.</p></div>`}
+/* ---------- Sync without folder access: read the export folder through a normal folder upload ----------
+   Chrome won't give a website lasting access to .runelite, but a plain folder upload works anywhere and needs no
+   setup. The newest export times (and Character Export's status.json) say whether RuneLite is being played. */
+const UPS={t:(LS.get("osrs-upsync",null)||{}).t||0,sig:"",rl:LS.get("osrs-rl",null)};const isPhone=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+function rlActivity(list,stTxt){let t=0,state=null;for(const x of list)if(/^(character|bank|inventory|equipment|quests|collection_log)\.json$/i.test(x.name)&&x.mtime>t)t=x.mtime;
+ try{const S=stTxt&&JSON.parse(stTxt);if(S&&typeof S==="object"){state=S.game_state||null;const u=Date.parse(S.updated_at||"");if(!isNaN(u)&&u>t)t=u}}catch(e){}
+ return t?{t,state}:null}
+function rlText(a){if(!a||!a.t)return "";const age=Date.now()-a.t;if(age<10*60e3)return a.state&&a.state!=="LOGGED_IN"?`RuneLite open, logged out`:`<span class="ok">● RuneLite active ${esc(agoTxt(a.t))}</span>`;return `Last played ${esc(agoTxt(a.t))}`}
+function openGuide(){const g=$("#syncguide");if(!g)return;g.hidden=false;$("#sgpick").focus()}
+async function uploadSync(files){const js=files.filter(f=>/\.json$/i.test(f.name));if(!js.length){toast("No Character Export files in that folder. Choose .runelite\\character-exporter.");return}
+ const st=js.find(f=>/^status\.json$/i.test(f.name));const rl=rlActivity(js.map(f=>({name:f.name,mtime:f.lastModified})),st?await st.text().catch(()=>null):null);if(rl){UPS.rl=rl;LS.set("osrs-rl",rl)}
+ const data_=js.filter(f=>!/^(status|recent_events)\.json$/i.test(f.name));
+ if(!data_.some(f=>/^character\.json$/i.test(f.name)||/planner\.json$/i.test(f.name))&&!data_.length){toast("No Character Export files in that folder. Choose .runelite\\character-exporter.");return}
+ UPS.t=Date.now();LS.set("osrs-upsync",{t:UPS.t});
+ const sig=data_.map(f=>(f.webkitRelativePath||f.name)+":"+f.lastModified+":"+f.size).sort().join("|");if(sig===UPS.sig){toast("Already up to date.");renderSync();return}UPS.sig=sig;
+ const prev=!sample&&ACC.list.find(a=>a.id===ACC.active&&a.named);await ingest(data_);
+ if(prev&&ACC.list.some(a=>a.id===prev.id)&&prev.id!==ACC.active){switchAcct(prev.id,true);render()}renderSync()}
 function clogEntries(){const RP=rpFor();const C=data.collection_log||(RP?NOCLOG:null);if(!C)return [];const S=xget("clog.json");if(!S)return clogRaw().map(e=>({...e,known:true}));
  const memo=CLOGMEMO.get(C);if(memo&&memo.S===S&&memo.RP===RP)return memo.out;const RQ=RP&&RP.q;
  const raw=clogRaw();const byKey=new Map(raw.map(e=>[clogKey(e.name),e]));const OI=C.obtained_items||null;const NEWI=new Set(Object.keys(C.new_items||{}).map(norm));const used=new Set();const out=[];
@@ -430,7 +446,8 @@ async function walk(entry,out){if(entry.isFile){await new Promise(r=>entry.file(
 document.addEventListener("dragover",e=>{e.preventDefault();const d=$(".drop");if(d)d.classList.add("over")});
 document.addEventListener("dragleave",e=>{if(e.relatedTarget===null){const d=$(".drop");if(d)d.classList.remove("over")}});
 document.addEventListener("drop",async e=>{e.preventDefault();const d=$(".drop");if(d)d.classList.remove("over");const out=[];const items=[...(e.dataTransfer.items||[])];if(items.length&&items[0].webkitGetAsEntry){for(const it of items){const en=it.webkitGetAsEntry();if(en)await walk(en,out)}}else out.push(...e.dataTransfer.files);ingest(out)});
-$("#fileIn").addEventListener("change",e=>{ingest([...e.target.files]);e.target.value=""});
+{const mac=/Mac/i.test(navigator.platform||navigator.userAgent),lin=!mac&&/Linux|X11/i.test(navigator.userAgent)&&!/Android/i.test(navigator.userAgent);if(mac||lin){const p=$("#sgpath"),h=$("#sghow");if(p)p.value="~/.runelite/character-exporter";if(h)h.innerHTML=mac?"In the window that opens, press <b>Cmd+Shift+G</b>, paste, and press Enter. Then click <b>Upload</b>.":"In the window that opens, press <b>Ctrl+L</b>, paste, and press Enter. Then click <b>Upload</b>."}}
+$("#fileIn").addEventListener("change",e=>{ingest([...e.target.files]);e.target.value=""});$("#dirIn").addEventListener("change",e=>{uploadSync([...e.target.files]);e.target.value=""});
 $("#loadBtn").addEventListener("click",()=>$("#fileIn").click());
 $("#clearBtn").addEventListener("click",()=>{const B=$("#clearBtn");if(sample){switchAcct(ACC.active);return}if(B.dataset.arm){delete B.dataset.arm;const a=ACC.list.find(x=>x.id===ACC.active);if(a){removeAcct(a.id);toast(`Removed ${a.name} from this browser.`)}else{data={};buildOwned()}render()}else{B.dataset.arm=1;B.textContent="Click again to remove";setTimeout(()=>{if(B.dataset.arm){delete B.dataset.arm;render()}},4000)}});
 
@@ -566,16 +583,16 @@ function routeHtml(){if(!hasDataNow())return "";const R=route();const open=ui.rm
  return body?`<div class="rgrid">${body}</div>`:"<p>Nothing flagged. Load more export files (quests, diaries, collection log, bank) for a fuller route.</p>"}
 function refreshRoute(){const el=document.getElementById("route");if(el)el.innerHTML=routeHtml()}
 
-function vEmpty(adding){const ra=rpAcct();return `<div class="drop start"><h2>${adding?"Add another account":"Load your account"}</h2>
-<form id="rsnForm" class="rsnf" autocomplete="on"><label for="rsnIn">Your RuneScape name</label><div class="rsnrow"><input id="rsnIn" name="rsn" maxlength="12" spellcheck="false" autocapitalize="off" placeholder="e.g. Zezima" value="${adding?"":esc(ra?ra.rsn:"")}" required><button class="btn pri" type="submit" ${NS.busy?"disabled":""}>${NS.busy?"Syncing…":"Sync"}</button></div>
-${NS.msg?`<p class="bad rsnmsg" role="alert">${esc(NS.msg)}</p>`:""}</form>
-<p class="note rsnhow">Needs the free <b>RuneProfile</b> plugin: in RuneLite open the <b>Plugin Hub</b>, install <b>RuneProfile</b> and log in once. That's it. It brings in your stats, quests, diaries, combat tasks and whole collection log with item counts, and keeps them up to date while you play. Open your collection log in game once so it can read every item.</p>
-<details class="moresrc"><summary>Bank, gear and inventory too (optional)</summary>
-<p>For bank value, gear upgrades and what you own, also install <b>Character Export</b> (by DZWNK) from the Plugin Hub, open your bank once, then load its files here. They're in <code>%USERPROFILE%\\.runelite\\character-exporter</code> on Windows.</p>
-<div class="rsnbtns">${SYNC.mode==="desktop"?`<button class="btn" id="syncBtn">Read my export folder</button>`:`<button class="btn" data-act="pick">Choose files</button>${SYNC.mode==="fsa"?`<button class="btn" data-act="connect">Auto-sync a folder (advanced)</button>`:""}`}</div>
-<p class="note">You can also drag the files or the whole folder onto this page. On a phone? Open the planner on your computer and press <b>Send to phone</b> next to your account.</p></details>
+function vEmpty(adding){const ra=rpAcct();
+ const folderBtn=SYNC.mode==="desktop"?`<button class="btn pri big" id="syncBtn">Read my export folder</button>`:`<button class="btn pri big" data-act="connect">Choose export folder</button>`;
+ const nameForm=`<form id="rsnForm" class="rsnf" autocomplete="on"><label for="rsnIn">Your RuneScape name</label><div class="rsnrow"><input id="rsnIn" name="rsn" maxlength="12" spellcheck="false" autocapitalize="off" placeholder="e.g. Zezima" value="${adding?"":esc(ra?ra.rsn:"")}" required><button class="btn${isPhone?" pri":""}" type="submit" ${NS.busy?"disabled":""}>${NS.busy?"Syncing…":"Sync"}</button></div>${NS.msg?`<p class="bad rsnmsg" role="alert">${esc(NS.msg)}</p>`:""}</form>`;
+ const plugins=`<li><b>In RuneLite, install Character Export and RuneProfile.</b> Click the wrench icon to open RuneLite's settings, then <b>Plugin Hub</b>; search for each and click Install. Both are free. Then log in, open your bank once, and open your collection log once.</li>`;
+ return `<div class="drop start"><h2>${adding?"Add another account":"Load your account"}</h2>
+${isPhone?`<ol class="steps">${plugins}<li><b>On your computer,</b> open this planner, choose your export folder, then press <b>Send to phone</b> next to your account. That brings your bank, gear and inventory here.</li><li><b>Or type your name</b> to bring in stats, quests, diaries, combat tasks and the collection log from RuneProfile now.${nameForm}</li></ol>`
+:`<ol class="steps">${plugins}<li><b>Choose your export folder.</b> It has your bank, gear, inventory, stats, quests, diaries and combat tasks, for every account you play. Your collection log with item counts comes from RuneProfile by itself.<div class="rsnbtns" style="justify-content:flex-start">${folderBtn}</div><p class="note">The folder is <code>${/Mac/i.test(navigator.platform||"")?"~/.runelite/character-exporter":"%USERPROFILE%\\.runelite\\character-exporter"}</code>. You can also drag it onto this page${SYNC.mode==="desktop"?"":`, or <button type="button" class="lnk" data-act="pick">choose the files</button>`}.</p></li></ol>
+<details class="moresrc"${NS.msg||NS.busy?" open":""}><summary>Not using Character Export yet? Type your name instead</summary><p>RuneProfile alone brings in stats, quests, diaries, combat tasks and the collection log. Bank value, gear upgrades and what you own need the export folder.</p>${nameForm}</details>`}
 <div class="rsnbtns">${adding?`<button class="btn" data-act="canceladd">Cancel</button>`:`<button class="btn" data-act="sample">Try a sample account</button>`}</div>
-<p class="note" style="margin-top:14px">Everything stays in this browser. Your name is only sent to RuneProfile and Wise Old Man to look up your public profile. Gear data and DPS engine: OSRS Wiki DPS calculator, ${esc(GEARSRC)}.</p></div>`}
+<p class="note" style="margin-top:14px">Nothing is uploaded: the planner reads your files right here in your browser, and only your name is sent to RuneProfile and Wise Old Man to look up your public profile. Gear data and DPS engine: OSRS Wiki DPS calculator, ${esc(GEARSRC)}.</p></div>`}
 
 function vOverview(){const st=stats();const tl=st.reduce((a,s)=>a+s.lvl,0),mx=st.length*99;const n99=st.filter(s=>s.lvl>=99).length;
  const q=data.quests;const qd=q?q.quests.filter(x=>x.state==="FINISHED").length:null,qt=q?q.quests.length:null;
@@ -599,7 +616,7 @@ function dataCheckHtml(){if(data._sample||!hasDataNow())return "";const at=x=>{c
  if(ra&&rpk.length){const t=Date.parse(ra.rpAt||"");row("ok","Stats, quests, diaries and combat tasks",`from <a href="https://runeprofile.com/${encodeURIComponent(ra.rsn)}" target="_blank" rel="noopener">RuneProfile</a>${isNaN(t)?"":`, updated ${esc(agoTxt(t))}`}. Its plugin updates your profile every hour while you're logged in, and this page picks that up by itself. For the latest right now, open your collection log in game and press its RuneProfile button, then Sync here.`);
   const fk=["equipment","inventory"].filter(k=>data[k]);if(fk.length)row("ok","Gear and inventory",`from your Character Export files${at(data[fk[0]])?`, ${esc(age(at(data[fk[0]])))}`:""}.`)}
  else row(auto.length?"ok":"todo","Stats, quests, diaries, combat tasks, gear and inventory",auto.length?`update by themselves while you play.${lastAuto?` Last saved ${esc(age(lastAuto))}.`:""}`:"haven't been loaded yet. Log in with the plugin on, then sync.");
- if(ra&&!data.bank&&!data.equipment)row("na","Bank, gear and inventory","optional: install <b>Character Export</b> from the Plugin Hub as well, open your bank once and load its files (Load files at the top) to see bank value, gear upgrades and what you own. On a phone, press <b>Send to phone</b> next to your account on your computer instead.");
+ if(!data.bank&&!data.equipment&&!data.inventory)row("todo","Bank, gear and inventory",isPhone?"not here yet. On your computer, choose your export folder in this planner, then press <b>Send to phone</b> next to your account.":`not loaded yet. Install <b>Character Export</b> from RuneLite's Plugin Hub, open your bank once, then <button type="button" class="lnk" data-act="connect">choose your export folder</button>.`);
  else if(data.bank){const t=at(data.bank);const old=t&&Date.now()-t>3*864e5;row(old?"todo":"ok","Bank",`from the last time you opened it in game${t?`, ${esc(age(t))}`:""}.${old?" Open your bank once to refresh it.":""}`)}else if(!ra)row("todo","Bank","Open your bank in game once.");
  const C=data.collection_log;const RP=rpFor();if(RP&&!(C&&C.obtained_items)){const t=Date.parse(RP.at||"");row("ok","Collection log",`every item and how many of each, from <a href="https://runeprofile.com/${encodeURIComponent(RP.name)}" target="_blank" rel="noopener">RuneProfile</a>${isNaN(t)?"":`, synced ${esc(agoTxt(t))}`}. To refresh it, open the collection log in game and press the RuneProfile button.`)}
  else if(C&&C.obtained_items){const t=Date.parse(C.obtained_items_captured_at||"");const nw=Object.keys(C.new_items||{}).length;row("ok","Collection log",`every item${isNaN(t)?"":`, read ${esc(age(t))}`}${nw?`, plus ${nw} new slot${nw>1?"s":""} since then`:""}. New slots are added as you get them; press Search in the log now and then to refresh counts.`)}
@@ -609,7 +626,7 @@ function dataCheckHtml(){if(data._sample||!hasDataNow())return "";const at=x=>{c
  else if(WKC&&WKC.name===(data.character&&data.character.account_name)){const n=Object.keys(WKC.kc).length;const t=Date.parse(WKC.at||"");row("ok","Kill counts",`${fmt(n)} bosses, clue tiers and activities from the official hiscores, through <a href="https://wiseoldman.net/players/${encodeURIComponent(WKC.name.toLowerCase())}" target="_blank" rel="noopener">Wise Old Man</a>${isNaN(t)?"":`, updated ${esc(agoTxt(t))}`}. Bosses with too few kills to be ranked don't show. Update your profile there to refresh.`)}
  else row("na","Kill counts","come from the collection log pages you've opened, and from the official hiscores once your name is on Wise Old Man.");
  const dn=data.diaries&&Object.values(data.diaries.diaries||{}).some(t=>Object.values(t).some(x=>x&&Array.isArray(x.tasks)&&x.tasks.length));if(data.diaries&&!dn)row("na","Diary task names","optional: open the achievement diary journal in game to see each task by name.");
- return `<details class="panel datachk"${todo&&!ui.dcClosed?" open":""}><summary><b>Your data:</b> ${todo?`${todo} thing${todo>1?"s":""} to do in game for complete numbers`:"everything the game can send is up to date"}</summary><ul class="dclist">${rows.join("")}</ul><p class="note">The game only sends your bank and full collection log while they're open, so every tracker (WikiSync, RuneProfile and this one) needs that one look. Everything else updates on its own, and the Sync button picks it up.</p></details>`}
+ return `<details class="panel datachk"${todo&&!ui.dcClosed?" open":""}><summary><b>Your data:</b> ${todo?`${todo} thing${todo>1?"s":""} to do for complete numbers`:"everything the game can send is up to date"}</summary><ul class="dclist">${rows.join("")}</ul><p class="note">The game only sends your bank and full collection log while they're open, so every tracker (WikiSync, RuneProfile and this one) needs that one look. Everything else updates on its own, and the Sync button picks it up.</p></details>`}
 function missingNote(){if(rpAcct())return "";const miss=[["bank","bank (open your bank in game)"],["collection_log","collection log (open each log page)"],["diaries","diaries"],["combat_achievements","combat achievements"],["quests","quests"]].filter(([k])=>!data[k]).map(x=>x[1]);return miss.length&&!data._sample?`<p class="note" style="margin-top:16px">Not loaded yet: ${esc(miss.join(", "))}. Suggestions get better with every file.</p>`:""}
 function skillGrid(st){if(!st.length)return `<p class="note">Load character.json to see skills.</p>`;return `<div class="skills">${st.map(s=>`<div class="sk${s.lvl>=99?" max":""}" title="${esc(s.name)}: ${esc(fmt(s.xp))} XP">${skimg(s.name)}<div><div class="n">${esc(s.name)}</div><div class="l">${s.lvl}/${s.lvl}</div></div><div class="fill" style="width:${Math.min(100,s.xp/X99*100).toFixed(1)}%"></div></div>`).join("")}</div>`}
 
@@ -1319,7 +1336,7 @@ async function listFsa(h){const out=[];const add=async(dh,dirName)=>{for await(c
  let root=h;for await(const [n,x] of h.entries())if(x.kind==="directory"&&n==="character-exporter"){root=x;break}
  let direct=false;for await(const [n,x] of root.entries())if(x.kind==="file"&&/^character\.json$/i.test(n)){direct=true;break}
  if(direct)await add(root,root.name);else for await(const [n,x] of root.entries())if(x.kind==="directory")await add(x,n);return out}
-async function syncNow(opt={}){if(SYNC.busy)return;const quiet=!!opt.quiet;SYNC.busy=true;SYNC.msg="";renderSync();
+async function syncNow(opt={}){if(SYNC.busy)return;SYNC.lastTry=Date.now();const quiet=!!opt.quiet;SYNC.busy=true;SYNC.msg="";renderSync();
  try{let list;
   if(SYNC.mode==="desktop"){list=await listDesktop()}
   else if(SYNC.mode==="fsa"){if(!SYNC.handle){if(quiet)return;let h;SYNC.picking=true;renderSync();try{h=await window.showDirectoryPicker({id:"osrs-exporter",mode:"read",startIn:"documents"})}catch(e){if(e&&e.name==="AbortError")return;throw e}finally{SYNC.picking=false}SYNC.handle=h;try{await idb("put",h)}catch(_){} }
@@ -1327,6 +1344,7 @@ async function syncNow(opt={}){if(SYNC.busy)return;const quiet=!!opt.quiet;SYNC.
    list=await listFsa(SYNC.handle)}
   else{$("#fileIn").click();return}
   if(!list.some(x=>/^character\.json$/i.test(x.name))){SYNC.msg=SYNC.mode==="desktop"?"No exports found in .runelite\\character-exporter yet. Log in with the Character Export plugin on, then sync.":"That folder has no Character Export files. Choose .runelite\\character-exporter (or one character's folder).";if(SYNC.mode==="fsa"&&!quiet){SYNC.handle=null;idb("del").catch(()=>{})}return}
+  {let stt=null;try{if(SYNC.mode==="desktop")stt=await DESK.fs.readFile(EXPDIR+"/status.json","utf8");else{const fh=await SYNC.handle.getFileHandle("status.json");stt=await (await fh.getFile()).text()}}catch(_){}const rl=rlActivity(list,stt);if(rl){SYNC.rl=rl;LS.set("osrs-rl",rl)}}
   const sig=list.map(x=>x.dir+"/"+x.name+":"+x.mtime+":"+x.size).sort().join("|");
   if(sig===SYNC.sig&&!opt.force){SYNC.last=Date.now();LS.set("osrs-sync-last",SYNC.last);if(!quiet)toast("Already up to date.");return}
   const files=[];for(const x of list){try{const t=await x.read();const f=new File([t],x.name,{type:"application/json",lastModified:x.mtime});f._path=x.dir+"/"+x.name;files.push(f)}catch(_){}}
@@ -1339,18 +1357,22 @@ async function syncNow(opt={}){if(SYNC.busy)return;const quiet=!!opt.quiet;SYNC.
 function renderSync(){const box=$("#syncbox"),st=$("#syncst");if(!box||!st)return;const lb=$("#loadBtn");
  const can=SYNC.mode==="desktop"||SYNC.mode==="fsa";
  const ra=rpAcct(),folder=SYNC.mode==="desktop"||(SYNC.mode==="fsa"&&SYNC.handle);
- if(ra&&!folder){box.innerHTML=`<button class="btn pri" id="rpSyncBtn" ${NS.busy?"disabled":""} title="Get your latest RuneProfile">${NS.busy?"Syncing…":"Sync"}</button>`;if(lb)lb.textContent="Load files";const p=[`Synced ${esc(agoTxt(ra.rpT))}`];if(NS.msg)p.push(`<span class="bad">${esc(NS.msg)}</span>`);st.innerHTML=p.join(" · ");st.hidden=false;return}
- const conn=SYNC.mode==="fsa"&&!SYNC.handle;if(conn&&(!hasDataNow()||sample)){box.innerHTML="";if(lb)lb.textContent="Load files";st.hidden=true;return}
+ if(!folder){if(lb)lb.textContent="Load files";if(!hasDataNow()||sample){box.innerHTML="";st.hidden=true;return}
+  const up=!isPhone&&(UPS.t||hasItems());const tip=ra&&up?"Get your latest from RuneProfile and your export folder":ra?"Get your latest RuneProfile":"Read your export folder again";
+  box.innerHTML=`<button class="btn pri" id="upSyncBtn" ${NS.busy?"disabled":""} title="${tip}">${NS.busy?"Syncing…":"Sync"}</button>${SYNC.install==="available"?`<button class="btn" id="syncInstall" title="Installs this planner as an app that reads your export folder by itself">Install as app</button>`:""}`;
+  const p=[];const last=Math.max(ra&&ra.rpT||0,up?UPS.t:0);if(last)p.push(`Synced ${esc(agoTxt(last))}`);if(up){const r=rlText(UPS.rl);if(r)p.push(r)}if(NS.msg)p.push(`<span class="bad">${esc(NS.msg)}</span>`);st.innerHTML=p.join(" · ");st.hidden=!p.length;return}
+ const conn=false;
  box.innerHTML=can?`<button class="btn${conn?"":" pri"}" id="syncBtn" ${SYNC.busy?"disabled":""}>${SYNC.busy?(SYNC.picking?"Choosing folder…":"Syncing…"):conn?"Connect folder":"Sync"}</button>`:(SYNC.install==="available"?`<button class="btn" id="syncInstall" title="Installs this planner as an app so it can read your export folder with one click">Install for one-click sync</button>`:SYNC.install==="installed"&&DESK&&DESK.install&&DESK.install.open?`<button class="btn" id="syncOpen">Open the app to sync</button>`:"");
  if(lb)lb.textContent=can?"Load files":"Load or refresh files";
  const parts=[];if(can&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(`Synced ${esc(agoTxt(SYNC.last))}`);
  if(can&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(`<label class="chk"><input type="checkbox" id="syncAuto" ${SYNC.auto?"checked":""}> Auto-sync</label>`);
+ {const r=rlText(SYNC.rl);if(r&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(r)}
  if(SYNC.mode==="fsa"&&SYNC.handle)parts.push(`<button class="lnk" id="syncForget" title="Choose a different folder next time">Change folder</button>`);
  if(SYNC.mode==="desktop"&&SYNC.perm==="denied")parts.push(`<button class="lnk" id="syncPerm">Permissions</button>`);
  if(SYNC.msg)parts.push(`<span class="bad">${esc(SYNC.msg)}</span>`);
  st.innerHTML=parts.join(" · ");st.hidden=!parts.length}
 /* auto-sync: check for changed files every minute and when you come back to the window; never asks for permission */
-setInterval(()=>{if(SYNC.auto&&!SYNC.busy&&(SYNC.mode==="desktop"?SYNC.perm==="granted":SYNC.mode==="fsa"&&SYNC.handle&&SYNC.perm==="granted"))syncNow({quiet:true})},60000);
+setInterval(()=>{if(!(SYNC.auto&&!SYNC.busy&&(SYNC.mode==="desktop"?SYNC.perm==="granted":SYNC.mode==="fsa"&&SYNC.handle&&SYNC.perm==="granted")))return;const hot=SYNC.rl&&Date.now()-SYNC.rl.t<10*60e3;if(Date.now()-(SYNC.lastTry||0)>=(hot?15e3:60e3)){SYNC.lastTry=Date.now();syncNow({quiet:true})}},15000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&SYNC.auto&&!SYNC.busy&&(SYNC.mode==="desktop"?SYNC.perm==="granted":SYNC.mode==="fsa"&&SYNC.handle&&SYNC.perm==="granted"))syncNow({quiet:true});renderSync()});
 setInterval(()=>{const st=$("#syncst");if(st&&!SYNC.busy)renderSync()},30000);
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.classList&&d.classList.contains("rmore")){ui.rmore={...(ui.rmore||{}),[d.dataset.rk]:d.open};saveUI()}},true);
@@ -1363,14 +1385,14 @@ function thmSet(t){try{if(t==="auto")localStorage.removeItem("osrs-theme");else 
 thmShow();document.addEventListener("click",e=>{if(e.target.closest("#thmBtn")){const t=thmGet();thmSet(t==="auto"?"dark":t==="dark"?"light":"auto")}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const g=$("#syncguide");if(g&&!g.hidden)g.hidden=true}});
 document.addEventListener("click",async e=>{const t=e.target;
- if(t.closest("#rpSyncBtn")){const a=rpAcct();if(a)nameSync(a.rsn);return}
+ if(t.closest("#rpSyncBtn,#upSyncBtn")){const a=rpAcct(),up=!isPhone&&(UPS.t||hasItems());if(up){if(UPS.t)$("#dirIn").click();else openGuide()}if(a)nameSync(a.rsn,{quiet:!!up});else if(!up)openGuide();return}
  if(t.closest("#syncBtn")){if(SYNC.mode==="desktop"&&SYNC.perm!=="granted"){try{const r=await DESK.permissions.request(["full-access"]);SYNC.perm=r["full-access"]}catch(_){}if(SYNC.perm!=="granted"){SYNC.msg=SYNC.perm==="denied"?"Full access was turned down. Use Permissions to allow reading your export folder.":"The app can't read files yet.";renderSync();return}}if(SYNC.mode==="fsa"&&!SYNC.handle){$("#syncguide").hidden=false;$("#sgpick").focus();return}syncNow({});return}
  if(t.closest("#syncInstall")){try{const r=await DESK.install.request();SYNC.install=r==="installed"?"installed":SYNC.install;renderSync();if(r==="installed")toast("Installing. Open the new app, then press Sync.")}catch(_){}return}
  if(t.closest("#syncOpen")){try{await DESK.install.open()}catch(_){}return}
  if(t.closest("#syncPerm")){try{await DESK.permissions.manage();SYNC.perm=await DESK.permissions.state("full-access")}catch(_){}renderSync();return}
  if(t.closest("[data-copy]")){const b=t.closest("[data-copy]"),i=document.getElementById(b.dataset.copy);const ok=()=>{b.textContent="Copied"};(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(ok,()=>{i.focus();i.select();try{document.execCommand("copy");ok()}catch(_){}});return}
  if(t.closest("#sgcancel")||t.id==="syncguide"){$("#syncguide").hidden=true;return}
- if(t.closest("#sgpick")){$("#syncguide").hidden=true;syncNow({});return}
+ if(t.closest("#sgpick")){$("#syncguide").hidden=true;$("#dirIn").click();return}
  if(t.closest("#syncForget")){SYNC.handle=null;SYNC.sig="";idb("del").catch(()=>{});renderSync();return}});
 document.addEventListener("change",e=>{if(e.target.id==="syncAuto"){SYNC.auto=e.target.checked;LS.set("osrs-sync-auto",SYNC.auto)}});
 /* ---------- game updates (OSRS Wiki copies of Jagex's news posts) ---------- */
@@ -1395,7 +1417,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.14.1";
+const APPV="2026.12.14.2";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});
@@ -1412,7 +1434,7 @@ function render(){const hasData=Object.keys(data).some(k=>!k.startsWith("_"));sa
  const SUB=hasData&&G[2].length>1?`<nav class="subtabs" role="tablist" aria-label="${esc(G[1])}">${G[2].map(k=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${esc(TL[k])}${k==="news"&&tab!=="news"&&newsNewCount()?` <span class="badge">${newsNewCount()} new</span>`:""}</button>`).join("")}</nav>`:"";{const a=$("#tabs [aria-selected=true]");if(a){const n=$("#tabs");const l=a.offsetLeft-n.offsetLeft;if(l<n.scrollLeft||l+a.offsetWidth>n.scrollLeft+n.clientWidth-24)n.scrollLeft=l-16}}
  $("#clearBtn").hidden=!hasData;$("#clearBtn").textContent=$("#clearBtn").dataset.arm?"Click again to remove":sample?"Close sample":"Remove account";$("#acctbar").innerHTML=acctBar();
  const nm=data.character&&data.character.account_name;$("#acct").textContent=nm?nm:"OSRS progression planner";
- {const ra=rpAcct();$("#acctsub").textContent=data._sample?"Sample account with made-up numbers. Type your RuneScape name to see your own.":hasData?(ra&&data.character&&data.character._src==="runeprofile"?`Progress from RuneProfile${ra.rpAt?", updated "+agoTxt(Date.parse(ra.rpAt)):""}${data.bank&&data.bank._src!=="runeprofile"?", plus your Character Export files":""}.`:`Progress from your Character Export files${data._loaded?", loaded "+data._loaded:""}.`):"Type your RuneScape name to load your account."}
+ {const ra=rpAcct();$("#acctsub").textContent=data._sample?"Sample account with made-up numbers. Load your own to replace it.":hasData?(ra&&data.character&&data.character._src==="runeprofile"?`Progress from RuneProfile${ra.rpAt?", updated "+agoTxt(Date.parse(ra.rpAt)):""}${data.bank&&data.bank._src!=="runeprofile"?", plus your Character Export files":""}.`:`Progress from your Character Export files${data._loaded?", loaded "+data._loaded:""}.`):(isPhone?"Type your RuneScape name to load your account.":"Choose your export folder to load your account.")}
  const V={overview:vOverview,bosses:vBosses,gear:vGear,dps:vDps,diaries:vDiaries,ca:vCA,clog:vClog,skills:vSkills,slayer:vSlayer,progress:vProgress,calc:vCalc,items:vItems,quests:vQuests,dailies:vDailies,news:vNews};
  try{$("#main").innerHTML=(XFER?xferHtml():"")+(SENDP&&hasItems()?sendHtml():"")+(XFER&&!XFER.err&&!hasData?"":ADDING||!hasData?vEmpty(ADDING&&hasData):SUB+V[tab]())}catch(e){$("#main").innerHTML=`<div class="panel"><h2>Something in the files didn't read right</h2><p>${esc(e.message)}</p><button class="btn" data-act="pick">Load files again</button></div>`;console.error(e)}
  bind()}
@@ -1452,19 +1474,19 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
  if(a.dataset.act==="phclear"){for(const it of bankAll())if(phMarked(it))PH.delete(phKey(it));phChanged();return}
  if(a.dataset.act==="phlikely"){const L=phLikely();for(const it of L)PH.add(phKey(it));phChanged();toast(`Marked ${L.length} as placeholders. Use "Mark placeholders" to undo any.`);return}
  if(a.dataset.act==="pin"){const S=monSel();const r1=RES1[sig(S.md,DP.kind)];const L=DP.view==="bis"?r1.bis:r1.mine;PINS[a.dataset.pk]=Object.fromEntries(DSLOTS.filter(s=>L.eq[s]).map(s=>[s,L.eq[s].name]));savePins();DP.view="pin";toast("Setup pinned.");render();return}
- if(a.dataset.act==="addacct"){ADDING=true;NS.msg="";render();window.scrollTo(0,0);setTimeout(()=>{const i=$("#rsnIn");if(i)i.focus()},50);return}
+ if(a.dataset.act==="addacct"){ADDING=true;NS.msg="";render();window.scrollTo(0,0);setTimeout(()=>{const i=$(".drop.start .btn.big")||$("#rsnIn");if(i)i.focus()},50);return}
  if(a.dataset.act==="bpick"){ui.bpOpen=!ui.bpOpen;render();if(ui.bpOpen){const f=$("#bpf");if(f&&matchMedia("(pointer:fine)").matches)f.focus()}return}
  if(a.dataset.act==="addgoal"){const T=ui.gtype||"item";const v=id=>{const el=$(id);return el?el.value:""};addGoal(T==="item"?{type:"item",name:v("#gitem")}:T==="skill"?{type:"skill",skill:v("#gskill"),level:Math.max(2,Math.min(99,+v("#glevel")||99))}:T==="diary"?{type:"diary",area:v("#garea"),tier:v("#gtier")}:T==="ca"?{type:"ca",tier:v("#gtier")}:{type:"custom",text:v("#gtext").trim()});return}
  if(a.dataset.act==="gpcompute"){if(!ENG){loadEngine().then(()=>{computeGP()}).catch(e=>{dErr=e.message;toast(e.message)})}else computeGP();a.textContent="Working out your kill speed…";a.disabled=true;return}
  if(a.dataset.act==="unpin"){delete PINS[a.dataset.pk];savePins();DP.view="mine";render();return}
- if(a.dataset.act==="clearhist"){if(a.dataset.arm){HIST=[];LS.del(AK(HKEY));render()}else{a.dataset.arm=1;a.textContent="Click again to clear";setTimeout(()=>{if(a.isConnected){delete a.dataset.arm;a.textContent="Clear history"}},4000)}return}if(a.dataset.act==="repair"){a.disabled=true;a.textContent="Repairing…";repairCopy().then(()=>location.reload());return}if(a.dataset.act==="pick")$("#fileIn").click();if(a.dataset.act==="connect"){const g=$("#syncguide");if(g){g.hidden=false;$("#sgpick").focus()}}if(a.dataset.act==="sample")loadSample();if(a.dataset.act==="canceladd"){ADDING=false;render()}
+ if(a.dataset.act==="clearhist"){if(a.dataset.arm){HIST=[];LS.del(AK(HKEY));render()}else{a.dataset.arm=1;a.textContent="Click again to clear";setTimeout(()=>{if(a.isConnected){delete a.dataset.arm;a.textContent="Clear history"}},4000)}return}if(a.dataset.act==="repair"){a.disabled=true;a.textContent="Repairing…";repairCopy().then(()=>location.reload());return}if(a.dataset.act==="pick")$("#fileIn").click();if(a.dataset.act==="connect")openGuide();if(a.dataset.act==="sample")loadSample();if(a.dataset.act==="canceladd"){ADDING=false;render()}
   if(a.dataset.act==="sendp"){SENDP=!SENDP;render();if(SENDP)window.scrollTo(0,0)}
   if(a.dataset.act==="xclose"){SENDP=false;render()}
   if(a.dataset.act==="xno"){XFER=null;render()}
   if(a.dataset.act==="xok"){const P=XFER;XFER=null;try{xferImport(P)}catch(err){toast("Couldn't add those items.");render()}}
   if(a.dataset.act==="xcopy"){xferLink().then(u=>navigator.clipboard.writeText(u)).then(()=>toast("Link copied. Send it to yourself and open it on your phone.")).catch(()=>toast("Couldn't copy the link in this browser. Try Save as a file."))}
   if(a.dataset.act==="xshare"){xferLink().then(u=>navigator.share({title:"OSRS planner: "+acctName(),url:u})).catch(err=>{if(err&&err.name!=="AbortError")toast("Couldn't share. Try Copy link.")})}
-  if(a.dataset.act==="xfile"){try{const u=URL.createObjectURL(new Blob([JSON.stringify(xferPayload(true))],{type:"application/json"}));const l=document.createElement("a");l.href=u;l.download=acctName().replace(/[^A-Za-z0-9 _-]/g,"")+" planner.json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast("Saved. Open the planner on your phone, press Load files and pick that file.")}catch(err){toast("Couldn't save a file here.")}}}});
+  if(a.dataset.act==="xfile"){const fname=acctName().replace(/[^A-Za-z0-9 _-]/g,"")+" planner.json";const done=()=>toast("Saved. Open the planner on your phone, press Load files and pick that file.");if(!window.__SITE&&window.claude&&window.claude.use){window.claude.use("downloads").then(dl=>{if(!dl)throw new Error("unavailable");return dl.save({filename:fname,data:JSON.stringify(xferPayload(true))})}).then(r=>{if(r&&r.status==="saved")done()}).catch(err=>{if(!err||err.code!=="declined"&&err.code!=="cancelled")toast("Couldn't save a file here. Use Copy link, or open the planner website.")});return}try{const u=URL.createObjectURL(new Blob([JSON.stringify(xferPayload(true))],{type:"application/json"}));const l=document.createElement("a");l.href=u;l.download=fname;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);done()}catch(err){toast("Couldn't save a file here.")}}}});
 document.addEventListener("change",e=>{const dl=e.target.closest("[data-dly]");if(dl){const today=utcDay(Date.now());if(dl.checked)DLY[dl.dataset.dly]=today;else delete DLY[dl.dataset.dly];saveD();render();return}const t=e.target.closest("[data-tick]");if(t){ticks[t.dataset.tick]=t.checked;saveT();render();return}const gd=e.target.closest("[data-goaldone]");if(gd){const g=GOALS[+gd.dataset.goaldone];if(g){g.done=gd.checked;saveGoals();render()}return}const rf=e.target.closest("[data-rf]");if(rf&&RAIDS){const c=raidCfg(rf.dataset.rk);c[rf.dataset.rf]=rf.dataset.rf==="mode"?rf.value:+rf.value;render()}});
 const UKEY="osrs-ui";function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify({tab,boss:DP.boss,ver:DP.ver,room:DP.room,raid:DP.raid,gopen:ui.gopen,gtype:ui.gtype,brec:ui.brec,mon:DP.mon,kind:DP.kind,view:DP.view,task:DP.task,pot:DP.pot,spell:DP.spell,slM,its:ui.its,itf:ui.itf,gs:ui.gearStyle,calc:CALC,gl:ui.gl,newsSeen:ui.newsSeen,newsF:ui.newsF,rmore:ui.rmore}))}catch(e){}}
 try{const u=JSON.parse(localStorage.getItem(UKEY)||"{}");if(u.rmore&&typeof u.rmore==="object")ui.rmore=u.rmore;if(u.tab&&TABS.some(t=>t[0]===u.tab))tab=u.tab;for(const k of ["boss","ver","room","mon","kind","view","task","pot","spell"])if(u[k]!==undefined)DP[k]=u[k];if(u.raid&&typeof u.raid==="object")for(const r of ["cox","tob","toa","tfa"])if(u.raid[r])Object.assign(DP.raid[r],u.raid[r]);if(u.gopen)ui.gopen=true;if(u.gl&&typeof u.gl==="object")ui.gl=u.gl;if(u.newsSeen)ui.newsSeen=u.newsSeen;if(u.newsF)ui.newsF=u.newsF;if(Array.isArray(u.brec))ui.brec=u.brec.slice(0,8);if(u.gtype)ui.gtype=u.gtype;if(u.slM)slM=u.slM;if(u.its)ui.its=u.its;if(u.itf)ui.itf=u.itf;if(u.gs&&STYLES[u.gs])ui.gearStyle=u.gs;if(u.calc&&typeof u.calc==="object")Object.assign(CALC,u.calc)}catch(e){}

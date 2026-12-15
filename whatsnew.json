@@ -1,1 +1,1 @@
-{"version": "2026.12.14.1", "notes": "Send to phone: one button on your computer sends your bank, gear, inventory and placeholder marks to your phone as a link or a file."}
+{"version": "2026.12.14.2", "notes": "One Sync button: it reads your export folder (no setup or commands) and checks RuneProfile together, and shows when RuneLite was last active. Adding an account now starts with your export folder, so bank, gear and inventory come in from the start."}

@@ -48,8 +48,8 @@ header .btn{background:#5a4c3c;color:#ffcf6b;border-color:#2a241c;box-shadow:ins
 @media (max-width:560px){.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding-bottom:10px}.tabs button{border-radius:4px;border-bottom:1px solid #2a241c;text-align:center;padding:8px 4px}.subtabs button{padding:6px 12px}}
 .subtabs button{font:14px "RS Bold",system-ui,sans-serif;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
 .subtabs button:hover{border-color:#ff981f}
-.subtabs button[aria-selected=true]{background:#5a4c3c;color:#ff981f;border-color:#2a241c;text-shadow:1px 1px 0 #000}
-.tabs button{flex:0 0 auto;font:16px "RS Bold",system-ui,sans-serif;white-space:nowrap;background:#5a4c3c;color:#ff981f;text-shadow:1px 1px 0 #000;border:1px solid #2a241c;border-bottom:0;border-radius:4px 4px 0 0;padding:9px 13px;cursor:pointer}
+.subtabs button[aria-selected=true]{background:#5a4c3c;color:#ffb047;border-color:#2a241c;text-shadow:1px 1px 0 #000}
+.tabs button{flex:0 0 auto;font:16px "RS Bold",system-ui,sans-serif;white-space:nowrap;background:#5a4c3c;color:#ffb047;text-shadow:1px 1px 0 #000;border:1px solid #2a241c;border-bottom:0;border-radius:4px 4px 0 0;padding:9px 13px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);text-shadow:none}
 main{padding-block:24px 60px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:2px;padding:16px}
@@ -112,7 +112,7 @@ code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:13px;o
 .bank .q{position:absolute;left:1px;top:-1px;font:16px "RS Small",sans-serif;color:#ffff00;text-shadow:1px 1px 0 #000;line-height:1}.bank .q.k{color:#fff}.bank .q.m{color:#00ff80}
 .bank .bn{font-size:9px;color:#ff981f;text-align:center;line-height:1}
 .bank button,.bank .nph{position:relative;display:grid;place-items:center;height:40px;background:none;border:0;padding:0;cursor:pointer;font:inherit}.bank button:hover,.bank button:focus-visible{outline:1px solid #ff981f}.bank .nph{opacity:.45;cursor:default}.bank button.ph{opacity:.35;outline:1px dashed #ff981f}.bank a.ph,.bank .nph.ph{opacity:.4}.bank.pm{outline:2px solid #ff981f}
-.phbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);background:var(--panel2);border-radius:3px;font-size:13px}.phbtns{display:flex;gap:6px}
+.phbar{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 8px;padding:8px 10px;border:1px solid var(--line);background:var(--panel2);border-radius:3px;font-size:13px}.phbtns{display:flex;gap:6px}
 .news{margin-bottom:12px}.news h3{margin:4px 0 8px;font-size:18px}.news h3 a{color:var(--acc)}.news .nh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.news p{margin:6px 0}
 #foot{margin-top:40px;padding-bottom:40px;font-size:13px}#foot .credits summary{cursor:pointer;color:var(--ink)}#foot ul{margin:8px 0;padding-left:20px}#foot li{margin:4px 0}#foot a{color:var(--acc)}
 #updbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:min(680px,calc(100vw - 32px));box-sizing:border-box;padding:10px 14px;background:#3e3529;color:#f3e6c9;border:2px solid #2a241c;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.35)}#updbar .mute{color:#cdb994}#updbar[hidden]{display:none}.datachk{margin:0 0 18px}.datachk>summary{cursor:pointer}.dclist{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:8px}.dclist li{display:flex;gap:10px;align-items:flex-start}.dci{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px}.dc-ok .dci{background:var(--ok);color:light-dark(#fff,#0f2a0f)}.dc-todo .dci{background:var(--acc);color:var(--onacc)}.dc-na .dci{background:var(--panel2);color:var(--mute)}.clunk{margin:6px 0 4px}.clunk>summary{cursor:pointer;color:var(--mute);padding:6px 0}.clunk[open]>summary{margin-bottom:10px}
@@ -143,7 +143,7 @@ code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:13px;o
 .ic{display:grid;place-items:center;min-height:38px;color:#ff981f;font-size:10.5px;line-height:1.1;text-align:center;overflow-wrap:anywhere}.ic.e{opacity:0}
 .invl{padding-left:18px;margin:12px 0 0;font-size:14px}.invl li{margin:5px 0}
 .rk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:start}.rk:first-child{border-top:0}.rk b{text-transform:capitalize;padding-top:4px}
-a.rank{color:var(--ink);text-decoration:none;font-size:13px;display:inline-flex;gap:4px;align-items:center;padding:2px 8px 2px 4px}a.rank:hover{border-color:var(--acc)}a.rank i{font-style:normal;font-weight:700;color:light-dark(#4a2a10,var(--acc))}a.rank small{color:light-dark(#2e271e,var(--mute))}
+a.rank{color:var(--ink);text-decoration:none;font-size:13px;display:inline-flex;gap:4px;align-items:center;padding:2px 8px 2px 4px}a.rank:hover{border-color:var(--acc)}a.rank i{font-style:normal;font-weight:700;color:light-dark(#4a2a10,var(--acc))}a.rank small{color:light-dark(#2e271e,var(--mute));white-space:nowrap;flex:none}
 .up{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line)}
 .btn.sm{min-height:32px;padding:5px 10px;font-size:13px;margin-top:8px}
 .banner{background:color-mix(in srgb,var(--ok) 18%,var(--panel));border:1px solid var(--ok);padding:8px 12px;margin:0 0 10px;font-size:14px}
@@ -171,7 +171,7 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
 .rsnf{margin:14px 0 6px}.rsnf label{display:block;font-weight:700;margin-bottom:6px}.rsnrow{display:flex;gap:8px}.rsnrow input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 12px;border-radius:2px;border:1px solid var(--line);background:light-dark(#f2ecdc,#2a2620);color:var(--ink);min-height:44px}.rsnrow .btn{min-width:96px}
 .rsnmsg{margin:8px 0 0}.rsnhow{margin:6px 0 14px}.rsnbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .moresrc{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.moresrc summary{cursor:pointer;font-weight:700}.moresrc p{margin:8px 0}
-.phtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}.phtools .phstat{color:var(--mute);font-size:14px;margin-right:auto}.phbar{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.phtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}.phtools .phstat{color:var(--mute);font-size:14px;margin-right:auto}
 .panel.xfer,.panel.sendp{border-color:var(--acc);margin-bottom:16px}.panel.xfer h2,.panel.sendp h2{margin-top:0}
 .drop.start .steps{text-align:left;margin:14px 0 6px;padding-left:22px;display:grid;gap:14px}.drop.start .steps>li{padding-left:4px}.drop.start .steps .rsnbtns{margin:10px 0 6px}.btn.big{font-size:17px;padding:12px 22px;min-height:48px}.drop.start .steps code{overflow-wrap:anywhere}
 .inv .ic{position:relative}.inv .ic.miss{opacity:.38}.inv .ic .q{position:absolute;left:2px;top:0;font-size:11px;font-weight:700;color:#ff0;text-shadow:1px 1px 0 #000;pointer-events:none}
@@ -181,9 +181,9 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
 .sendqr{background:#fff;padding:6px;border-radius:4px;max-width:360px;aspect-ratio:1;display:grid;place-items:center}.sendqr svg{max-width:100%;height:auto;display:block}.sendqr .note{color:#333}
 
 /* ---------- phones ---------- */
-.sech{cursor:pointer;position:relative;padding-right:30px;-webkit-tap-highlight-color:transparent}.sech::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.6;transition:transform .15s}
-.sech[aria-expanded=false]::after{transform:translateY(-35%) rotate(-45deg)}.sech:hover::after{opacity:1}.sech:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.hd2 .sech{padding-right:30px}
+.sech{cursor:pointer;position:relative;padding-right:40px;-webkit-tap-highlight-color:transparent}.secbtn{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;color:inherit;cursor:pointer;border-radius:4px;padding:0}.secbtn::after{content:"";position:absolute;left:13px;top:12px;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);opacity:.65;transition:transform .15s}
+.sech[data-open="0"] .secbtn::after{transform:translate(-3px,3px) rotate(-45deg)}.sech:hover .secbtn::after{opacity:1}.secbtn:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.hd2 .sech{padding-right:40px}
 .secbar{display:flex;gap:8px;align-items:center;margin:0 0 14px;flex-wrap:wrap}.secbar select{flex:1 1 180px;min-width:0;max-width:420px;font:inherit;font-size:15px;padding:8px 10px;min-height:40px;border-radius:2px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .totop{position:fixed;right:16px;bottom:20px;z-index:45;width:46px;height:46px;border-radius:50%;border:2px solid #2a241c;background:#5a4c3c;color:#ff981f;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer}.totop[hidden]{display:none}
 .tabs .tic{display:none}
@@ -203,7 +203,7 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
  .accts{flex-wrap:nowrap;overflow-x:auto;margin-top:8px;padding-bottom:6px;scrollbar-width:none}.accts::-webkit-scrollbar{display:none}.acc{flex:0 0 auto}.accnote{display:none}
  nav.tabs#tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));background:#2a241c;border-top:2px solid #1a1510;box-shadow:0 -2px 10px rgba(0,0,0,.35)}
  #tabs button{border:0;border-radius:8px;background:none;font:11px "RS Bold",system-ui,sans-serif;color:#d9c79f;text-shadow:1px 1px 0 #000;padding:5px 1px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;white-space:nowrap;overflow:hidden}
- #tabs button[aria-selected=true]{background:#5a4c3c;color:#ff981f}
+ #tabs button[aria-selected=true]{background:#5a4c3c;color:#ffbf66}
  #tabs .tic{display:grid;place-items:center;height:32px}#tabs .tlb{max-width:100%;overflow:hidden;text-overflow:ellipsis}
  header{padding-bottom:10px}
  .subtabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:12px}.subtabs::-webkit-scrollbar{display:none}.subtabs button{flex:0 0 auto}
@@ -218,7 +218,7 @@ input[type=number],.gform input{font:16px system-ui,sans-serif;padding:8px 10px;
 <header><div class="wrap">
   <div class="top">
     <div><h1 id="acct">OSRS progression planner</h1><p class="sub" id="acctsub">Load your account to get started.</p></div>
-    <div class="hdr-r"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span id="syncbox" style="display:contents"></span><button class="btn" id="loadBtn">Load or refresh files</button><button class="btn" id="clearBtn" hidden>Clear data</button><button class="btn thm" id="thmBtn" type="button"></button></div><p class="sub" id="syncst" hidden></p></div>
+    <div class="hdr-r"><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><span id="syncbox" style="display:contents"></span><button class="btn" id="loadBtn">Load files</button><button class="btn" id="clearBtn" hidden>Clear data</button><button class="btn thm" id="thmBtn" type="button"></button></div><p class="sub" id="syncst" hidden></p></div>
   </div>
   <div id="acctbar"></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
@@ -369,8 +369,7 @@ function fixDiaries(d){try{const K=d&&d.diaries&&d.diaries.Karamja;if(K)for(cons
    from RuneProfile by name, so the link carries just the item lists and placeholder marks, compressed into the
    part of the address after # (browsers never send that part to the website). A file can carry everything. */
 const SITEURL="https://xandrewh.github.io/OSRS-Progression-App/";const XKEYS=["bank","equipment","inventory","seed_vault"];let XFER=null,SENDP=false,XIMP=0;
-const b64u={enc:u=>{let t="";for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},dec:t=>{const x=atob(t.replace(/-/g,"+").replace(/_/g,"/"));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u}};
-async function zipStr(str){const cs=new CompressionStream("deflate-raw");const w=cs.writable.getWriter();w.write(new TextEncoder().encode(str)).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
+const b64u={dec:t=>{const x=atob(t.replace(/-/g,"+").replace(/_/g,"/"));const u=new Uint8Array(x.length);for(let i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u}};
 async function unzipStr(u){const ds=new DecompressionStream("deflate-raw");const w=ds.writable.getWriter();w.write(u).catch(()=>{});w.close().catch(()=>{});return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
 const hasItems=()=>!sample&&XKEYS.some(k=>data[k]&&Array.isArray(data[k].items)&&data[k].items.length);
 const acctName=()=>{const a=ACC.list.find(x=>x.id===ACC.active)||{};return String((data.character&&data.character.account_name)||a.rsn||a.name||"Account")};
@@ -399,22 +398,23 @@ function unpackV2(b){const r=BR(b);if(r.u()!==2)throw new Error("version");const
  const m=r.u();let p=0;for(let i=0;i<m;i++){p+=r.u();P.ph.push("i"+p)}
  return P}
 /* names for item ids: the planner's own data first, then the OSRS Wiki (cached in this browser) */
-function knownNames(){const m=new Map(Object.entries(LS.get("osrs-itemnames",{})||{}).map(([k,v])=>[+k,v]));for(const g of GEAR)if(g[1]>0&&!m.has(g[1]))m.set(g[1],g[0]);if(ENG)for(const e of ENG.items)if(e.id>0&&!m.has(e.id))m.set(e.id,e.name);const W=XD["wikiinv.json"];if(W&&W.ids)for(const [n,id] of Object.entries(W.ids))if(!m.has(id))m.set(id,n);const CL=XD["clog.json"];if(Array.isArray(CL))for(const pg of CL)for(const [id,n] of pg.i||[])if(id>0&&!m.has(id))m.set(id,n);for(const k of ["bank","equipment","inventory","seed_vault"]){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it.id>0&&it.name&&!it._nn&&!m.has(it.id))m.set(it.id,it.name)}m.set(995,"Coins");m.set(13204,"Platinum token");return m}
+function knownNames(){const m=new Map(Object.entries(LS.get("osrs-itemnames",{})||{}).map(([k,v])=>[+k,v]));for(const g of GEAR)if(g[1]>0&&!m.has(g[1]))m.set(g[1],g[0]);if(ENG)for(const e of ENG.items)if(e.id>0&&!m.has(e.id))m.set(e.id,e.name);const W=XD["wikiinv.json"];if(W&&W.ids)for(const [n,id] of Object.entries(W.ids))if(!m.has(id))m.set(id,n);const CL=XD["clog.json"];if(Array.isArray(CL))for(const pg of CL)for(const [id,n] of pg.i||[])if(id>0&&!m.has(id))m.set(id,n);for(const k of ["bank","equipment","inventory","seed_vault"]){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it.id>0&&it.name&&!it._nn&&!m.has(it.id))m.set(it.id,it.name)}const IN=XD["itemnames.json"];if(IN&&IN.n)for(const [id,n] of Object.entries(IN.n))if(!m.has(+id))m.set(+id,n);m.set(995,"Coins");m.set(13204,"Platinum token");return m}
 function nameItems(P){const m=knownNames();let unk=0;for(const c of Object.values(P.data))for(const it of c.items||[]){if(it.name)continue;const n=m.get(it.id);if(n)it.name=n;else{it.name="Item "+it.id;it._nn=1;unk++}}return unk}
 async function wikiNames(ids){const got={};for(let i=0;i<ids.length;i+=100){const ch=ids.slice(i,i+100);const q=`bucket('infobox_item').select('item_id','item_name').where(bucket.Or(${ch.map(id=>`{'item_id','${id}'}`).join(",")})).limit(500).run()`;
   const r=await fetch("https://oldschool.runescape.wiki/api.php?action=bucket&format=json&origin=*&query="+encodeURIComponent(q));if(!r.ok)throw new Error("wiki "+r.status);const j=await r.json();for(const row of j.bucket||[])for(const id of [].concat(row.item_id||[]))if(ch.includes(+id)&&row.item_name)got[+id]=String(row.item_name)}
  const cache=LS.get("osrs-itemnames",{})||{};Object.assign(cache,got);LS.set("osrs-itemnames",cache);return got}
 /* fill in names left as "Item 1234" (after a phone import); quietly retried on later visits if offline */
 let NAMING=false;
-async function fixItemNames(){if(NAMING||sample)return;{const m=knownNames();let n=0;for(const k of XKEYS){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it._nn&&m.has(it.id)&&!/^Item \d+$/.test(m.get(it.id))){it.name=m.get(it.id);delete it._nn;n++}}if(n){buildOwned();save()}}const ids=new Set();for(const k of XKEYS){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it._nn)ids.add(it.id)}if(!ids.size)return;NAMING=true;
+function xwait(f,ms=15000){xget(f);return new Promise(res=>{const t0=Date.now();(function chk(){if(XD[f]!==null)return res(XD[f]);if(Date.now()-t0>ms)return res(null);setTimeout(chk,150)})()})}
+async function fixItemNames(){if(NAMING||sample)return;if(!XKEYS.some(k=>data[k]&&(data[k].items||[]).some(it=>it&&it._nn)))return;NAMING=true;await xwait("itemnames.json");NAMING=false;{const m=knownNames();let n=0;for(const k of XKEYS){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it._nn&&m.has(it.id)&&!/^Item \d+$/.test(m.get(it.id))){it.name=m.get(it.id);delete it._nn;n++}}if(n){buildOwned();save()}}const ids=new Set();for(const k of XKEYS){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it._nn)ids.add(it.id)}if(!ids.size)return;const WN="osrs-wikiname-t";if(Date.now()-(+LS.get(WN,0)||0)<864e5)return;LS.set(WN,Date.now());NAMING=true;
  try{const got=await wikiNames([...ids]);let n=0;for(const k of XKEYS){const c=data[k];if(c&&c.items)for(const it of c.items)if(it&&it._nn&&got[it.id]){it.name=got[it.id];delete it._nn;n++}}
   if(n){const was=CSIG;buildOwned();if(CSIG!==was){GPRES=null;UPG=null;for(const k in SLRESM)delete SLRESM[k]}save();render()}}catch(e){console.warn("item names",e)}finally{NAMING=false}}
-async function xferLink2(){return SITEURL+"#S="+b32enc(await zipStr2(packV2()))}
-async function zipStr2(u8){const cs=new CompressionStream("deflate-raw");const w=cs.writable.getWriter();w.write(u8).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
+async function xferLink2(){return SITEURL+"#S="+b32enc(await zipBytes(packV2()))}
+async function zipBytes(u8){const cs=new CompressionStream("deflate-raw");const w=cs.writable.getWriter();w.write(u8).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
 async function unzipBytes(u){const ds=new DecompressionStream("deflate-raw");const w=ds.writable.getWriter();w.write(u).catch(()=>{});w.close().catch(()=>{});return new Uint8Array(await new Response(ds.readable).arrayBuffer())}
 let QRLIB=null,QRC={key:"",svg:"",len:0};const qrKey=()=>ACC.active+":"+CSIG+":"+PH.size+":"+(data._loadedTs||0);function loadQr(){if(window.qrcode)return Promise.resolve(window.qrcode);if(!QRLIB)QRLIB=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="qrcode.js";sc.onload=()=>window.qrcode?ok(window.qrcode):no(new Error("qr"));sc.onerror=()=>no(new Error("qr"));document.head.appendChild(sc)});return QRLIB}
 async function drawQr(){const box=$("#sendqr");if(!box)return;try{const [qrf,link]=await Promise.all([loadQr(),xferLink2()]);const cut=link.indexOf("#S=")+3;const q=qrf(0,"L");q.addData(link.slice(0,cut),"Byte");q.addData(link.slice(cut),"Alphanumeric");q.make();
-  const cs=Math.max(2,Math.floor(340/(q.getModuleCount()+8)));QRC={key:qrKey(),svg:q.createSvgTag({cellSize:cs,margin:4,alt:"QR code to open your items on your phone"}).replace("<svg ","<svg shape-rendering=\"crispEdges\" "),len:link.length};box.innerHTML=QRC.svg;const cap=$("#sendqrcap");if(cap)cap.textContent=`Point your phone's camera at this code and open the link. (${fmt(link.length)} characters)`}
+  const cs=Math.max(2,Math.floor(340/(q.getModuleCount()+8)));QRC={key:qrKey(),svg:q.createSvgTag({cellSize:cs,margin:4,alt:"QR code to open your items on your phone"}).replace("<svg ","<svg shape-rendering=\"crispEdges\" "),len:link.length,link};box.innerHTML=QRC.svg;const cap=$("#sendqrcap");if(cap)cap.textContent=`Point your phone's camera at this code and open the link. (${fmt(link.length)} characters)`}
  catch(e){box.innerHTML='<p class="note">Couldn\'t draw the QR code here. Use Copy link instead.</p>';console.error(e)}}
 function xferPayload(full){const a=ACC.list.find(x=>x.id===ACC.active)||{};const d={};
  const keys=full?Object.keys(data).filter(k=>!k.startsWith("_")&&data[k]&&typeof data[k]==="object"):XKEYS;
@@ -422,12 +422,12 @@ function xferPayload(full){const a=ACC.list.find(x=>x.id===ACC.active)||{};const
   if(XKEYS.includes(k))d[k]={exported_at:c.exported_at||null,items:(c.items||[]).filter(it=>it&&it.name&&it.name!=="null"&&it.quantity>0).map(it=>{const o={id:it.id,quantity:it.quantity,name:it.name};if(it.placeholder)o.placeholder=true;return o})};
   else d[k]=c}
  return {osrs_planner_transfer:1,name:acctName(),rsn:a.rsn||null,sent:new Date().toISOString(),ph:[...PH],data:d}}
-async function xferLink(){return xferLink2()}
+async function xferLink(){if(QRC.key===qrKey()&&QRC.link)return QRC.link;return xferLink2()}
 function xferCount(P){return XKEYS.reduce((n,k)=>n+((P.data[k]&&P.data[k].items)||[]).length,0)}
 function xferCheck(P){if(!P||P.osrs_planner_transfer!==1||!P.data||typeof P.data!=="object")throw new Error("not a planner transfer");return P}
 async function xferFromHash(){const h=location.hash;if(!/^#(send|S)=/.test(h))return false;
  try{history.replaceState(null,"",location.pathname+location.search+"#overview")}catch(e){}tab="overview";
- try{if(h.startsWith("#S=")){const P=unpackV2(await unzipBytes(b32dec(h.slice(3))));xget("clog.json");for(let i=0;i<150&&!(SETUPS&&GEAR.length&&XD["clog.json"]!==null);i++)await new Promise(r=>setTimeout(r,100));nameItems(P);XFER=xferCheck(P)}else XFER=xferCheck(JSON.parse(await unzipStr(b64u.dec(h.slice(6)))))}catch(e){XFER={err:"That link didn't come through whole. Copy it again on your computer and send it in one piece."};console.error(e)}
+ try{if(h.startsWith("#S=")){const P=unpackV2(await unzipBytes(b32dec(h.slice(3))));xget("clog.json");xget("itemnames.json");for(let i=0;i<150&&!(SETUPS&&GEAR.length&&XD["clog.json"]!==null&&XD["itemnames.json"]!==null);i++)await new Promise(r=>setTimeout(r,100));nameItems(P);XFER=xferCheck(P)}else XFER=xferCheck(JSON.parse(await unzipStr(b64u.dec(h.slice(6)))))}catch(e){XFER={err:"That link didn't come through whole. Copy it again on your computer and send it in one piece."};console.error(e)}
  if(SETUPS)render();return true}
 async function xferImport(P){P=xferCheck(P);const nm=String(P.name||"Account").slice(0,40);
  let a=ACC.list.find(x=>x.name.toLowerCase()===nm.toLowerCase()||(x.rsn||"").toLowerCase()===nm.toLowerCase());
@@ -469,7 +469,7 @@ async function uploadSync(files){let js=files.filter(f=>/\.json$/i.test(f.name))
    Every section heading on a page can be tapped to fold its section away; the choice is remembered per page.
    On phones, very long sections and long runs of cards start folded the first time they're shown. */
 const PHONEQ=matchMedia("(max-width:700px)");const isNarrow=()=>PHONEQ.matches;
-let SECS=null;const secLoad=()=>SECS||(SECS=LS.get("osrs-secs",{})||{});const secSave=()=>LS.set("osrs-secs",SECS);const SECAUTO=new Map();
+let SECS=null,SECN=0;const secLoad=()=>SECS||(SECS=LS.get("osrs-secs",{})||{});const secSave=()=>LS.set("osrs-secs",SECS);const SECAUTO=new Map();
 const secKey=h=>tab+"::"+h.textContent.replace(/\d[\d,.]*/g,"#").replace(/\s+/g," ").trim().slice(0,70);
 const SECSKIP=".scard,table,.dstats,.tiles,.sg,.eqg,.inv,.drop,.xfer,.sendp,.secbar,.rlane,.datachk,.toast,.goal,.card,dialog,#syncguide";
 function enhanceSections(){const main=$("#main");if(!main)return;secLoad();const vh=innerHeight||700;const made=[];
@@ -480,27 +480,27 @@ function enhanceSections(){const main=$("#main");if(!main)return;secLoad();const
   while(n){const hh=n.matches("h2,h3")?n:(n.classList.contains("hd2")?n.querySelector("h2,h3"):null);if(hh&&+hh.tagName[1]<=lvl)break;if(n.matches("nav.subtabs,.secbar"))break;body.push(n);n=n.nextElementSibling}
   if(!body.length)continue;
   const wrap=document.createElement("div");wrap.className="sbody";lead.after(wrap);for(const x of body)wrap.appendChild(x);
-  const key=secKey(h);h.dataset.sec=key;h.classList.add("sech");h.setAttribute("role","button");h.tabIndex=0;made.push({h,wrap,key,lvl,par})}
+  const key=secKey(h);const title=h.textContent.trim().replace(/\s+/g," ").slice(0,60);h.dataset.sec=key;h.dataset.title=title;h.classList.add("sech");wrap.id="sb"+(++SECN);const bt=document.createElement("button");bt.type="button";bt.className="secbtn";bt.setAttribute("aria-controls",wrap.id);h.appendChild(bt);made.push({h,wrap,key,lvl,par})}
  // first-time defaults on phones
  if(isNarrow()){const top=made.filter(m=>m.lvl===2);
   const gk=m=>m.par.matches("article,section,.panel")&&m.par.parentElement?m.par.parentElement:m.par;const runs=new Map();for(const m of made)if(m.lvl===3){const k=gk(m);const a=runs.get(k)||[];a.push(m);runs.set(k,a)}
   for(const m of made){if(m.key in SECS||SECAUTO.has(m.key))continue;const tall=m.wrap.offsetHeight>(m.lvl===2?3.5:2.5)*vh;const only=m.lvl===2&&top.length<2;let fold=tall&&!only;
    const run=runs.get(gk(m));if(m.lvl===3&&run&&run.length>5&&run.indexOf(m)>=3&&run.reduce((a,x)=>a+x.wrap.offsetHeight,0)>3*vh)fold=true;SECAUTO.set(m.key,fold)}}
- for(const m of made){const fold=m.key in SECS?!!SECS[m.key]:!!SECAUTO.get(m.key);m.wrap.hidden=fold;m.h.setAttribute("aria-expanded",String(!fold));}
+ for(const m of made)secShow(m.h,m.wrap,!(m.key in SECS?!!SECS[m.key]:!!SECAUTO.get(m.key)));
  secBar(made)}
+function secShow(h,wrap,open){wrap.hidden=!open;h.dataset.open=open?"1":"0";const b=h.querySelector(":scope > .secbtn");if(b){b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",(open?"Hide ":"Show ")+(h.dataset.title||"section"))}}
 function secSet(h,open){const wrap=h.classList.contains("sech")?((h.parentElement.classList.contains("hd2")?h.parentElement:h).nextElementSibling):null;if(!wrap||!wrap.classList.contains("sbody"))return;
- wrap.hidden=!open;h.setAttribute("aria-expanded",String(open));secLoad()[h.dataset.sec]=open?0:1;secSave()}
+ secShow(h,wrap,open);secLoad()[h.dataset.sec]=open?0:1;secSave()}
 function secBar(made){const main=$("#main");const old=main.querySelector(".secbar");if(old)old.remove();const list=made.filter(m=>m.h.offsetParent!==null||!m.wrap.closest("[hidden]"));
  if(list.length<3||document.documentElement.scrollHeight<innerHeight*2.2)return;
  const anyOpen=made.some(m=>!m.wrap.hidden);
- const bar=document.createElement("div");bar.className="secbar";bar.innerHTML=`<select aria-label="Jump to a section"><option value="">Jump to…</option>${made.map((m,i)=>`<option value="${i}">${m.lvl===3?" ":""}${esc(m.h.textContent.trim().slice(0,60))}</option>`).join("")}</select><button type="button" class="btn sm" data-secall="${anyOpen?0:1}">${anyOpen?"Collapse all":"Expand all"}</button>`;
+ const bar=document.createElement("div");bar.className="secbar";bar.innerHTML=`<select aria-label="Jump to a section"><option value="">Jump to…</option>${made.map((m,i)=>`<option value="${i}">${m.lvl===3?" ":""}${esc(m.h.dataset.title||"")}</option>`).join("")}</select><button type="button" class="btn sm" data-secall="${anyOpen?0:1}">${anyOpen?"Collapse all":"Expand all"}</button>`;
  const sub=main.querySelector("nav.subtabs");if(sub)sub.after(bar);else main.prepend(bar);bar._made=made}
-document.addEventListener("click",e=>{const h=e.target.closest("#main .sech");if(h&&!e.target.closest("a,button,input,select,label,summary")){secSet(h,h.getAttribute("aria-expanded")!=="true");return}
+document.addEventListener("click",e=>{const sb=e.target.closest("#main .secbtn");const h=sb?sb.parentElement:e.target.closest("#main .sech");if(h&&(sb||!e.target.closest("a,button,input,select,label,summary"))){secSet(h,h.dataset.open!=="1");return}
  const b=e.target.closest(".secbar [data-secall]");if(b){const open=b.dataset.secall==="1";const made=b.closest(".secbar")._made||[];for(const m of made)if(m.h.isConnected)secSet(m.h,open);b.dataset.secall=open?"0":"1";b.textContent=open?"Collapse all":"Expand all";return}});
-document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest("#main .sech");if(h&&(e.key==="Enter"||e.key===" ")&&e.target===h){e.preventDefault();secSet(h,h.getAttribute("aria-expanded")!=="true")}});
 document.addEventListener("change",e=>{const sel=e.target.closest(".secbar select");if(!sel||sel.value==="")return;const m=(sel.closest(".secbar")._made||[])[+sel.value];sel.value="";if(!m||!m.h.isConnected)return;
  let p=m.h;while(p){const w=p.closest(".sbody");if(!w)break;const hh=w.previousElementSibling&&(w.previousElementSibling.matches(".sech")?w.previousElementSibling:w.previousElementSibling.querySelector(".sech"));if(hh&&w.hidden)secSet(hh,true);p=w.parentElement}
- secSet(m.h,true);const bar=$(".secbar");const off=(bar&&getComputedStyle(bar).position==="sticky"?bar.offsetHeight:0)+8;window.scrollTo({top:m.h.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});m.h.focus({preventScroll:true})});
+ secSet(m.h,true);const bar=$(".secbar");const off=(bar&&getComputedStyle(bar).position==="sticky"?bar.offsetHeight:0)+8;window.scrollTo({top:m.h.getBoundingClientRect().top+scrollY-off,behavior:"smooth"});const fb=m.h.querySelector(".secbtn");if(fb)fb.focus({preventScroll:true})});
 /* back to top */
 {const b=document.createElement("button");b.type="button";b.id="toTop";b.className="totop";b.hidden=true;b.setAttribute("aria-label","Back to top");b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5l-7 7h4.5v7h5v-7H19z" fill="currentColor"/></svg>';document.body.appendChild(b);
  b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));let t=0;addEventListener("scroll",()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;b.hidden=scrollY<innerHeight*1.5})},{passive:true})}
@@ -799,7 +799,7 @@ function vClog(){if(!data.collection_log&&!rpFor())return rpAcct()?`<div class="
  return `<h2>Collection log</h2><div class="dstats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>${fmt(T.uniq)}/${fmt(T.total)}</b><span>unique items${T.fromGame?" (in-game count)":""}</span></div>${T.full||T.items>T.uniq?`<div><b>${fmt(T.items)}</b><span>items received in total</span></div>`:`<div><b>${fmt(T.pages-T.unknownPages)}/${fmt(T.pages)}</b><span>pages read</span></div>`}<div><b>${T.total?(T.uniq/T.total*100).toFixed(1):0}%</b><span>complete</span></div></div>
 <div class="controls"><input type="search" id="clq" aria-label="Search collection log" placeholder="Search a page or item" value="${esc(ui.clq)}"><span class="note">${status}</span></div>
 ${q?"":logSlotsHtml()}${q?"":`<h2 style="margin-top:22px">Your log pages</h2>`}${tabs.map(t=>{const L=es.filter(e=>e.tab===t).sort((a,b)=>ord(a)-ord(b));const kn=q?L:L.filter(e=>e.known),un=q?[]:L.filter(e=>!e.known);return `<h3 style="margin:16px 0 10px">${esc(t)}</h3>${kn.length?`<div class="cards">${kn.map(card).join("")}</div>`:""}${un.length?`<details class="clunk"${kn.length?"":" open"}><summary>${un.length} ${un.length>1?"pages":"page"} not read yet: ${esc(un.slice(0,6).map(e=>e.name).join(", "))}${un.length>6?"…":""}</summary><div class="cards">${un.map(card).join("")}</div></details>`:""}`}).join("")||"<p>No pages match.</p>"}
-${T.full?"":`<details class="panel" style="margin-top:18px"><summary>Help: why pages are missing</summary><p>The Character Export plugin saves a collection log page only when you click that page in game, as it looked at that moment. Click through the pages you care about and sync again. A plugin update that reads the whole log, with item counts, every time you open it has been sent to the plugin's author; once it's released on the Plugin Hub, every page fills in by itself.</p></details>`}`}
+${T.full?"":`<details class="panel" style="margin-top:18px"><summary>Help: why pages are missing</summary><p>The Character Export plugin saves a collection log page only when you click that page in game, as it looked at that moment. Click through the pages you care about and sync again. The easier way: install <b>RuneProfile</b> from the Plugin Hub as well. It reads your whole log with item counts, and the planner picks it up by itself.</p></details>`}`}
 
 function vSkills(){const st=stats();if(!st.length)return need("character.json");const left=st.filter(s=>s.lvl<99).reduce((a,s)=>a+(X99-s.xp),0);
  return sailingHtml()+`<div class="grid2"><section><h2>Skills</h2>${skillGrid(st)}</section><section><h2>To max: ${fmt(left)} XP</h2><div class="panel scroll"><table><thead><tr><th>Skill</th><th class="num">Level</th><th class="num">XP to 99</th><th style="width:30%">Progress</th></tr></thead><tbody>
@@ -1198,7 +1198,7 @@ function goalsHtml(){const T=ui.gtype||"item";const st=stats();const areas=DREQ?
   :T==="diary"?`<select id="garea">${areas.map(a=>`<option>${esc(a)}</option>`).join("")}</select><select id="gtier">${DTIERS.map(t=>`<option>${t}</option>`).join("")}</select>`
   :T==="ca"?`<select id="gtier">${CATIERS.map(t=>`<option>${t}</option>`).join("")}</select>`:`<input id="gtext" placeholder="Anything, e.g. 500 Zulrah kills" style="flex:2 1 220px">`;
  const cards=GOALS.map((g,i)=>{const x=goalInfo(g);return `<div class="gcard${x.done?" done":""}"><div class="gtop"><span class="skn">${x.sk?skimg(x.sk):x.ic?icn(x.ic,"s"):""}<b>${x.custom?esc(x.title):x.ic&&g.type==="item"?wl(x.title):esc(x.title)}</b></span>${x.done?'<span class="ok">&#10003; Done</span>':""}${x.custom?`<label class="note"><input type="checkbox" data-goaldone="${i}" ${g.done?"checked":""}> Done</label>`:""}<button class="xbtn" data-delgoal="${i}" aria-label="Remove goal" title="Remove">&times;</button></div>${x.pct!=null?`<div class="bar${x.done?" okb":""}"><i style="width:${(x.pct*100).toFixed(1)}%"></i></div>`:""}<p class="note">${x.detail}</p></div>`}).join("");
- return `<section class="panel goals"><div class="hd2"><h2>Your goals</h2><span class="note">${GOALS.length?`${GOALS.filter(g=>goalInfo(g).done).length}/${GOALS.length} done`:"Pick what you're working towards; progress updates each time you load your files."}</span></div>
+ return `<section class="panel goals"><div class="hd2"><h2>Your goals</h2><span class="note">${GOALS.length?`${GOALS.filter(g=>goalInfo(g).done).length}/${GOALS.length} done`:"Pick what you're working towards; progress updates every time you sync."}</span></div>
 ${GOALS.length?`<div class="gcards">${cards}</div>`:""}
 <div class="controls gform"><select id="gtype" aria-label="Goal type">${[["item","Item"],["skill","Skill level"],["diary","Diary tier"],["ca","Combat achievement tier"],["custom","Something else"]].map(([v,l])=>`<option value="${v}" ${v===T?"selected":""}>${l}</option>`).join("")}</select>${field}<button class="btn pri" data-act="addgoal">Add goal</button></div></section>`}
 function addGoal(g){if(!g)return;if(g.type==="item"){const n=(g.name||"").trim();if(!n)return toast("Type an item name first.");g.name=n}
@@ -1252,7 +1252,7 @@ const dur=ms=>{if(ms<=0)return "now";const m=Math.ceil(ms/6e4);if(m<60)return m+
 let RLX=null;
 const EQIDX={head:0,cape:1,neck:2,weapon:3,body:4,shield:5,legs:7,hands:9,feet:10,ring:12,ammo:13};
 const ANC=/^(smoke|shadow|blood|ice) (rush|burst|blitz|barrage)$/i,ARC=/demonbane|ghostly grasp|skeletal grasp|undead grasp|inferior|superior|dark demonbane/i;
-const fuzzyName=n=>/\(\d\)$/.test(n)||/ teleport$|^ring of dueling|^games necklace|^amulet of glory/i.test(n);
+
 function rlExport(kind){const R=RLX;if(!R)return;const eqIds=[],missing=[];const eq=Array(14).fill(null);
  for(const [s,i] of Object.entries(EQIDX)){const it=R.eq[s];if(!it)continue;if(it.id>0){eq[i]={id:it.id};eqIds.push(it.id)}else missing.push(it.name)}
  const inv=Array(28).fill(null);const invIds=[];R.cells.forEach((x,i)=>{if(!x)return;const id=iid(x.name);if(id>0){inv[i]=x.q>1?{id,q:x.q,f:true}:{id,f:true};invIds.push([id,x.name])}else missing.push(x.name)});
@@ -1497,9 +1497,9 @@ function renderSync(){const box=$("#syncbox"),st=$("#syncst");if(!box||!st)retur
   const up=!isPhone&&(UPS.t||hasItems());const tip=ra&&up?"Get your latest from RuneProfile and your export folder":ra?"Get your latest RuneProfile":"Read your export folder again";
   box.innerHTML=`<button class="btn pri" id="upSyncBtn" ${NS.busy?"disabled":""} title="${tip}">${NS.busy?"Syncing…":"Sync"}</button>${SYNC.install==="available"?`<button class="btn" id="syncInstall" title="Installs this planner as an app that reads your export folder by itself">Install as app</button>`:""}`;
   const p=[];const last=Math.max(ra&&ra.rpT||0,up?UPS.t:0);if(last)p.push(`Synced ${esc(agoTxt(last))}`);if(up){const r=rlText(UPS.rl);if(r)p.push(r)}if(NS.msg)p.push(`<span class="bad">${esc(NS.msg)}</span>`);st.innerHTML=p.join(" · ");st.hidden=!p.length;return}
- const conn=false;
- box.innerHTML=can?`<button class="btn${conn?"":" pri"}" id="syncBtn" ${SYNC.busy?"disabled":""}>${SYNC.busy?(SYNC.picking?"Choosing folder…":"Syncing…"):conn?"Connect folder":"Sync"}</button>`:(SYNC.install==="available"?`<button class="btn" id="syncInstall" title="Installs this planner as an app so it can read your export folder with one click">Install for one-click sync</button>`:SYNC.install==="installed"&&DESK&&DESK.install&&DESK.install.open?`<button class="btn" id="syncOpen">Open the app to sync</button>`:"");
- if(lb)lb.textContent=can?"Load files":"Load or refresh files";
+
+ box.innerHTML=can?`<button class="btn pri" id="syncBtn" ${SYNC.busy?"disabled":""}>${SYNC.busy?(SYNC.picking?"Choosing folder…":"Syncing…"):"Sync"}</button>`:(SYNC.install==="available"?`<button class="btn" id="syncInstall" title="Installs this planner as an app so it can read your export folder with one click">Install for one-click sync</button>`:SYNC.install==="installed"&&DESK&&DESK.install&&DESK.install.open?`<button class="btn" id="syncOpen">Open the app to sync</button>`:"");
+ if(lb)lb.textContent="Load files";
  const parts=[];if(can&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(`Synced ${esc(agoTxt(SYNC.last))}`);
  if(can&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(`<label class="chk"><input type="checkbox" id="syncAuto" ${SYNC.auto?"checked":""}> Auto-sync</label>`);
  {const r=rlText(SYNC.rl);if(r&&(SYNC.mode==="desktop"||SYNC.handle))parts.push(r)}
@@ -1521,7 +1521,7 @@ function thmSet(t){try{if(t==="auto")localStorage.removeItem("osrs-theme");else 
 thmShow();document.addEventListener("click",e=>{if(e.target.closest("#thmBtn")){const t=thmGet();thmSet(t==="auto"?"dark":t==="dark"?"light":"auto")}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const g=$("#syncguide");if(g&&!g.hidden)g.hidden=true}});
 document.addEventListener("click",async e=>{const t=e.target;
- if(t.closest("#rpSyncBtn,#upSyncBtn")){const a=rpAcct(),up=!isPhone&&(UPS.t||hasItems());if(up){if(UPS.t){const k=LS.get("osrs-uphint2",0)||0;if(k<5){LS.set("osrs-uphint2",k+1);toast(UPS.acct?`The window opens in your "${UPS.root}" folder. Folder windows hide files, so it looks empty. That's normal: just click Upload, then Upload again.`:`The window opens in your export folder. Folder windows hide files, so you'll only see your account folders. Don't open one: just click Upload, then Upload again.`,15000)}$("#dirIn").click()}else openGuide()}if(a)nameSync(a.rsn,{quiet:!!up});else if(!up)openGuide();return}
+ if(t.closest("#upSyncBtn")){const a=rpAcct(),up=!isPhone&&(UPS.t||hasItems());if(up){if(UPS.t){const k=LS.get("osrs-uphint2",0)||0;if(k<5){LS.set("osrs-uphint2",k+1);toast(UPS.acct?`The window opens in your "${UPS.root}" folder. Folder windows hide files, so it looks empty. That's normal: just click Upload, then Upload again.`:`The window opens in your export folder. Folder windows hide files, so you'll only see your account folders. Don't open one: just click Upload, then Upload again.`,15000)}$("#dirIn").click()}else openGuide()}if(a)nameSync(a.rsn,{quiet:!!up});else if(!up)openGuide();return}
  if(t.closest("#syncBtn")){if(SYNC.mode==="desktop"&&SYNC.perm!=="granted"){try{const r=await DESK.permissions.request(["full-access"]);SYNC.perm=r["full-access"]}catch(_){}if(SYNC.perm!=="granted"){SYNC.msg=SYNC.perm==="denied"?"Full access was turned down. Use Permissions to allow reading your export folder.":"The app can't read files yet.";renderSync();return}}if(SYNC.mode==="fsa"&&!SYNC.handle){$("#syncguide").hidden=false;$("#sgpick").focus();return}syncNow({});return}
  if(t.closest("#syncInstall")){try{const r=await DESK.install.request();SYNC.install=r==="installed"?"installed":SYNC.install;renderSync();if(r==="installed")toast("Installing. Open the new app, then press Sync.")}catch(_){}return}
  if(t.closest("#syncOpen")){try{await DESK.install.open()}catch(_){}return}
@@ -1532,15 +1532,16 @@ document.addEventListener("click",async e=>{const t=e.target;
  if(t.closest("#syncForget")){SYNC.handle=null;SYNC.sig="";idb("del").catch(()=>{});renderSync();return}});
 document.addEventListener("change",e=>{const isl=e.target.closest&&e.target.closest("[data-invsel]");if(isl){ui.invsel=ui.invsel||{};ui.invsel[isl.dataset.invsel]=isl.value;saveUI();render();return}if(e.target.id==="syncAuto"){SYNC.auto=e.target.checked;LS.set("osrs-sync-auto",SYNC.auto)}});
 /* ---------- game updates (OSRS Wiki copies of Jagex's news posts) ---------- */
-let NEWSLIVE=null;
+let NEWSLIVE=(()=>{const c=LS.get("osrs-newslive",null);return c&&c.t&&Array.isArray(c.posts)&&Date.now()-c.t<30*864e5?c:null})();
+const newsFresh=()=>!!(NEWSLIVE&&NEWSLIVE.t&&Date.now()-NEWSLIVE.t<864e5);
 const NEWSTYPES=[["game","Game updates",y=>y==="Game updates"],["future","Upcoming & polls",y=>y==="Future Updates"],["all","Everything",()=>true],["community","Community",y=>y==="Community updates"],["tech","Technical & mobile",y=>/Technical|Mobile/.test(y)]];
 const newsDate=d=>new Date(d*1000).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 function newsPosts(){const N=xget("updates.json");if(!N)return null;const seen=new Set(N.posts.map(p=>p.t));const extra=(NEWSLIVE&&NEWSLIVE.posts||[]).filter(p=>!seen.has(p.t));return [...extra,...N.posts].sort((a,b)=>b.d-a.d)}
 const newsBase=()=>ui.newsSeen||Math.floor(Date.now()/1000)-7*86400;
 function newsNewCount(){const P=newsPosts();if(!P)return 0;const last=newsBase();return P.filter(p=>p.d>last&&p.y==="Game updates").length}
-async function newsRefresh(){NEWSLIVE={busy:true};render();try{const q="bucket('update').select('page_name','date','type').orderBy('date','desc').limit(30).run()";
+async function newsRefresh(){if(newsFresh()||(NEWSLIVE&&NEWSLIVE.busy))return;const was=NEWSLIVE;NEWSLIVE={busy:true,posts:was&&was.posts};render();try{const q="bucket('update').select('page_name','date','type').orderBy('date','desc').limit(30).run()";
  const r=await fetch("https://oldschool.runescape.wiki/api.php?action=bucket&format=json&origin=*&query="+encodeURIComponent(q));if(!r.ok)throw new Error("http "+r.status);const j=await r.json();
- NEWSLIVE={posts:(j.bucket||[]).map(x=>({t:String(x.page_name).replace(/^Update:/,""),d:+x.date,y:x.type,live:true})),t:Date.now()}}catch(e){NEWSLIVE={err:true}}render()}
+ NEWSLIVE={posts:(j.bucket||[]).map(x=>({t:String(x.page_name).replace(/^Update:/,""),d:+x.date,y:x.type,live:true})),t:Date.now()};LS.set("osrs-newslive",NEWSLIVE)}catch(e){NEWSLIVE={err:true,posts:was&&was.posts}}render()}
 function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>Loading game updates…</p></div>';if(!P)return '<div class="panel"><p class="bad">Couldn\'t load the game updates.</p></div>';
  const N=XD["updates.json"];const f=ui.newsF||"game";const flt=(NEWSTYPES.find(x=>x[0]===f)||NEWSTYPES[0])[2];const last=ui.newsSeenPrev||newsBase();
  const list=P.filter(p=>flt(p.y)).slice(0,40);
@@ -1548,12 +1549,12 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
  const card=p=>`<article class="panel news"><div class="nh"><span class="mute">${esc(newsDate(p.d))}</span><span class="tag">${esc(p.y)}</span>${p.d>last?'<span class="badge">New</span>':""}</div><h3>${p.u?`<a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:esc(p.t)}</h3>
  ${p.s?`<p>${esc(p.s)}</p>`:p.live?'<p class="mute">Just posted. Open it for the details.</p>':""}${p.b&&p.b.length?`<ul class="invl">${p.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:""}
  ${p.h&&p.h.length?`<p class="note">In this post: ${p.h.map(esc).join(" · ")}</p>`:""}<p class="note"><a href="${esc(wikiUrl(p.t))}" target="_blank" rel="noopener">Full post on the wiki</a>${p.u?` · <a href="${esc(p.u)}" target="_blank" rel="noopener">Jagex's news post</a>`:""}</p></article>`;
- return `<h2>Game updates</h2><p class="note">The latest Old School news posts, newest first, from the OSRS Wiki's copies of Jagex's posts. Saved ${esc(N&&N.fetched?newsDate(N.fetched):"")}${NEWSLIVE&&NEWSLIVE.t?`, checked for newer ones just now`:""}. <button class="lnk" data-act="newsgo" ${NEWSLIVE&&NEWSLIVE.busy?"disabled":""}>${NEWSLIVE&&NEWSLIVE.busy?"Checking…":"Check for newer posts"}</button>${NEWSLIVE&&NEWSLIVE.err?' <span class="bad">Couldn\'t reach the wiki from here.</span>':""}</p>
+ return `<h2>Game updates</h2><p class="note">The latest Old School news posts, newest first, from the OSRS Wiki's copies of Jagex's posts. Saved ${esc(N&&N.fetched?newsDate(N.fetched):"")}${NEWSLIVE&&NEWSLIVE.t?`, checked for newer ones ${agoTxt(NEWSLIVE.t)}`:""}.${newsFresh()?" The wiki is checked at most once a day.":` <button class="lnk" data-act="newsgo" ${NEWSLIVE&&NEWSLIVE.busy?"disabled":""}>${NEWSLIVE&&NEWSLIVE.busy?"Checking…":"Check for newer posts"}</button>`}${NEWSLIVE&&NEWSLIVE.err?' <span class="bad">Couldn\'t reach the wiki from here.</span>':""}</p>
 <div class="seg" style="margin:6px 0 14px;flex-wrap:wrap">${NEWSTYPES.map(([k,v])=>`<button class="btn sm${k===f?" pri":""}" data-newsf="${k}">${esc(v)}</button>`).join("")}</div>
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.14.7";
+const APPV="2026.12.14.8";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});

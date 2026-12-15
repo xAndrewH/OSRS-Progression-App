@@ -802,7 +802,7 @@ ${q?"":logSlotsHtml()}${q?"":`<h2 style="margin-top:22px">Your log pages</h2>`}$
 ${T.full?"":`<details class="panel" style="margin-top:18px"><summary>Help: why pages are missing</summary><p>The Character Export plugin saves a collection log page only when you click that page in game, as it looked at that moment. Click through the pages you care about and sync again. The easier way: install <b>RuneProfile</b> from the Plugin Hub as well. It reads your whole log with item counts, and the planner picks it up by itself.</p></details>`}`}
 
 function vSkills(){const st=stats();if(!st.length)return need("character.json");const left=st.filter(s=>s.lvl<99).reduce((a,s)=>a+(X99-s.xp),0);
- return sailingHtml()+`<div class="grid2"><section><h2>Skills</h2>${skillGrid(st)}</section><section><h2>To max: ${fmt(left)} XP</h2><div class="panel scroll"><table><thead><tr><th>Skill</th><th class="num">Level</th><th class="num">XP to 99</th><th style="width:30%">Progress</th></tr></thead><tbody>
+ return `<div class="grid2"><section><h2>Skills</h2>${skillGrid(st)}</section><section><h2>To max: ${fmt(left)} XP</h2><div class="panel scroll"><table><thead><tr><th>Skill</th><th class="num">Level</th><th class="num">XP to 99</th><th style="width:30%">Progress</th></tr></thead><tbody>
 ${[...st].sort((a,b)=>(X99-b.xp)-(X99-a.xp)).map(s=>`<tr><td><span class="skn">${skimg(s.name)}${wl(s.name)}</span></td><td class="num">${s.lvl}</td><td class="num">${s.lvl>=99?'<span class="ok">Done</span>':fmt(X99-s.xp)}</td><td><div class="bar${s.lvl>=99?" okb":""}"><i style="width:${Math.min(100,s.xp/X99*100)}%"></i></div></td></tr>`).join("")}</tbody></table></div><p class="note">99 needs ${fmt(X99)} XP. Skill names link to the wiki training guides.</p></section></div>`}
 
 function vItems(){const q=ui.itq.toLowerCase();const cs=clogItemSet();const f=ui.itf;
@@ -1351,14 +1351,6 @@ ${loc.length?`<details class="panel" style="margin-top:10px"><summary>${loc.leng
 <section><h3>Run timers</h3><div class="panel">${RUNS.map(r=>{const t=DLY["run_"+r.id];const due=t?t+r.m*6e4:0;return `<div class="runr"><span><b>${esc(r.n)}</b><br><span class="mute">${t?(now>=due?'<span class="ok">Ready to harvest.</span>':`Ready in ${dur(due-now)} (${esc(new Date(due).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}))})`):esc(r.d)}</span></span><span>${t?`<button class="btn sm" data-act="runclr" data-run="${r.id}">Clear</button> `:""}<button class="btn sm pri" data-act="rungo" data-run="${r.id}">${t?"Planted again":"I just planted"}</button></span></div>`}).join("")}<p class="note">Timers are approximate: growth happens on fixed game ticks, so a patch can finish a little early. RuneLite's Time Tracking plugin shows exact times in game.</p></div>
 ${herbs.length?`<h3 style="margin-top:18px">Most profitable herb runs</h3><div class="panel">${herbs.map(h=>`<div class="up"><span>${wl("Money making guide/"+h.x.n,h.x.n.replace(/^Farming /,"").replace(/^./,c=>c.toUpperCase()))}${h.miss.length?` <span class="bad">needs ${esc(h.miss.join(", "))}</span>`:""}${has(h.x.in[0]&&h.x.in[0][0])?` <span class="ok">✓ seeds owned</span>`:""}</span><span class="num"><b>${gp(h.v)}</b> <span class="mute">per run</span></span></div>`).join("")}<p class="note">From the wiki's herb run guides (prices as of ${esc(MMGDATE)}), assuming their patch count and yield.</p></div>`:""}</section></div>`}
 
-/* ---------- 6. Sailing ---------- */
-function sailingHtml(){const st=stats().find(s=>s.name==="Sailing");if(!st)return "";const S=xget("sailing.json");const lv=st.lvl;
- const t=hoursTo("Sailing",st.xp,X99);const nexts=S?Object.keys(S).map(Number).filter(l=>l>lv).sort((a,b)=>a-b).slice(0,4):[];
- const W=WOM&&WOM.ehp.find(x=>x.skill==="sailing");
- return `<section style="margin-bottom:22px"><h2>${skimg("Sailing")} Sailing: level ${lv}</h2><div class="grid2"><div class="panel">${lv>=99?'<p class="ok">99 Sailing. Nice.</p>':`<p><b>${fmt(X99-st.xp)} XP</b> to 99${t&&t.h!=null?`, about <b>${Math.round(t.h)} hours</b> at efficient rates`:""}.</p>${t&&t.m?`<p class="note">Best method at your level: ${esc(t.m)}${t.rate?" (about "+fmt(t.rate)+" XP/hr)":""}.</p>`:""}`}
-${W?`<details><summary>Efficient training path (Wise Old Man)</summary><ul class="invl">${W.methods.map(m=>`<li>From level ${XP.findIndex(x=>x>m.startExp)-1||1}: ${esc(m.description)} <span class="mute">${fmt(m.rate)} XP/hr</span></li>`).join("")}</ul></details>`:""}<p class="note">Barracuda Trials are the fastest repeatable XP from level 30, courier tasks and shipwreck salvaging are the low-effort options, and sea charting plus quests give big one-off XP early. ${wl("Sailing training","Wiki training guide")}.</p></div>
-<div class="panel"><h3>Next unlocks</h3>${S===null?"<p>Loading…</p>":!S?'<p class="bad">Couldn\'t load the unlock list.</p>':nexts.length?nexts.map(l=>`<p><b>Level ${l}</b>${l-lv>0?` <span class="mute">(${fmt(XP[l]-st.xp)} XP away)</span>`:""}<br>${S[l].map(esc).join("<br>")}</p>`).join(""):'<p class="ok">You have every Sailing unlock.</p>'}${S?`<p class="note">${wl("Sailing/Level up table","All Sailing unlocks")} on the wiki.</p>`:""}</div></div></section>`}
-
 /* ---------- 7. quests ---------- */
 function vQuests(){if(!data.quests)return need("quests.json");const R=xget("questreq.json");if(R===null)return '<div class="panel"><p>Loading quest requirements…</p></div>';if(!R)return '<div class="panel"><p class="bad">Couldn\'t load quest requirements.</p></div>';
  const qs=qState();const Q=data.quests.quests;const done=Q.filter(q=>q.state==="FINISHED"),prog=Q.filter(q=>q.state==="IN_PROGRESS");
@@ -1554,7 +1546,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.14.8";
+const APPV="2026.12.14.9";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});

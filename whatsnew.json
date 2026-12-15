@@ -1,1 +1,1 @@
-{"version": "2026.12.14.8", "notes": "Fewer calls to the OSRS Wiki: item names now come with the site, so sending your bank to your phone no longer asks the wiki, and news checks happen at most once a day. Sections on phones fold with a clear button that screen readers announce. Copy link now matches the QR code exactly. Clearer tab colours, tidier wording, and DPS numbers no longer squeeze on small screens."}
+{"version": "2026.12.14.9", "notes": "Removed the Sailing section from the top of the Skills tab. Sailing is still in the skills list with your level and XP to 99."}

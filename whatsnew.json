@@ -1,1 +1,1 @@
-{"version": "2026.12.14.6", "notes": "Boss inventories now come straight from each boss's OSRS Wiki strategy page, slot for slot, for every attack style the wiki covers. Send to phone shows a QR code and the link is about 6 times shorter."}
+{"version": "2026.12.14.7", "notes": "Easier on phones: a tab bar at the bottom of the screen, a smaller header, and every section can be folded away with a tap (with Jump to and Collapse all on long pages). Long lists load a page at a time."}

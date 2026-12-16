@@ -116,10 +116,13 @@ code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:13px;o
 .btabs button[aria-selected="true"]{background:#3e3529;height:40px;margin-top:-2px}
 .btabs button:hover{background:#5a4c3c}.btabs button:focus-visible{outline:2px solid #ffb047;outline-offset:-3px}
 .btabs .ball{font-weight:700;font-size:20px;line-height:1;color:#ff981f}
-.bank.borg{max-height:640px}
-@media (max-width:700px){.btabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:2px}.btabs::-webkit-scrollbar{display:none}.btabs button{flex:none;width:38px}.bank.borg{max-height:70vh}}
+.bank.borg{max-height:none;overflow:visible}
+.btabs{position:sticky;top:0;background:var(--bg);padding-top:4px}
+.bank .vt{position:absolute;right:1px;bottom:0;font-size:10px;line-height:1;color:#e8dcc4;text-shadow:1px 1px 0 #000;pointer-events:none}
+.btsep .lnk{color:#ffb047;font-size:12px}
+@media (max-width:700px){.btabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:2px}.btabs::-webkit-scrollbar{display:none}.btabs button{flex:none;width:38px}.bank.borg{max-height:70vh;overflow-y:auto}.btabs{position:static}}
 .btsep{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid #6b5b45;padding:8px 2px 3px;margin:4px 0 2px;color:#ff981f;font-size:13px}
-.btsep:first-child{padding-top:0;margin-top:0}.btsep span{color:#d8cbb4;font-size:12px}
+.btsep:first-child{padding-top:0;margin-top:0}.btsep span{color:#d8cbb4;font-size:12px;margin-left:auto}.btsep .lnk{margin:0;padding:0;min-height:0}
 .bsl{grid-column:1/-1;color:#c9b99a;font-size:11.5px;letter-spacing:.02em;padding:6px 2px 1px}.bank a:hover{outline:1px solid #ff981f}
 .bank .q{position:absolute;left:1px;top:-1px;font:16px "RS Small",sans-serif;color:#ffff00;text-shadow:1px 1px 0 #000;line-height:1}.bank .q.k{color:#fff}.bank .q.m{color:#00ff80}
 .bank .bn{font-size:9px;color:#ff981f;text-align:center;line-height:1}
@@ -409,6 +412,12 @@ function unpackV2(b){const r=BR(b);if(r.u()!==2)throw new Error("version");const
   P.data[k]={exported_at:t?new Date(t*1000).toISOString():null,items,_byId:SORTED.has(k)}}
  const m=r.u();let p=0;for(let i=0;i<m;i++){p+=r.u();P.ph.push("i"+p)}
  return P}
+/* small labels on look-alike items (charges, degraded Barrows, (i)/(e) versions) so they don't read as duplicates */
+const VTAG=new WeakMap();
+function variantTags(items){const grp=new Map();const re=/^(.*?)\s+(\([^()]+\)|\d+)$|^(.*?)(\([^()]*[a-z][^()]*\))$/i;
+ for(const it of items){if(!it||!it.name)continue;const m=it.name.match(re);if(!m)continue;const base=(m[1]||m[3]).toLowerCase(),suf=(m[2]||m[4]).replace(/[()]/g,"").trim();if(!grp.has(base))grp.set(base,[]);grp.get(base).push([it,suf])}
+ for(const it of items)if(it&&it.name&&grp.has(it.name.toLowerCase()))grp.get(it.name.toLowerCase()).push([it,""]);
+ for(const g of grp.values()){if(new Set(g.map(([it])=>it.name)).size<2)continue;for(const [it,suf] of g)if(suf&&suf.length<=4)VTAG.set(it,suf)}}
 /* bank laid out in tabs (Main, Gear, Supplies, ...) from bankcats.json, built from the wiki's item categories */
 function bankLayout(bank){const C=xget("bankcats.json");if(!C||!C.secs)return null;const S=C.secs,n=S.length;
  const rows=bank.map((it,i)=>{const id=it.id>0?it.id:iid(it.name);const c=id&&C.c[id];return {it,si:c?c[0]:n,ord:c?c[1]:0,id:id||0,i,p:price(it.name,id)||0}});
@@ -421,7 +430,7 @@ function bankLayout(bank){const C=xget("bankcats.json");if(!C||!C.secs)return nu
  return tabs}
 function bankOrgHtml(L,tile,pm){const cur=L.some(t=>t.t===ui.btab)?ui.btab:"all";const shown=cur==="all"?L:L.filter(t=>t.t===cur);
  const bt=`<div class="btabs" role="tablist" aria-label="Bank tabs"><button type="button" role="tab" aria-selected="${cur==="all"}" data-act="btab" data-v="all" title="All tabs" aria-label="All tabs"><span class="ball" aria-hidden="true">∞</span></button>${L.map(t=>`<button type="button" role="tab" aria-selected="${cur===t.t}" data-act="btab" data-v="${esc(t.t)}" title="${esc(t.t)}: ${fmt(t.n)} items${t.v?", "+gp(t.v):""}" aria-label="${esc(t.t)} tab">${ICO(t.icon,"")||`<span class="ball">${esc(t.t[0])}</span>`}</button>`).join("")}</div>`;
- const head=t=>`<div class="btsep"><b>${esc(t.t)}</b><span>${fmt(t.n)} item${t.n>1?"s":""}${t.v?` · ${gp(t.v)}`:""}</span></div>`;
+ const head=t=>`<div class="btsep"><b>${esc(t.t)}</b><span>${fmt(t.n)} item${t.n>1?"s":""}${t.v?` · ${gp(t.v)}`:""}</span>${cur!=="all"?`<button type="button" class="lnk" data-act="btab" data-v="all">Show all tabs</button>`:""}</div>`;
  const body=shown.map(t=>head(t)+t.secs.map(s=>(t.secs.length>1||s.name!==t.t?`<div class="bsl">${esc(s.name)}</div>`:"")+s.items.map(tile).join("")).join("")).join("");
  return `<div class="bwrap">${bt}<div class="bank borg${pm?" pm":""}" role="tabpanel">${body}</div></div>`}
 /* names for item ids: the planner's own data first, then the OSRS Wiki (cached in this browser) */
@@ -849,7 +858,7 @@ function vItems(){const q=ui.itq.toLowerCase();const cs=clogItemSet();const f=ui
  const isig=[ui.itq||"",ui.itf||"",ui.its||""].join("|");if(ui.itnSig!==isig){ui.itnSig=isig;ui.itn=0}const IPG=isNarrow()?40:150;const shown=rows.slice(0,ui.itn||IPG);
  const qfmt=n=>n>=1e7?[Math.floor(n/1e6)+"M","m"]:n>=1e5?[Math.floor(n/1e3)+"K","k"]:[String(n),""];
  const all=bankAll(),pm=!!ui.phMode,isFill=it=>it.id===FILLER||/^bank filler$/i.test(it.name),gph=it=>it.placeholder===true,hard=all.filter(phHard),marked=all.filter(phMarked),bank=all.filter(it=>!isFill(it)&&!(pm&&ui.phOnly&&it.quantity!==1)),likely=phLikely();
- const tile=it=>{const [t,c]=qfmt(it.quantity),isPh=gph(it)||phMarked(it);const inner=`${ICO(it.id>0?it.id:iid(it.name))||`<span class="bn">${esc(it.name)}</span>`}${it.quantity>1&&!isPh?`<span class="q ${c}">${t}</span>`:""}`;
+ variantTags(all);const tile=it=>{const [t,c]=qfmt(it.quantity),isPh=gph(it)||phMarked(it),vt=VTAG.get(it);const inner=`${ICO(it.id>0?it.id:iid(it.name))||`<span class="bn">${esc(it.name)}</span>`}${it.quantity>1&&!isPh?`<span class="q ${c}">${t}</span>`:""}${vt?`<span class="vt" aria-hidden="true">${esc(vt)}</span>`:""}`;
   if(pm){if(gph(it))return `<span class="nph ph" title="${esc(it.name)} (placeholder in the game)">${inner}</span>`;const can=it.quantity===1,on=phMarked(it);return can?`<button type="button" class="${on?"ph":""}" data-ph="${esc(phKey(it))}" aria-pressed="${on}" title="${esc(it.name)} — ${on?"marked as a placeholder (click to unmark)":"click to mark as a placeholder"}">${inner}</button>`:`<span class="nph" title="${esc(it.name)} x ${fmt(it.quantity)} (a placeholder always shows 1)">${inner}</span>`}
   return `<a href="${esc(wiki(it.name))}" target="_blank" rel="noopener"${isPh?' class="ph"':""} title="${esc(it.name)}${isPh?" (placeholder, not counted)":` x ${fmt(it.quantity)}${price(it.name,it.id)?" · "+gp(price(it.name,it.id)*it.quantity):""}`}">${inner}</a>`};
  const pl=(n,w)=>n?`${fmt(n)} ${w}${n>1?"s":""}`:"",nf=hard.filter(it=>it.placeholder===true).length;const left=[pl(nf+marked.length,"placeholder")+(nf+marked.length?" (shown faded, like in the game)":""),pl(hard.length-nf,"bank filler")].filter(Boolean);
@@ -1573,7 +1582,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.15.1";
+const APPV="2026.12.16.1";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});
@@ -1627,7 +1636,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
  if(a.dataset.act==="rungo"){DLY["run_"+a.dataset.run]=Date.now();saveD();render();return}
  if(a.dataset.act==="runclr"){delete DLY["run_"+a.dataset.run];saveD();render();return}
  if(a.dataset.act==="banklay"){ui.bankLay=a.dataset.v==="game"?"game":"tabs";saveUI();render();return}
- if(a.dataset.act==="btab"){ui.btab=a.dataset.v;saveUI();render();const b=document.querySelector(".borg");if(b)b.scrollTop=0;return}
+ if(a.dataset.act==="btab"){ui.btab=a.dataset.v;render();const w=document.querySelector(".bwrap");if(w&&w.getBoundingClientRect().top<0)w.scrollIntoView({block:"start"});const b=document.querySelector(".borg");if(b)b.scrollTop=0;return}
  if(a.dataset.act==="phmode"){ui.phMode=!ui.phMode;render();return}
  if(a.dataset.act==="phclear"){for(const it of bankAll())if(phMarked(it))PH.delete(phKey(it));phChanged();return}
  if(a.dataset.act==="phlikely"){const L=phLikely();for(const it of L)PH.add(phKey(it));phChanged();toast(`Marked ${L.length} as placeholders. Use "Mark placeholders" to undo any.`);return}
@@ -1646,8 +1655,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(
   if(a.dataset.act==="xshare"){xferLink().then(u=>navigator.share({title:"OSRS planner: "+acctName(),url:u})).catch(err=>{if(err&&err.name!=="AbortError")toast("Couldn't share. Try Copy link.")})}
   if(a.dataset.act==="xfile"){const fname=acctName().replace(/[^A-Za-z0-9 _-]/g,"")+" planner.json";const done=()=>toast("Saved. Open the planner on your phone, press Load files and pick that file.");if(!window.__SITE&&window.claude&&window.claude.use){window.claude.use("downloads").then(dl=>{if(!dl)throw new Error("unavailable");return dl.save({filename:fname,data:JSON.stringify(xferPayload(true))})}).then(r=>{if(r&&r.status==="saved")done()}).catch(err=>{if(!err||err.code!=="declined"&&err.code!=="cancelled")toast("Couldn't save a file here. Use Copy link, or open the planner website.")});return}try{const u=URL.createObjectURL(new Blob([JSON.stringify(xferPayload(true))],{type:"application/json"}));const l=document.createElement("a");l.href=u;l.download=fname;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);done()}catch(err){toast("Couldn't save a file here.")}}}});
 document.addEventListener("change",e=>{const dl=e.target.closest("[data-dly]");if(dl){const today=utcDay(Date.now());if(dl.checked)DLY[dl.dataset.dly]=today;else delete DLY[dl.dataset.dly];saveD();render();return}const t=e.target.closest("[data-tick]");if(t){ticks[t.dataset.tick]=t.checked;saveT();render();return}const gd=e.target.closest("[data-goaldone]");if(gd){const g=GOALS[+gd.dataset.goaldone];if(g){g.done=gd.checked;saveGoals();render()}return}const rf=e.target.closest("[data-rf]");if(rf&&RAIDS){const c=raidCfg(rf.dataset.rk);c[rf.dataset.rf]=rf.dataset.rf==="mode"?rf.value:+rf.value;render()}});
-const UKEY="osrs-ui";function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify({tab,boss:DP.boss,ver:DP.ver,room:DP.room,raid:DP.raid,gopen:ui.gopen,gtype:ui.gtype,brec:ui.brec,mon:DP.mon,kind:DP.kind,view:DP.view,task:DP.task,pot:DP.pot,spell:DP.spell,slM,its:ui.its,itf:ui.itf,gs:ui.gearStyle,calc:CALC,gl:ui.gl,newsSeen:ui.newsSeen,newsF:ui.newsF,rmore:ui.rmore,invsel:ui.invsel,phOnly:ui.phOnly,bankLay:ui.bankLay,btab:ui.btab}))}catch(e){}}
-try{const u=JSON.parse(localStorage.getItem(UKEY)||"{}");if(u.rmore&&typeof u.rmore==="object")ui.rmore=u.rmore;if(u.invsel&&typeof u.invsel==="object")ui.invsel=u.invsel;if(u.phOnly)ui.phOnly=true;if(u.bankLay==="game")ui.bankLay="game";if(typeof u.btab==="string")ui.btab=u.btab;if(u.tab&&TABS.some(t=>t[0]===u.tab))tab=u.tab;for(const k of ["boss","ver","room","mon","kind","view","task","pot","spell"])if(u[k]!==undefined)DP[k]=u[k];if(u.raid&&typeof u.raid==="object")for(const r of ["cox","tob","toa","tfa"])if(u.raid[r])Object.assign(DP.raid[r],u.raid[r]);if(u.gopen)ui.gopen=true;if(u.gl&&typeof u.gl==="object")ui.gl=u.gl;if(u.newsSeen)ui.newsSeen=u.newsSeen;if(u.newsF)ui.newsF=u.newsF;if(Array.isArray(u.brec))ui.brec=u.brec.slice(0,8);if(u.gtype)ui.gtype=u.gtype;if(u.slM)slM=u.slM;if(u.its)ui.its=u.its;if(u.itf)ui.itf=u.itf;if(u.gs&&STYLES[u.gs])ui.gearStyle=u.gs;if(u.calc&&typeof u.calc==="object")Object.assign(CALC,u.calc)}catch(e){}
+const UKEY="osrs-ui";function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify({tab,boss:DP.boss,ver:DP.ver,room:DP.room,raid:DP.raid,gopen:ui.gopen,gtype:ui.gtype,brec:ui.brec,mon:DP.mon,kind:DP.kind,view:DP.view,task:DP.task,pot:DP.pot,spell:DP.spell,slM,its:ui.its,itf:ui.itf,gs:ui.gearStyle,calc:CALC,gl:ui.gl,newsSeen:ui.newsSeen,newsF:ui.newsF,rmore:ui.rmore,invsel:ui.invsel,phOnly:ui.phOnly,bankLay:ui.bankLay}))}catch(e){}}
+try{const u=JSON.parse(localStorage.getItem(UKEY)||"{}");if(u.rmore&&typeof u.rmore==="object")ui.rmore=u.rmore;if(u.invsel&&typeof u.invsel==="object")ui.invsel=u.invsel;if(u.phOnly)ui.phOnly=true;if(u.bankLay==="game")ui.bankLay="game";if(u.tab&&TABS.some(t=>t[0]===u.tab))tab=u.tab;for(const k of ["boss","ver","room","mon","kind","view","task","pot","spell"])if(u[k]!==undefined)DP[k]=u[k];if(u.raid&&typeof u.raid==="object")for(const r of ["cox","tob","toa","tfa"])if(u.raid[r])Object.assign(DP.raid[r],u.raid[r]);if(u.gopen)ui.gopen=true;if(u.gl&&typeof u.gl==="object")ui.gl=u.gl;if(u.newsSeen)ui.newsSeen=u.newsSeen;if(u.newsF)ui.newsF=u.newsF;if(Array.isArray(u.brec))ui.brec=u.brec.slice(0,8);if(u.gtype)ui.gtype=u.gtype;if(u.slM)slM=u.slM;if(u.its)ui.its=u.its;if(u.itf)ui.itf=u.itf;if(u.gs&&STYLES[u.gs])ui.gearStyle=u.gs;if(u.calc&&typeof u.calc==="object")Object.assign(CALC,u.calc)}catch(e){}
 const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;else if(h==="gear"){tab="dps";ui.gopen=true}
 setInterval(()=>{if(tab==="dailies"&&!document.querySelector("input:focus,select:focus,textarea:focus"))render()},30000);
 xferFromHash();window.addEventListener("hashchange",()=>{if(/^#(send|S)=/.test(location.hash)){xferFromHash();return}const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;render()}});

@@ -1786,7 +1786,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.17.2";
+const APPV="2026.12.17.3";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});
@@ -1937,10 +1937,9 @@ ${row("Total level",A.tl,B.tl)}${row("Total XP",A.txp,B.txp,gp)}${row("Combat le
 
 /* ---------- shareable profile card ---------- */
 const PCK="osrs-pcard";
-function rareLog(n){if(!DROPS)return [];const keys=new Map(Object.keys(DROPS.drops).map(b=>[b.toLowerCase().replace(/^the /,""),b]));const out=new Map();
- // rarity comes from the boss whose log page the item is on, so an item counts at the rate you actually got it
- for(const e of clogEntries()){const b=keys.get(String(e.name).toLowerCase().replace(/^the /,""));if(!b)continue;const rates=new Map();for(const r of DROPS.drops[b]){const q=perKill(r);if(q>0){const k=norm(r[0]);rates.set(k,Math.max(rates.get(k)||0,q))}}
-  for(const i of e.items){if(!i.obtained)continue;const k=norm(i.name);const q=rates.get(k);if(!q||q>=1/64)continue;const o=out.get(k);if(!o||q>o.q)out.set(k,{n:i.name,id:i.id||iid(i.name),q,b})}}
+function rareLog(n){const R=XD["clograre.json"];if(!R||!R.r)return [];let L=R._lc;if(!L){L=R._lc=new Map(Object.entries(R.r).map(([k,v])=>[k.toLowerCase(),v]))}const out=new Map();
+ // odds come from the wiki's drop tables: the most common way to get each item, so nothing looks rarer than it is (raids are left out: their odds depend on points and team size)
+ for(const e of clogEntries())for(const i of e.items){if(!i.obtained)continue;const v=L.get(String(i.name).toLowerCase());if(!v)continue;const k=norm(i.name);if(!out.has(k))out.set(k,{n:i.name,id:i.id||iid(i.name),q:v[0],src:v[1]})}
  return [...out.values()].sort((a,b)=>a.q-b.q).slice(0,n)}
 function topKc(n){const K=data.killcounts&&data.killcounts.kill_counts;if(!K)return [];return Object.entries(K).map(([k,v])=>[k,+v||0]).filter(([k,v])=>v>0&&!/clue|lap|tempoross|wintertodt|guardians of the rift|rift|lms|bounty|soul wars|pvp|zalcano|tithe/i.test(k)).sort((a,b)=>b[1]-a[1]).slice(0,n)}
 const imgP=src=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src});
@@ -1957,9 +1956,9 @@ async function drawCard(opt){const W=1200,H=675;const c=document.createElement("
  const col2=(items)=>{const save=y;items.forEach((it,i)=>{if(!it)return;y=save+Math.floor(i/2)*66;const xx=rx+(i%2)*190;T(it[0],xx,y,'30px "RS Bold", system-ui, sans-serif',"#ffffff");T(it[1],xx,y+24,'17px "RS", system-ui, sans-serif',"#c9b99a")});y=save+Math.ceil(items.length/2)*66};
  col2([S.qd!=null?[`${S.qd}/${S.qt}`,"Quests"]:null,S.dt?[`${S.dd}/${S.dt}`,"Diary tiers"]:null,S.hasCa?[fmt(S.cap),"CA points"]:null,S.clog?[`${fmt(S.clog.uniq)}/${fmt(S.clog.total)}`,"Collection log"]:null,opt.bank&&S.bv!=null?[gp(S.bv),"Bank value"]:null].filter(Boolean));
  const kc=topKc(5);if(kc.length){T("Most kills",rx,y+8,'20px "RS Bold", system-ui, sans-serif',"#ff981f");y+=34;kc.forEach(([k,v])=>{T(k.replace(/\b\w/g,m=>m.toUpperCase()).slice(0,26),rx,y,'18px "RS", system-ui, sans-serif',"#e8dcc4");T(fmt(v),rx+300,y,'18px "RS Bold", system-ui, sans-serif',"#ffffff","right");y+=24})}
- const rare=rareLog(8);if(rare.length){const bx=780;let by=196;T("Rarest log items",bx,152,'20px "RS Bold", system-ui, sans-serif',"#ff981f");const sheets={};
+ if(!XD["clograre.json"]){try{XD["clograre.json"]=await fetch("clograre.json").then(r=>r.ok?r.json():false)}catch(e){XD["clograre.json"]=false}}const rare=rareLog(8);if(rare.length){const bx=780;let by=196;T("Rarest log items",bx,152,'20px "RS Bold", system-ui, sans-serif',"#ff981f");const sheets={};
   for(const r of rare){if(!(r.id>0))continue;const sh=Math.floor(r.id/1000);if(!(sh in sheets))sheets[sh]=await imgP(`icons/s${sh}.png`);}
-  rare.slice(0,8).forEach((r,i)=>{const yy=by+i*52;g.fillStyle="#4a3f31";g.fillRect(bx,yy-24,370,46);const sh=sheets[Math.floor(r.id/1000)];if(sh){const k=r.id%1000;g.drawImage(sh,(k%40)*36,Math.floor(k/40)*32,36,32,bx+6,yy-21,40,36)}T(r.n.length>24?r.n.slice(0,23)+"…":r.n,bx+54,yy,'18px "RS", system-ui, sans-serif',"#e8dcc4");T("1/"+fmt(Math.round(1/r.q)),bx+360,yy,'16px "RS", system-ui, sans-serif',"#c9b99a","right")})}
+  rare.slice(0,8).forEach((r,i)=>{const yy=by+i*52;g.fillStyle="#4a3f31";g.fillRect(bx,yy-24,370,46);const sh=sheets[Math.floor(r.id/1000)];if(sh){const k=r.id%1000;g.drawImage(sh,(k%40)*36,Math.floor(k/40)*32,36,32,bx+6,yy-21,40,36)}T(r.n.length>26?r.n.slice(0,25)+"…":r.n,bx+54,yy-4,'18px "RS", system-ui, sans-serif',"#e8dcc4");T(r.src.length>30?r.src.slice(0,29)+"…":r.src,bx+54,yy+15,'14px "RS", system-ui, sans-serif',"#a8977a");T("1/"+Math.round(1/r.q).toLocaleString("en-US"),bx+360,yy+4,'17px "RS Bold", system-ui, sans-serif',"#ffffff","right")})}
  T("OSRS progression planner  ·  "+new Date().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}),W-40,H-34,'16px "RS", system-ui, sans-serif',"#a8977a","right");
  return c}
 let PCARD=null;

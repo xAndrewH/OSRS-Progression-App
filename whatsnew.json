@@ -1,1 +1,1 @@
-{"version": "2026.12.18.3", "notes": "Speed and tidy-up: GP/hour, Slayer and Bank insights no longer freeze the page while they work things out; lighter startup; bigger tick boxes on phones; small fixes"}
+{"version": "2026.12.18.4", "notes": "Bank clean-up only lists gear another item you own beats in every stat, never special-effect gear, with a Keep button; Boss setups now lock in what your account needs, like Hydra boots before the Kourend & Kebos elite diary"}

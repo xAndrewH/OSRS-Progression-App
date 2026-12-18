@@ -146,6 +146,11 @@ code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:13px;o
 .sess{margin:16px 0}.sess.live{border-color:var(--ok);box-shadow:inset 3px 0 0 var(--ok)}details.sess>summary{cursor:pointer;list-style:none}details.sess>summary::-webkit-details-marker{display:none}
 .stiles{margin:12px 0}.snew{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.snewi{display:flex;gap:8px;align-items:center;background:var(--panel2);border:1px solid var(--gold);padding:6px 10px;border-radius:2px}
 .sgrid h3{margin:6px 0}
+.nxhd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}.nxhd h2{margin:0}.nowctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.qwins{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;padding:8px 0 10px;border-bottom:1px solid var(--line);margin-bottom:12px}.qw{display:inline-flex;gap:6px;align-items:center}.qw img{max-height:22px}
+.ideas{display:grid;gap:12px}.idea{border:1px solid var(--line);background:var(--bg);padding:12px 14px;border-radius:2px}.idea.on{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.ihd{display:flex;gap:8px;align-items:center}.iic img{max-width:30px;max-height:30px}.itag{font:700 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--acc)}.ifit{margin-left:auto;font-size:13px}
+.ihook{display:block;font-size:18px;margin:6px 0 2px}.idea p{margin:0 0 8px}.ifoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nowmore{margin-top:12px}@media (max-width:640px){.qw .mute{display:none}.qwins{gap:6px 10px}}
 @media (max-width:640px){.pl{grid-template-columns:52px 34px 1fr;}.pl .pld{grid-column:3;justify-self:start}.pl .pla{grid-column:1/-1;justify-content:flex-start}.pl .pld:empty{display:none}.pstep{grid-template-columns:26px 34px 1fr}.pstep .pt{grid-column:3;justify-self:start}}
 #cpbox textarea{width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:6px}
 #syncst{margin:6px 0 0;text-align:right;font-size:13px}#syncst .chk{font-size:13px}#syncst .lnk{color:#ff981f}@media (max-width:560px){#syncst{text-align:left}}
@@ -942,8 +947,8 @@ function vOverview(){const st=stats();const tl=st.reduce((a,s)=>a+s.lvl,0),mx=st
  return `<div class="tiles">${st.length?tile(fmt(tl),`Total level of ${fmt(mx)}`,skimg("overall"))+tile(combatLvl(st),"Combat level",skimg("combat"))+tile(`${n99}/${st.length}`,"Skills at 99",icn("Max cape")):""}
 ${q?tile(`${qd}/${qt}`,"Quests finished",icn("Quest point cape")):""}${dd.length?tile(`${dd.filter(x=>x.complete).length}/${dd.length}`,"Diary tiers done",icn("Achievement diary cape")):""}
 ${ca.length?tile(fmt(cap),`CA points, ${fmt(cad)}/${fmt(cat)} tasks`,icn("Ghommal's hilt 1")):""}${ce.length?(()=>{const T=clogTotals();return tile(`${fmt(T.uniq)}/${fmt(T.total)}`,T.full||T.fromGame?"Collection log":`Collection log, ${T.pagesRead} of ${T.pages} pages read`,icn("Collection log"))})():""}${bankValue()!=null?tile(gp(bankValue()),"Bank value (GE)",icn("Coins")):""}</div><p class="ovshare"><button type="button" class="btn sm" data-act="pcard">Share profile card</button></p>
-${sessHtml()}${planHtml()}${dataCheckHtml()}<div class="ovcols"><div class="ovl">${goalsHtml()}<section class="ovsk"><h2>Skills</h2>${skillGrid(st)}<p class="note">Bar shows progress to 99 by XP. ${data._loaded?"Loaded "+esc(data._loaded)+".":""}</p></section></div>
-<div class="ovr"><section class="panel ovnext"><h2>What to do next</h2><div id="route">${routeHtml()}</div></section></div></div>
+${sessHtml()}${dataCheckHtml()}<div class="ovcols"><div class="ovl">${goalsHtml()}<section class="ovsk"><h2>Skills</h2>${skillGrid(st)}<p class="note">Bar shows progress to 99 by XP. ${data._loaded?"Loaded "+esc(data._loaded)+".":""}</p></section></div>
+<div class="ovr">${nextPanel()}</div></div>
 ${gearGoalsHtml()}${missingNote()}${staleNote()}`}
 function staleNote(){const ts=data._loadedTs||Date.parse(data._loaded);if(!ts||data._sample)return"";const d=Math.floor((Date.now()-ts)/864e5);return d>=3?`<p class="banner" style="margin-top:16px">Your files were loaded ${d} days ago. Load them again to refresh your progress (and add a point to your Progress history).</p>`:""}
 /* what the planner knows, how fresh it is, and the one thing to do in game when something is missing */
@@ -1799,7 +1804,7 @@ function vNews(){const P=newsPosts();if(P===null)return '<div class="panel"><p>L
 ${list.map(card).join("")||'<p class="mute">No posts of this kind recently.</p>'}`}
 
 /* ---------- website version: offline support and one-click updates ---------- */
-const APPV="2026.12.18.1";
+const APPV="2026.12.18.2";
 (()=>{const v=document.getElementById("appver");if(v)v.textContent="· version "+APPV})();
 function showUpdate(reg){const bar=$("#updbar");if(!bar)return;bar.hidden=false;bar.innerHTML=`<span><b>A new version of the planner is ready.</b> <span id="updnotes" class="mute"></span></span><button class="btn pri" id="updgo">Update now</button>`;
  fetch("whatsnew.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const n=$("#updnotes");if(j&&n&&j.notes)n.textContent=j.notes}).catch(()=>{});
@@ -1992,7 +1997,7 @@ let SRI=[],SRS=0;
 function srIndex(){const L=[];const add=(t,n,go,extra)=>L.push({t,n,l:n.toLowerCase(),go,...extra});
  for(const [k,v] of TABS)add("Page",v,{tab:k});
  for(const [k,v,ic,mv] of [["gp","Money making","Coins"],["gp","Boss GP/hour","Vorki","boss"],["gp","Money makers","Coins","all"],["upg","Upgrades per GP","Twisted bow"],["dry","Dry & pet chance","Olmlet"],["farm","Farming runs","Ranarr weed"],["stash","STASH units",12073]])add("Tool",v,{tab:"calc",csub:k,mv},{ic});
- add("Tool","What should I do now?",{tab:"overview",find:"What should I do now?"},{ic:"Max cape"});add("Tool","Session recap",{tab:"overview",find:"session"},{ic:"Collection log"});add("Tool","Time to max",{tab:"skills",find:"Time to max"},{ic:"Max cape"});add("Tool","Log slots to hunt next",{tab:"clog",find:"Quickest log slots to get next"},{ic:"Pet rock"});add("Tool","Kill-count goals",{tab:"overview",find:"Your goals"},{ic:"Ancient emblem"});
+ add("Tool","What to do next (right now)",{tab:"overview",find:"What to do next"},{ic:"Max cape"});add("Tool","Session recap",{tab:"overview",find:"session"},{ic:"Collection log"});add("Tool","Time to max",{tab:"skills",find:"Time to max"},{ic:"Max cape"});add("Tool","Log slots to hunt next",{tab:"clog",find:"Quickest log slots to get next"},{ic:"Pet rock"});add("Tool","Kill-count goals",{tab:"overview",find:"Your goals"},{ic:"Ancient emblem"});
  if(SETUPS)for(const b of SETUPS.bosses){const c=CUR&&CUR.bosses.find(x=>x.name===b.boss);add("Boss setup",b.boss,{tab:"dps",boss:b.boss},{ic:b.icon||(c&&c.drops[c.drops.length-1])||b.boss})}
  for(const s of stats())add("Skill",s.name,{tab:"skills",find:s.name},{sub:`Level ${s.lvl}`,sk:s.name});
  const q=data.quests&&data.quests.quests;if(q)for(const x of q)add("Quest",x.name,{tab:"quests",find:x.name},{sub:x.state==="FINISHED"?"Finished":x.state==="IN_PROGRESS"?"Started":"Not started"});
@@ -2183,10 +2188,10 @@ function planPool(){const P=[];const qs=qState();const st=stats();
  return P}
 function bossIc(b){const c=CUR&&CUR.bosses.find(x=>x.name===b);return c&&c.drops&&c.drops.length?icn(c.drops[c.drops.length-1]):icn("Ancient emblem")}
 function setupGo(b){return SETUPS&&SETUPS.bosses.some(x=>x.boss===b)?`<button type="button" class="btn sm" data-setup="${esc(b)}">Setup</button>`:""}
-function planMake(){const C=planCfg();const B=C.min;const skip=new Set(C.skip);const pool=planPool().filter(x=>!skip.has(x.id));
+function planMake(force,extra){const C=planCfg();const B=C.min;const skip=new Set(C.skip);const pool=force?[force,...(extra||[])]:planPool().filter(x=>!skip.has(x.id));
  const order={mix:["goals","money","log","xp","quests"],money:["money","goals","log","xp"],xp:["xp","goals","quests","money"],goals:["goals","xp","money"],log:["log","goals","money"],quests:["quests","goals","xp"]}[C.focus]||["goals","money"];
- const rank=x=>{const i=order.indexOf(x.cat);return i<0?99:i};const mains=[...pool].sort((a,b)=>rank(a)-rank(b));
- const events=planRuns(B);const d=planDailies(B);const steps=[];let t=0;
+ const rank=x=>{const i=order.indexOf(x.cat);return i<0?99:i};const mains=force?pool:[...pool].sort((a,b)=>rank(a)-rank(b));
+ /* a plan around one idea keeps that idea front and centre: only runs you've timed, and dailies only on long sessions */const events=planRuns(B).filter(e=>!force||DLY["run_"+e.run]);const d=!force||B>=120?planDailies(B):null;const steps=[];let t=0;
  for(const e of events.filter(e=>e.at<=1).sort((a,b)=>a.at-b.at)){steps.push({...e,at:t});t+=e.min}
  if(d&&t+d.min<=B){steps.push({...d,at:t});t+=d.min}
  const later=events.filter(e=>e.at>1).sort((a,b)=>a.at-b.at);
@@ -2216,6 +2221,71 @@ function planHtml(){if(!stats().length)return "";xget("questreq.json");xget("mmg
 ${P.steps.length?`<ol class="plist">${P.steps.map(row).join("")}</ol><p class="note">${fmt(total)} minutes planned from now. ${GPRES&&!GPRES.err?"Money and kill rates use your own kill speed from your gear.":"Kill rates are efficient players' until your gear has been checked."} Run timers follow the Dailies tab; press Done when you plant so the next run is timed.${C.focus==="goals"&&!GOALS.length?" Add goals below to plan around them.":""}${!pth().pin?` Pick a target in <button type="button" class="lnk" data-tab="path">Unlock path</button> to work toward it here too.`:""}</p>`:`<p>Nothing to suggest yet. Add a goal below, or load your collection log and kill counts.</p>`}</section>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-pact]");if(!b)return;const c=ui.plan||(ui.plan={});const a=b.dataset.pact;
  if(a==="min"){c.min=+b.dataset.v}else if(a==="focus"){c.focus=b.dataset.v;c.skip=[]}else if(a==="swap"){c.skip=[...(c.skip||[]),b.dataset.id]}else if(a==="reset"){c.skip=[]}else if(a==="run"){DLY["run_"+b.dataset.run]=Date.now();saveD();toast("Timer started. It's on the Dailies tab too.")}render()});
+
+/* ---------- "Right now": a few fresh, specific ideas for this session, then a plan around the one you pick ---------- */
+const hash32=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967296};
+const stripH=h=>String(h||"").replace(/<[^>]*>/g,"").replace(/&amp;/g,"&").replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&[a-z#0-9]+;/g," ").replace(/\s+/g," ").trim();
+const mins=m=>m<60?`${Math.max(1,Math.round(m))} min`:m%60===0?`${m/60} h`:hrs(m/60);
+function nowIdeas(B,focus){const st=stats();const out=[];const S=sessGet();const qs=qState();const R=XD["clograre.json"];const rare=n=>{const v=R&&R.r&&R.r[n];return v?`1/${Math.round(1/v[0]).toLocaleString("en-US")}`:""};
+ const recent=new Set();for(const c of [S.cur,S.prev]){const g=sessGain(c);if(g.kc[0])recent.add("b:"+kcKey(g.kc[0].b));if(g.xp[0])recent.add("s:"+g.xp[0].s)}
+ const add=o=>out.push(o);
+ /* levels you can get this session */
+ for(const s of st){if(s.lvl>=99)continue;const r=hoursTo(s.name,s.xp,XP[99]);if(!r||!r.rate)continue;const toNext=(XP[s.lvl+1]-s.xp)/r.rate*60;const reach=lvlAt(s.xp+r.rate*B/60);
+  if(r.h*60<=B*1.05)add({id:"lv99:"+s.name,cat:"xp",tag:"Big one",sc:95,ic:skimg(s.name),hook:`99 ${s.name} is within reach`,det:`${fmt(XP[99]-s.xp)} XP left, about ${mins(r.h*60)} ${esc(r.m||"")}`,fit:r.h*60,sk:s.name,blk:{title:`${s.name} to 99`,cap:r.h*60,gain:m=>`+${kfmt(r.rate*m/60)} XP · ${esc(r.m||"")}`}});
+  else if(toNext<=B&&reach>s.lvl)add({id:"lv:"+s.name,cat:"xp",tag:"Level up",sc:34+(s.lvl>=90?14:s.lvl>=80?6:0)+Math.min(12,(reach-s.lvl-1)*4),ic:skimg(s.name),hook:reach-s.lvl>1?`${s.name} ${s.lvl} → ${reach} this session`:`Level ${s.lvl+1} ${s.name} in ${mins(toNext)}`,det:`${esc(r.m||"Efficient training")} · ${hrs(r.h)} from 99`,fit:reach-s.lvl>1?B:toNext,sk:s.name,blk:{title:`${s.name} toward ${reach}`,gain:m=>`+${kfmt(r.rate*m/60)} XP · ${esc(r.m||"")}`}})}
+ /* round kill counts within reach */
+ if(DROPS)for(const b of Object.keys(DROPS.drops)){const kc=kcOf(b)||0;if(kc<25||GROUPB[b])continue;const K=kphFor(b);if(!K||!K.kph)continue;const step=kc<100?25:kc<500?50:kc<2000?100:500;const nx=Math.ceil((kc+1)/step)*step;const need=nx-kc;const m=need/K.kph*60;
+  if(m<=B*1.1)add({id:"kc:"+b,cat:"boss",tag:"Milestone",sc:30+(nx%1000===0?22:nx%500===0?12:nx%100===0?5:0),ic:bossIc(b),hook:`${fmt(nx)} ${b} kills`,det:`${fmt(need)} to go, about ${mins(m)} at ${K.kph.toFixed(K.kph<10?1:0)} kills an hour`,fit:m,b,blk:{title:`${b}: ${fmt(need)} kills to ${fmt(nx)}`,cap:m,gain:mm=>`about ${fmt(Math.max(1,Math.round(K.kph*mm/60)))} kills`},go:setupGo(b)})}
+ /* collection log pages you're close to finishing, and drops you're dry on */
+ if(DROPS){const L=logSlots().filter(x=>!x.raid);const byB=new Map();for(const x of L){const a=byB.get(x.b)||[];a.push(x);byB.set(x.b,a)}
+  for(const [b,xs] of byB){const ce=clogFind([b,b.replace(/^The /,"")]);if(!ce)continue;const miss=ce.items.filter(i=>!i.obtained).length;const rate=xs.reduce((a,x)=>a+1/x.h,0);const p=1-Math.exp(-rate*B/60);
+   if(miss>=1&&miss<=2)add({id:"pg:"+b,cat:"log",tag:"Log page",sc:40+p*35,ic:icn(xs[0].n),hook:`${miss} slot${miss>1?"s":""} from finishing ${b}`,det:`${xs.map(x=>esc(x.n)+(rare(x.n)?` (${rare(x.n)})`:"")).join(", ")} · ${Math.round(p*100)}% chance of one in ${mins(B)}`,b,blk:{title:`Finish the ${b} log page`,gain:m=>`${Math.round((1-Math.exp(-rate*m/60))*100)}% chance of a missing slot`},go:setupGo(b)});
+   const kc=kcOf(b)||0;for(const x of xs){const dry=kc*x.q;if(kc>=50&&dry>=1.4)add({id:"dry:"+x.n,cat:"log",tag:"Dry streak",sc:26+Math.min(24,dry*6),ic:icn(x.n),hook:`${dry.toFixed(1)}x dry on ${x.n}`,det:`${fmt(kc)} ${esc(b)} kills at ${rare(x.n)||"1/"+fmt(Math.round(1/x.q))} · ${Math.round((1-Math.pow(1-x.q,x.kph*B/60))*100)}% chance in ${mins(B)}`,b,blk:{title:`Break the ${x.n} dry streak`,gain:m=>`${Math.round((1-Math.pow(1-x.q,x.kph*m/60))*100)}% chance`},go:setupGo(b)})}}}
+ /* your goals */
+ for(const g of planPool().filter(p=>p.cat==="goals"&&!p.id.startsWith("p:")))add({id:"goal:"+g.id,cat:"goals",tag:"Your goal",sc:48,ic:g.ic,hook:g.title,det:typeof g.gain==="function"?g.gain(Math.min(B,g.cap||B)):g.gain||"",fit:g.cap,b:g.b,sk:g.sk,blk:g,go:g.go});
+ /* the long-term route: a new boss to try, and the next big unlock */
+ const RT=route();const rb=RT.boss.find(x=>!x.wait);if(rb)add({id:"rb:"+stripH(rb.h),cat:"boss",tag:"Something new",sc:32,ic:rb.ic?icn(rb.ic):icn("Ancient emblem"),hook:stripH(rb.h),det:esc(stripH(rb.p)).slice(0,170),blk:{title:stripH(rb.h),gain:()=>"next on your bossing route"},go:rb.go?`<a class="btn sm" href="#${esc(rb.go)}">Details</a>`:""});
+ const ru=RT.unlock[0];if(ru&&!pth().pin)add({id:"ru:"+stripH(ru.h),cat:"quests",tag:"Unlock",sc:28,ic:icn("Quest point cape"),hook:stripH(ru.h),det:esc(stripH(ru.p)).slice(0,170),blk:{title:stripH(ru.h),gain:()=>"next big unlock on your route"},go:ru.go?`<a class="btn sm" href="#${esc(ru.go)}">Details</a>`:""});
+ /* diaries where your skills already meet every task */
+ if(DREQ&&data.diaries)for(const [a,T] of Object.entries(data.diaries.diaries||{}))for(const t of DTIERS){const k=Object.keys(T).find(x=>x.toLowerCase()===t);if(!k||T[k].complete)continue;const tot=((DREQ.d[a]||{})[t]||[]).length;const b=diaryBlockers(a,t);if(!tot||!b||b.miss.length)continue;const left=tot-(T[k].tasks_done||0);if(left>0&&left<=6){add({id:"di:"+a+t,cat:"quests",tag:"Diary",sc:34+(6-left)*3,ic:icn("Achievement diary cape"),hook:`Finish the ${a} ${t} diary`,det:`${left} task${left>1?"s":""} left and your skills meet them all`,fit:left*8,blk:{title:`${a} ${t} diary`,cap:left*8,fixed:true,gain:()=>`${left} tasks left`},go:`<a class="btn sm" href="${esc(wiki(a+" Diary"))}" target="_blank" rel="noopener">Tasks</a>`});break}}
+ /* everything else the planner knows: money, quests, the next step on your path */
+ for(const p of planPool()){if(p.cat==="money"&&!out.some(o=>o.id==="m"))add({id:"m",cat:"money",tag:"Money",sc:28,ic:p.ic,hook:`Make about ${p.gain(B).replace(/^about /,"").split(" ")[0]}`,det:esc(p.title)+": "+p.gain(B),b:p.b,blk:p,go:p.go});
+  else if(p.id.startsWith("p:"))add({id:"path",cat:"quests",tag:"Your path",sc:44,ic:p.ic,hook:p.title,det:typeof p.gain==="function"?p.gain(Math.min(B,p.cap||B)):"",fit:p.cap,sk:p.sk,blk:p,go:p.go});
+  else if(p.cat==="quests"&&!out.some(o=>o.id.startsWith("q:"))&&p.cap<=B)add({id:"q:"+p.title,cat:"quests",tag:"Quest",sc:24,ic:p.ic,hook:p.title.replace(/^Quest: /,"Do "),det:p.gain(),fit:p.cap,blk:p,go:p.go})}
+ /* combat achievements at bosses you already kill */
+ {const CB=XD["ca_bosses.json"],CA=data.combat_achievements||data.ca;if(CB&&CA&&CA.tiers){const PTS={easy:1,medium:2,hard:3,elite:4,master:5,grandmaster:6};const by=new Map();
+  for(const [t,T] of Object.entries(CA.tiers)){if(!PTS[t]||PTS[t]>4)continue;for(const k of T.tasks||[]){if(k.complete)continue;const b=CB[String(k.name).toLowerCase()];if(!b)continue;const o=by.get(b)||{b,n:0,p:0,names:[],low:9};o.n++;o.p+=PTS[t];o.low=Math.min(o.low,PTS[t]);o.names.push(k.name);by.set(b,o)}}
+  const L=[...by.values()].filter(o=>(kcOf(o.b)||0)>0).sort((a,b)=>(a.low-b.low)||(b.p-a.p)).slice(0,3);
+  for(const o of L)add({id:"ca:"+o.b,cat:"boss",tag:"Combat achievements",sc:27+Math.min(14,o.p),ic:bossIc(o.b),hook:`${o.n} combat achievement${o.n>1?"s":""} at ${o.b}`,det:`${esc(o.names.slice(0,3).join(", "))}${o.n>3?"…":""} · ${o.p} points`,b:o.b,blk:{title:`${o.b} combat achievements`,gain:()=>`${o.n} tasks, ${o.p} points`},go:'<button type="button" class="btn sm" data-tab="ca">Tasks</button>'})}}
+ /* a gear upgrade you can buy now */
+ {const g=RT.gear.find(x=>!x.wait);if(g)add({id:"gear:"+stripH(g.h),cat:"gear",tag:"Upgrade",sc:24,ic:g.ic?icn(g.ic):icn("Coins"),hook:stripH(g.h),det:esc(stripH(g.p)).slice(0,170),blk:{title:stripH(g.h),gain:()=>"then try it out"},go:g.go?`<a class="btn sm" href="#${esc(g.go)}">Details</a>`:""})}
+ /* last session, if you want to keep going */
+ const lg=sessGain(S.cur&&Date.now()-S.cur.last<6*36e5?S.cur:S.prev);if(lg.kc[0]){const b=lg.kc[0].b;const nm=DROPS&&Object.keys(DROPS.drops).find(x=>kcKey(x)===kcKey(b));if(nm)add({id:"cont:"+b,cat:"boss",tag:"Keep going",sc:22,ic:bossIc(nm),hook:`More ${nm}`,det:`+${fmt(lg.kc[0].d)} kills last session (${fmt(lg.kc[0].n)} total)`,b:nm,blk:{title:nm,gain:m=>{const K=kphFor(nm);return K?`about ${fmt(Math.round(K.kph*m/60))} kills`:""}},go:setupGo(nm)})}
+ /* score: what you asked for, what fits, a little variety from one visit to the next */
+ const W={money:{money:45},xp:{xp:45},boss:{boss:35,log:15},log:{log:45},quests:{quests:45}}[focus]||{};const seed=`${utcDay(Date.now())}|${Math.floor(new Date().getHours()/3)}|${ui.nowSeed||0}`;
+ const hide=new Set(ui.nowHide||[]);for(const o of out){o.score=o.sc+(W[o.cat]||0)+(o.fit!=null?(o.fit<=B?12:o.fit>B*1.5?-12:0):0)+hash32(o.id+seed)*30-((o.b&&recent.has("b:"+kcKey(o.b)))||(o.sk&&recent.has("s:"+o.sk))?(o.tag==="Keep going"?-8:14):0);o.blk={...o.blk,id:o.id,kind:"main",cat:o.cat,ic:o.blk.ic||o.ic,b:o.b,sk:o.sk}}
+ out.sort((a,b)=>b.score-a.score);let pool=out.filter(o=>!hide.has(o.id));if(pool.length<3){ui.nowHide=[];pool=out}const pick=[];const cats=new Set();for(const o of pool){if(pick.length>=3)break;if(cats.has(o.cat)&&pool.some(x=>!cats.has(x.cat)&&!pick.includes(x)&&x.score>o.score-25))continue;if(pick.some(p=>p.b&&p.b===o.b))continue;pick.push(o);cats.add(o.cat)}
+ return {pick,all:out}}
+function quickWins(B){const ev=planRuns(Math.max(B,60)).filter(e=>e.at<=1);const d=planDailies(B);const now=Date.now();
+ const later=RUNS.map(r=>{const t=DLY["run_"+r.id];return t&&t+r.m*6e4>now?{r,at:t+r.m*6e4}:null}).filter(Boolean).filter(x=>x.at-now<B*6e4);
+ if(!ev.length&&!d&&!later.length)return "";
+ return `<div class="qwins"><span class="mute">Quick wins:</span>${ev.map(e=>`<span class="qw">${e.ic} <b>${esc(e.title)}</b>${e.gain?` <span class="mute">${e.gain}</span>`:""} <button type="button" class="btn sm" data-pact="run" data-run="${e.run}">Done</button></span>`).join("")}${d?`<span class="qw">${d.ic} <button type="button" class="lnk" data-tab="dailies">${esc(d.title)}</button></span>`:""}${later.map(x=>`<span class="qw mute">${esc(x.r.n)} ready at ${esc(clock(x.at))}</span>`).join("")}</div>`}
+function nowHtml(){if(!stats().length)return "";xget("questreq.json");xget("mmg.json");xget("tooldata.json");xget("clograre.json");xget("ca_bosses.json");
+ const C=planCfg();const B=C.min;const N=nowIdeas(B,C.focus);const S=sessGet();const live=S.cur&&Date.now()-S.cur.last<6*36e5?sessGain(S.cur):null;
+ const prog=o=>{if(!live)return "";if(o.b){const k=live.kc.find(y=>kcKey(y.b)===kcKey(o.b));return k?`<span class="ok">+${fmt(k.d)} kills this session</span>`:""}if(o.sk){const s=live.xp.find(y=>y.s===o.sk);return s?`<span class="ok">+${kfmt(s.d)} XP this session</span>`:""}return ""};
+ const chosen=N.all.find(o=>o.id===ui.nowPick);let plan="";
+ if(chosen){const P=planMake(chosen.blk,N.all.filter(o=>o!==chosen).slice(0,6).map(o=>o.blk));const now=Date.now();
+  plan=`<ol class="plist">${P.steps.map(x=>`<li class="pl ${x.kind}${x.cont?" cont":""}"><span class="plt num">${esc(clock(now+x.at*6e4))}</span><span class="pic">${x.ic||""}</span><span class="pmain"><b>${esc(x.title)}${x.cont?" (continued)":""}</b><br><span class="mute">${typeof x.gain==="function"?x.gain(x.min):x.gain||""}</span></span><span class="pld num">${x.min} min</span><span class="pla">${x.kind==="run"?`<button type="button" class="btn sm" data-pact="run" data-run="${x.run}">Done</button>`:x.kind==="daily"?'<button type="button" class="btn sm" data-tab="dailies">Open</button>':x.go||""}</span></li>`).join("")}</ol>`}
+ const card=o=>`<div class="idea${ui.nowPick===o.id?" on":""}"><div class="ihd"><span class="iic">${o.ic||""}</span><span class="itag">${esc(o.tag)}</span>${o.fit!=null?`<span class="mute ifit">${o.fit<=B?"fits":"~"+mins(o.fit)}</span>`:""}</div><b class="ihook">${esc(o.hook)}</b><p>${o.det}</p>${prog(o)}<div class="ifoot">${ui.nowPick===o.id?`<button type="button" class="btn sm" data-now="unpick">Hide plan</button>`:`<button type="button" class="btn sm pri" data-now="pick" data-id="${esc(o.id)}">Plan my ${mins(B)} around this</button>`}${o.go||""}</div>${ui.nowPick===o.id?plan:""}</div>`;
+ return `<div class="nowctl"><div class="seg" role="group" aria-label="Time you have">${[[15,"15 min"],[30,"30 min"],[60,"1 h"],[120,"2 h"],[180,"3 h+"]].map(([v,l])=>`<button type="button" class="btn sm${B===v?" pri":""}" data-pact="min" data-v="${v}" aria-pressed="${B===v}">${l}</button>`).join("")}</div>
+<label class="nowf"><span class="vh">Focus</span><select id="nowfocus">${[["mix","Anything"],["boss","Bossing"],["money","Money"],["xp","XP"],["log","Collection log"],["quests","Quests & diaries"]].map(([v,l])=>`<option value="${v}" ${C.focus===v?"selected":""}>${l}</option>`).join("")}</select></label></div>
+${quickWins(B)}${N.pick.length?`<div class="ideas">${N.pick.map(card).join("")}</div><p class="nowmore"><button type="button" class="btn sm" data-now="shuffle">Show me other ideas</button> <span class="note">${GPRES&&!GPRES.err?"Kill speeds are yours, from your gear.":"Kill speeds are efficient players' until Boss GP/hour in Tools has checked your gear."}</span></p>`:`<p>Nothing to suggest yet. Load your collection log, kill counts and bank for ideas.</p>`}`}
+document.addEventListener("change",e=>{if(e.target.id==="nowfocus"){(ui.plan||(ui.plan={})).focus=e.target.value;ui.nowPick=null;render()}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-now],[data-nx]");if(!b)return;if(b.dataset.nx){ui.nextTab=b.dataset.nx;render();return}const a=b.dataset.now;
+ if(a==="pick")ui.nowPick=b.dataset.id;else if(a==="unpick")ui.nowPick=null;else if(a==="shuffle"){ui.nowHide=[...(ui.nowHide||[]),...[...document.querySelectorAll(".idea [data-id]")].map(x=>x.dataset.id)];ui.nowPick=null}render()});
+function nextPanel(){const t=ui.nextTab==="long"?"long":"now";
+ return `<section class="panel ovnext"><div class="nxhd"><h2>What to do next</h2><div class="seg" role="tablist" aria-label="What to do next">${[["now","Right now"],["long","Long term"]].map(([v,l])=>`<button type="button" role="tab" class="btn sm${t===v?" pri":""}" data-nx="${v}" aria-selected="${t===v}">${l}</button>`).join("")}</div></div>
+${t==="now"?`<div id="nownext">${nowHtml()}</div>`:`<div id="route">${routeHtml()}</div>`}</section>`}
 
 /* ---------- boss setups: try your own swaps and see the DPS change ---------- */
 let TRY={},TRYSLOT=null,TRYQ="",TRYPK=null,TRYR1=null,tryT=0;
